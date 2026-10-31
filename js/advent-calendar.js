@@ -3,9 +3,16 @@
   "use strict";
   const grid = document.getElementById("advent-grid");
   if (!grid || !window.KRLAdvent || !window.KRL_CONFIG) return;
-  const { calendarState, readOpened, questionFor } = window.KRLAdvent;
+  const { calendarState, readOpened, questionFor, answerFormUrl } = window.KRLAdvent;
   const { adventYear: year, adventTimeZone: timeZone } = window.KRL_CONFIG;
+  const getCalendarState = () => calendarState(new Date(), year, timeZone,
+    window.KRL_CONFIG.adventUnlockAll === true);
+  const formUrl = answerFormUrl(window.KRL_CONFIG.adventAnswerFormUrl);
   document.querySelectorAll("[data-advent-year]").forEach((el) => { el.textContent = String(year); });
+  const unlockNote = document.getElementById("advent-unlock-note");
+  if (unlockNote) unlockNote.textContent = window.KRL_CONFIG.adventUnlockAll
+    ? "Alle 24 Türchen sind aktuell freigeschaltet. Du kannst jede Frage ansehen."
+    : "Jeden Tag ab Mitternacht deutscher Zeit wird ein weiteres Türchen verfügbar.";
   const status = document.getElementById("advent-status");
   const progress = document.getElementById("advent-progress");
   const dialog = document.getElementById("advent-dialog");
@@ -39,7 +46,7 @@
 
   function showQuestion(day) {
     // Recheck real date before showing content, including after a clock change.
-    if (day > calendarState(new Date(), year, timeZone).unlocked) return;
+    if (day > getCalendarState().unlocked) return;
     const entry = questionFor(window.ADVENT_QUESTIONS, day);
     title.textContent = `Dein ${day}. Türchen`;
     date.textContent = `${day}. Dezember ${year} · KRL Community`;
@@ -48,38 +55,20 @@
       content.append(node("p", "advent-placeholder", "Die Überraschung für dieses Türchen wird noch vorbereitet."));
       content.append(node("p", "advent-muted", "Schau später noch einmal vorbei. Schön, dass du dabei bist!"));
     } else {
-      const form = node("form", "advent-answer-form");
-      const fieldset = node("fieldset");
-      fieldset.append(node("legend", "advent-question-text", entry.question));
-      if (entry.type === "free-text") {
-        const label = node("label", "advent-input-label", "Deine Antwort");
-        label.htmlFor = "advent-answer";
-        const input = node("textarea");
-        input.id = "advent-answer";
-        input.rows = 3;
-        input.maxLength = 500;
-        input.setAttribute("aria-describedby", "advent-submit-note");
-        fieldset.append(label, input);
+      // Only the question is public. Answers belong in a separate service.
+      content.append(node("p", "advent-question-text", entry.question));
+      if (formUrl) {
+        const link = node("a", "advent-answer-link", "Antwort im externen Formular abgeben ↗");
+        link.href = formUrl;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        content.append(link);
+        content.append(node("p", "advent-muted",
+          "Die Antwort wird außerhalb dieser Webseite abgegeben. Hier werden keine Antworten gespeichert."));
       } else {
-        entry.options.forEach((option, index) => {
-          const label = node("label", "advent-option");
-          const input = node("input");
-          input.type = "radio";
-          input.name = `day-${day}`;
-          input.value = String(index);
-          label.append(input, node("span", "", option));
-          fieldset.append(label);
-        });
+        content.append(node("p", "advent-muted",
+          "Die Antwortabgabe erfolgt separat. Der Link zum Formular wird hier ergänzt, sobald er bereitsteht."));
       }
-      const submit = node("button", "advent-submit", "Einsenden noch nicht verfügbar");
-      submit.type = "submit";
-      submit.disabled = true;
-      submit.setAttribute("aria-describedby", "advent-submit-note");
-      const note = node("p", "advent-muted", "Es gibt noch keine Einsendefunktion. Deine Antwort wird weder gesendet noch gespeichert; dies ist keine Gewinnspielteilnahme.");
-      note.id = "advent-submit-note";
-      form.append(fieldset, submit, note);
-      form.addEventListener("submit", (event) => event.preventDefault());
-      content.append(form);
     }
     if (!dialog.open) dialog.showModal();
     title.focus();
@@ -108,7 +97,7 @@
     const label = node("span", "advent-door-state");
     button.append(reveal, face, label);
     button.addEventListener("click", () => {
-      const state = calendarState(new Date(), year, timeZone);
+      const state = getCalendarState();
       update();
       if (day > state.unlocked) {
         status.textContent = `Vorfreude gehört dazu: Dieses Türchen öffnet sich erst am ${day}. Dezember ${year}!`;
@@ -128,7 +117,7 @@
   });
 
   function update() {
-    const state = calendarState(new Date(), year, timeZone);
+    const state = getCalendarState();
     doors.forEach((door, index) => {
       const day = index + 1;
       const locked = day > state.unlocked;

@@ -67,14 +67,10 @@ html.christmas-on .advent-door--3 { --door: #64434c; }
 .advent-close { position: absolute; top: .75rem; right: .75rem; min-width: 44px; min-height: 44px; border: 1px solid #a6bba977; border-radius: 50%; color: #eee8d7; background: #1c3e40; cursor: pointer; font-size: 1.8rem; line-height: 1; }
 .advent-placeholder { font-size: 1.2rem; line-height: 1.6; color: #f3e5c5; }
 .advent-muted { color: #bdceca; font-size: .85rem; line-height: 1.7; }
-.advent-answer-form fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
-.advent-question-text { font-size: 1.1rem; font-weight: 700; margin: 0 0 1.2rem; padding: 0; }
-.advent-option { display: flex; align-items: center; gap: .8rem; min-height: 48px; margin: .6rem 0; padding: .7rem 1rem; border: 1px solid #aac1b766; border-radius: 8px; cursor: pointer; }
-.advent-option:has(input:checked) { border-color: #efcf89; background: #efcf8912; }
-.advent-option input { width: 18px; height: 18px; accent-color: #efcf89; flex-shrink: 0; }
-.advent-input-label { display: block; margin-bottom: .5rem; }
-.advent-answer-form textarea { width: 100%; border: 1px solid #9cbcaf; border-radius: 8px; padding: .8rem; background: #0e262c; color: #fff; resize: vertical; }
-.advent-submit { min-height: 48px; padding: .75rem 1rem; margin-top: 1rem; border: 1px solid #8caa9d; border-radius: 8px; color: #d2dfd8; background: #304a46; cursor: not-allowed; }
+.advent-question-text { font-size: clamp(1.2rem,2.4vw,1.5rem); line-height: 1.5; font-weight: 700; margin: 0 0 1.4rem; overflow-wrap: anywhere; }
+.advent-answer-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; max-width: 100%; padding: .8rem 1.1rem; margin: 0 0 1rem; border: 1px solid var(--advent-gold); border-radius: 10px; color: #142b31; background: var(--advent-gold); text-align: center; text-decoration: none; font-weight: 800; font-size: .87rem; line-height: 1.35; }
+.advent-answer-link:hover { filter: brightness(1.08); }
+.advent-answer-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @media (max-width: 1000px) { .advent-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } .advent-door { height: 190px; } }
 @media (max-width: 650px) {
   .advent-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; }

@@ -6,7 +6,7 @@
 })(globalThis, () => {
   "use strict";
 
-  function calendarState(now, year, timeZone = "Europe/Berlin") {
+  function calendarState(now, year, timeZone = "Europe/Berlin", unlockAll = false) {
     if (!Number.isInteger(year) || year < 2000 || year > 9999) {
       throw new RangeError("Invalid advent year");
     }
@@ -17,7 +17,7 @@
     const currentYear = get("year");
     const month = get("month");
     const day = get("day");
-    const unlocked = currentYear > year ? 24 :
+    const unlocked = unlockAll ? 24 : currentYear > year ? 24 :
       currentYear < year || month < 12 ? 0 : Math.min(day, 24);
     return Object.freeze({ unlocked, year: currentYear, month, day,
       stamp: `${currentYear}-${month}-${day}` });
@@ -36,12 +36,18 @@
   function questionFor(questions, day) {
     const entry = Array.isArray(questions) ? questions.find((item) => item?.day === day) : null;
     const question = typeof entry?.question === "string" ? entry.question.trim() : "";
-    const options = Array.isArray(entry?.options) ? entry.options.filter((option) =>
-      typeof option === "string" && option.trim()).map((option) => option.trim()) : [];
-    const type = entry?.type === "free-text" ? "free-text" : "multiple-choice";
-    return { question, options, type,
-      ready: Boolean(question && (type === "free-text" || options.length >= 2)) };
+    return { question, ready: Boolean(question) };
   }
 
-  return Object.freeze({ calendarState, readOpened, questionFor });
+  function answerFormUrl(value) {
+    if (typeof value !== "string" || !value.trim()) return "";
+    try {
+      const url = new URL(value.trim());
+      return url.protocol === "https:" && !url.username && !url.password ? url.href : "";
+    } catch {
+      return "";
+    }
+  }
+
+  return Object.freeze({ calendarState, readOpened, questionFor, answerFormUrl });
 });

@@ -6,11 +6,13 @@ Endurance-Datensatz bleiben erhalten. Die saisonale Darstellung liegt separat.
 
 ## Weihnachtsmodus und Jahr ändern
 
-In [`js/site-config.js`](../js/site-config.js) stehen die einzigen beiden Werte:
+In [`js/site-config.js`](../js/site-config.js) stehen die zentralen Werte:
 
 ```js
 const CHRISTMAS_ENABLED = true; // false stellt das normale KRL-Design wieder her
 const ADVENT_YEAR = 2026;
+const ADVENT_UNLOCK_ALL = true; // false = Türchen nach Berliner Dezemberdatum
+const ADVENT_ANSWER_FORM_URL = ""; // später z. B. einen Google-Forms-Link eintragen
 ```
 
 `Europe/Berlin` ist die Kalenderzeitzone. Der Schalter setzt vor dem ersten Paint
@@ -27,21 +29,29 @@ Datensparmodus unterdrücken Flug und Schnee; Lichter bleiben statisch.
 „Bewegung pausieren“ stoppt die Effekte auch manuell. Hintergrund-Tabs pausieren
 die verbleibenden CSS-Animationen.
 
-## Die 24 Fragen eintragen
+## Die 24 Fragen und externe Antwortabgabe
 
 [`data/advent-questions.js`](../data/advent-questions.js) enthält für jeden Tag
-einen eigenen leeren Eintrag. Es wurden keine endgültigen Fragen erfunden.
+genau einen leeren Fragetext; weitere Felder sind nicht nötig:
 
-Multiple Choice: `type: "multiple-choice"`, Fragetext in `question` und mindestens
-zwei Antworttexte in `options`. Freitext: `type: "free-text"`, Text in `question`,
-`options: []`. Keine richtigen Antworten, Zugangsdaten oder personenbezogenen
-Daten in diese öffentliche Datei schreiben. Unvollständige Einträge zeigen den
-Platzhalter, statt einen Fehler auszulösen. Texte werden mit `textContent`
-gerendert, nicht als HTML interpretiert.
+```js
+{ day: 1, question: "Wie heißt unsere Community?" },
+```
 
-Das Frontend zeigt passende Eingaben. Der Einsendebutton bleibt ausdrücklich
-deaktiviert: Es gibt keine Einsendung, Bewertung oder erfolgreiche Teilnahme.
-Antworten werden weder versendet noch gespeichert. `localStorage` speichert nur
+Keine richtigen Antworten, Auswahloptionen, Zugangsdaten oder personenbezogenen
+Daten in diese öffentliche Datei schreiben. Leere Fragen zeigen den Platzhalter.
+Fragen werden mit `textContent` dargestellt, nicht als HTML interpretiert.
+
+Der Kalender enthält **keine Antwortfelder und keinen Einsendebutton**.
+Er zeigt ausschließlich den Fragetext. Die Antworten werden später außerhalb
+der Webseite über ein externes Formular abgegeben. Dafür den vollständigen
+HTTPS-Link (z. B. von Google Forms) in `ADVENT_ANSWER_FORM_URL` eintragen.
+Bei leerem oder ungültigem Link erscheint lediglich ein Hinweis; kein defekter
+Button. Für ein gemeinsames Google Form am besten ein Pflichtfeld für die
+Türchen-Nummer und eines für die Antwort anlegen. Datenschutzhinweise,
+Teilnahmebedingungen und Speicherung werden im Formular selbst geregelt.
+
+Die Webseite speichert keine Antworten. `localStorage` speichert nur
 die Nummern geöffneter Türchen unter `krl:advent:JAHR:opened`; ein neues Adventsjahr
 hat einen eigenen UI-Status. Bei blockiertem oder beschädigtem Speicher funktioniert
 der Kalender weiterhin.
@@ -49,8 +59,10 @@ der Kalender weiterhin.
 ## Freischaltung
 
 Die reine Datumslogik steht in [`js/advent-core.js`](../js/advent-core.js), die UI
-in [`js/advent-calendar.js`](../js/advent-calendar.js). Vor dem 1. Dezember sind
-alle Türen gesperrt, ab dem jeweiligen Berliner Dezembertag bleiben sie verfügbar.
+in [`js/advent-calendar.js`](../js/advent-calendar.js). Mit dem aktuell gesetzten
+`ADVENT_UNLOCK_ALL = true` können **alle 24 Türchen sofort geöffnet werden**.
+Für die normale Adventsfreigabe den Schalter auf `false` setzen: Vor dem 1. Dezember
+sind dann alle Türen gesperrt, ab dem jeweiligen Berliner Dezembertag freigeschaltet.
 Nach dem 24. Dezember und auch im Folgejahr bleiben alle 24 Türen des eingestellten
 Adventsjahres verfügbar. Die Prüfung erfolgt minutenbündig, bei Rückkehr in den
 Tab und nochmals vor jedem Öffnen. Ein Tageswechsel benötigt keinen Reload.
@@ -94,10 +106,9 @@ geschmückten Tannen, Schneemann mit Rennflagge, Rudolph, Geschenken, Zuckerstan
 Girlanden mit Schleifen/Beeren, Glocken und warmen Lichterketten. Der separate
 fliegende Schlitten enthält Santa, vier Rentiere mit bewegten Beinen und Sternspur.
 
-Die runden KRL-Logos erhalten ihrem tatsächlichen Bildrahmen folgende Zweige,
-Sterne und Lichter statt pauschaler Mützen. Freitag, Sonntag, Samstag, Community,
-LMU, Endurance und WDL haben eigene Profile; breite WDL-Wortmarken einen flachen
-Zweig-/Lichtbesatz. Herstellerlogos und Original-Bilddateien bleiben unverändert.
+Alle KRL-Logos werden ohne Kränze, Rahmen oder darübergelegte Zweige angezeigt.
+Die Original-Bilddateien bleiben unverändert. Andere Winterelemente wie Girlanden
+an Hero-Bereichen, Lichterketten, Schneemann, Rentiere und Schnee bleiben erhalten.
 
 ## Lokal prüfen
 
