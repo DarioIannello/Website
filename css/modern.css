@@ -1760,3 +1760,133 @@ body[data-theme='lmu'] .f1-driver-grid .drivers > div { gap: 0; }
 @media (max-width: 760px) { .help-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .help-grid { grid-template-columns: 1fr; } .help-card { min-height: 160px; } }
 @media (prefers-reduced-motion: reduce) { .help-card { transition: none; } }
+
+/* ── KRL Winter Edition ───────────────────────────────────────────────────
+   Seasonal effects are enabled ONLY by CHRISTMAS_ENABLED in /js/modern.js.
+   Switching that constant to false restores the regular design everywhere.
+   Existing league colours, logo assets and interactive controls stay intact.
+   ───────────────────────────────────────────────────────────────────────── */
+html.christmas-on {
+  --christmas-red: #e74355;
+  --christmas-green: #3bb98d;
+  --christmas-gold: #e7c37b;
+}
+
+html.christmas-on body {
+  background-image:
+    radial-gradient(ellipse at 8% 2%, rgba(30, 126, 101, .16), transparent 48%),
+    radial-gradient(ellipse at 96% 24%, rgba(188, 37, 62, .12), transparent 46%),
+    linear-gradient(180deg, rgba(8, 13, 20, .92), rgba(8, 13, 20, .98) 70%),
+    url('../resources/pictures/general/Season11.png');
+}
+
+html.christmas-on .navbar {
+  background: rgba(9, 27, 29, .97);
+  border-bottom-color: rgba(231, 195, 123, .32);
+}
+html.christmas-on .navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+    var(--christmas-red) 0%, var(--christmas-red) 17%,
+    var(--christmas-gold) 25%, var(--christmas-green) 40%,
+    var(--christmas-green) 60%, var(--christmas-gold) 75%,
+    var(--christmas-red) 84%, var(--christmas-red) 100%);
+  box-shadow: 0 1px 12px rgba(231, 195, 123, .15);
+}
+html.christmas-on .hero-intro {
+  border-color: rgba(231, 195, 123, .38);
+  background:
+    radial-gradient(circle at 95% 5%, rgba(59, 185, 141, .12), transparent 48%),
+    linear-gradient(115deg, #172b32, #101b27 88%);
+}
+html.christmas-on .christmas-edition {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1.05rem;
+  padding: .35rem .8rem;
+  border: 1px solid rgba(231, 195, 123, .52);
+  border-radius: 999px;
+  background: rgba(231, 195, 123, .08);
+  color: #f7db9f;
+  font-size: .69rem;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: .13em;
+}
+html.christmas-on .LigenContainer > div {
+  box-shadow: 0 0 0 1px rgba(231, 195, 123, .08), 0 10px 35px rgba(5, 21, 22, .14);
+}
+html.christmas-on .home-lmu,
+html.christmas-on .home-endurance,
+html.christmas-on .home-quote-section,
+html.christmas-on .icons-hero,
+html.christmas-on .e-hero {
+  box-shadow: 0 0 35px rgba(59, 185, 141, .045);
+}
+html.christmas-on .footer { border-top: 1px solid rgba(231, 195, 123, .25); }
+
+/* Lightweight SVG hats are attached to layout-safe wrappers, never to images. */
+.christmas-hat-anchor { position: relative; }
+.christmas-hat {
+  position: absolute;
+  z-index: 5;
+  display: block;
+  width: 70px;
+  aspect-ratio: 160 / 130;
+  background: url('../resources/pictures/general/christmas-hat.svg') center / contain no-repeat;
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, .27));
+  pointer-events: none;
+  user-select: none;
+  transform: rotate(-12deg);
+}
+.christmas-hat--nav { width: 43px; top: -14px; right: -20px; }
+.christmas-hat--league { width: 76px; top: 14px; left: calc(50% + 30px); }
+.christmas-hat--feature { width: 94px; top: 9%; left: calc(50% + 54px); }
+.christmas-hat--community { width: 78px; top: 18px; left: clamp(100px, 12vw, 148px); }
+.christmas-hat--hero { width: 88px; top: 7%; right: clamp(1.8rem, 5vw, 4rem); }
+
+/* A sparse, non-interactive snow layer (not part of the document flow). */
+.christmas-snow {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+}
+.christmas-snowflake {
+  position: absolute;
+  top: -12vh;
+  left: var(--snow-x);
+  color: #eaf7ff;
+  opacity: var(--snow-opacity);
+  font-size: var(--snow-size);
+  font-family: Arial, sans-serif;
+  line-height: 1;
+  text-shadow: 0 0 6px rgba(186, 233, 255, .42);
+  animation: krl-christmas-fall var(--snow-speed) linear var(--snow-delay) infinite;
+}
+@keyframes krl-christmas-fall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(var(--snow-drift), 125vh, 0) rotate(180deg); }
+}
+
+@media (max-width: 750px) {
+  .christmas-hat--league { width: 65px; top: 17px; left: calc(50% + 25px); }
+  .christmas-hat--feature { width: 76px; top: 9%; left: calc(50% + 42px); }
+  .christmas-hat--hero { width: 66px; top: 12px; left: 105px; right: auto; }
+  .christmas-hat--community { width: 64px; top: 14px; left: 100px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .christmas-snow { display: none !important; }
+  .christmas-snowflake { animation: none !important; }
+}
