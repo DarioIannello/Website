@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { calendarState, readOpened, questionFor } = require('../js/advent-core.js');
+const { calendarState, readOpened, questionFor, answerFormUrl } = require('../js/advent-core.js');
 
 for (const [iso, expected] of [
   ['2026-11-30T12:00:00Z', 0], ['2026-12-01T12:00:00Z', 1],
@@ -19,20 +19,43 @@ test('a different advent year does not leak the previous calendar', () => {
   assert.equal(calendarState(new Date('2027-11-30T23:00:00Z'), 2027).unlocked, 1);
   assert.throws(() => calendarState(new Date(), NaN), RangeError);
 });
+test('optional preview switch unlocks every door without changing the real date', () => {
+  const normal = calendarState(new Date('2026-11-30T12:00:00Z'), 2026);
+  const preview = calendarState(new Date('2026-11-30T12:00:00Z'), 2026, 'Europe/Berlin', true);
+  assert.equal(normal.unlocked, 0);
+  assert.equal(preview.unlocked, 24);
+  assert.equal(preview.stamp, normal.stamp);
+});
 test('opened UI state tolerates corrupt storage and rejects invalid door values', () => {
   for (const value of [null, '{', '{}', 'null', '"1"']) assert.equal(readOpened(value).size, 0);
   assert.deepEqual([...readOpened('[0,1,1,24,25,"2",2.5,null]')], [1,24]);
 });
 test('missing, empty and malformed questions remain placeholders', () => {
   assert.equal(questionFor(undefined, 1).ready, false);
-  assert.equal(questionFor([{ day: 1, question: ' ', options: [] }], 1).ready, false);
-  assert.equal(questionFor([{ day: 1, question: 'Q', options: ['A'] }], 1).ready, false);
-  assert.equal(questionFor([{ day: 1, question: 'Q', options: null }], 1).ready, false);
+  assert.equal(questionFor([{ day: 1, question: ' ' }], 1).ready, false);
+  assert.equal(questionFor([{ day: 1, question: null }], 1).ready, false);
+  assert.equal(questionFor([{ day: 1, question: 123 }], 1).ready, false);
 });
-test('both public question types normalize content without any answer key', () => {
-  const entry = questionFor([{ day: 1, question: ' Q ', options: [' A ', '', 1, 'B'] }], 1);
-  assert.deepEqual(entry, { question: 'Q', options: ['A','B'], type: 'multiple-choice', ready: true });
-  assert.equal(questionFor([{ day: 2, question: 'Q', type: 'free-text' }], 2).ready, true);
+test('one question alone makes a door ready, without answer fields', () => {
+  const entry = questionFor([{ day: 1, question: ' Frage zur KRL? ' }], 1);
+  assert.deepEqual(entry, { question: 'Frage zur KRL?', ready: true });
+  assert.equal('options' in entry, false);
+  assert.equal('answer' in entry, false);
+});
+test('only safe HTTPS links are accepted for separate answer forms', () => {
+  assert.equal(answerFormUrl(' https://forms.gle/Beispiel '), 'https://forms.gle/Beispiel');
+  assert.equal(answerFormUrl('http://forms.gle/Beispiel'), '');
+  assert.equal(answerFormUrl('javascript:alert(1)'), '');
+  assert.equal(answerFormUrl(''), '');
+  assert.equal(answerFormUrl('https://user:password@example.com/'), '');
+});
+test('calendar shows a question and optional external link, never local answer inputs', () => {
+  const fs = require('node:fs');
+  const path = require('node:path');
+  const ui = fs.readFileSync(path.join(__dirname, '../js/advent-calendar.js'), 'utf8');
+  assert.match(ui, /advent-question-text/);
+  assert.match(ui, /advent-answer-link/);
+  assert.doesNotMatch(ui, /advent-answer-form|advent-submit|createElement\("textarea"\)/);
 });
 test('all 24 editable entries are unique empty placeholders with no solutions', () => {
   const fs = require('node:fs');
@@ -46,7 +69,6 @@ test('all 24 editable entries are unique empty placeholders with no solutions', 
   for (const item of questions) {
     assert.ok(item.day >= 1 && item.day <= 24);
     assert.equal(item.question, '');
-    assert.equal(item.options.length, 0);
-    assert.deepEqual(Object.keys(item).sort(), ['day','options','question','type']);
+    assert.deepEqual(Object.keys(item).sort(), ['day','question']);
   }
 });

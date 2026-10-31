@@ -47,21 +47,7 @@
   const pause = ribbon.querySelector(".christmas-motion");
   pause.disabled = false;
 
-  // Decorations sit outside each image's bounds, calibrated to its silhouette.
-  const profiles = {
-    KRL_Community4: "community", KRL_Freitag: "friday", KRL_Sonntag: "sunday",
-    KRL_Samstag: "saturday", KRL_LMU: "lmu", KRL_Endurance: "endurance",
-    WDL_LOGO_RUND: "wdl", WDL_LOGO: "wordmark", WDL_LOGO_RAHMEN: "wordmark",
-  };
-  document.querySelectorAll('img[src*="/krllogos/"]').forEach((img) => {
-    const file = img.getAttribute("src").split("/").pop().replace(/\.png$/i, "");
-    const profile = profiles[file];
-    if (!profile || img.closest(".advent-reveal, .advent-dialog-brand")) return;
-    const wrap = make("span", "christmas-logo");
-    wrap.dataset.logoProfile = profile;
-    img.before(wrap);
-    wrap.append(img, art(`logo-${profile}`, "christmas-logo-trim"));
-  });
+  // KRL logos remain untouched: no decorative wreaths or extra wrappers.
   document.querySelectorAll(".hero-intro, .wdl-hero, .lmu-hero, .e-hero, .rdn-hero, .help-hero, .icons-hero").forEach((el) => {
     el.classList.add("christmas-hero");
     el.append(art("garland", "christmas-hero-garland"));

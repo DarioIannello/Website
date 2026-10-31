@@ -20,6 +20,8 @@ test('enabled: the central config marks the page seasonal before paint', () => {
   assert.equal(config.christmasEnabled, true);
   assert.equal(config.adventYear, 2026);
   assert.equal(config.adventTimeZone, 'Europe/Berlin');
+  assert.equal(config.adventUnlockAll, true);
+  assert.equal(config.adventAnswerFormUrl, '');
 });
 test('disabled: only the non-seasonal JS capability class remains', () => {
   const { classes, config } = configure(false);
@@ -31,4 +33,12 @@ test('configuration cannot accidentally be mutated by another script', () => {
 });
 test('the same configuration can be inspected without a DOM', () => {
   assert.equal(configure(true, false).config.adventYear, 2026);
+});
+test('the original KRL logos no longer receive decorative wreath wrappers', () => {
+  const js = fs.readFileSync(path.join(__dirname, '../js/christmas.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '../css/christmas.css'), 'utf8');
+  const svg = fs.readFileSync(path.join(__dirname, '../resources/illustrations/winter.svg'), 'utf8');
+  assert.doesNotMatch(js, /christmas-logo|logo-trim/);
+  assert.doesNotMatch(css, /christmas-logo|logo-trim/);
+  assert.doesNotMatch(svg, /<symbol id="logo-/);
 });
