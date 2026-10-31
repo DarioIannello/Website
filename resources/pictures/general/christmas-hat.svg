@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 130" role="img" aria-label="Weihnachtsmütze">
+  <defs>
+    <linearGradient id="cloth" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ff5161"/>
+      <stop offset="0.48" stop-color="#d91f35"/>
+      <stop offset="1" stop-color="#a9142b"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#dce7ee"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="145%" height="155%">
+      <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#05131c" flood-opacity=".38"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <path d="M25 91C37 65 57 35 78 18 92 7 103 8 116 18c16 13 25 30 26 45-14-9-25-6-32 7-14-10-30-9-42 15L52 99Z" fill="url(#cloth)"/>
+    <path d="M78 18C91 8 102 9 112 17" fill="none" stroke="#ff9aa3" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+    <circle cx="139" cy="64" r="16" fill="url(#fur)"/>
+    <circle cx="133" cy="58" r="5" fill="#fff" opacity=".85"/>
+    <path d="M19 85c21-9 46-12 69-5 7 3 9 15 1 21-22 10-49 12-70 4-10-4-11-15 0-20Z" fill="url(#fur)"/>
+    <path d="M23 90c19-7 43-9 61-3" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+  </g>
+</svg>

@@ -1,5 +1,65 @@
 /* Shared progressive enhancements. Works on all static HTML pages. */
 (() => {
+  // 🎄 EINZIGER SCHALTER: true = Weihnachtsdesign an, false = komplett aus.
+  const CHRISTMAS_ENABLED = true;
+
+  if (CHRISTMAS_ENABLED) {
+    document.documentElement.classList.add("christmas-on");
+
+    const hatTargets = [
+      [".navbar .logo", "nav"],
+      [".LigenContainer > div > a", "league"],
+      [".home-lmu-visual, .home-endurance-visual, .icons-hero-badge, .e-hero-logo", "feature"],
+      [".home-quote-visual", "community"],
+      [".wdl-hero, .lmu-hero", "hero"],
+    ];
+    hatTargets.forEach(([selector, style]) => {
+      document.querySelectorAll(selector).forEach((target) => {
+        target.classList.add("christmas-hat-anchor");
+        const hat = document.createElement("span");
+        hat.className = `christmas-hat christmas-hat--${style}`;
+        hat.setAttribute("aria-hidden", "true");
+        target.append(hat);
+      });
+    });
+
+    const intro = document.querySelector(".hero-intro");
+    if (intro) {
+      const edition = document.createElement("span");
+      edition.className = "christmas-edition";
+      edition.textContent = "❄ KRL WINTER EDITION";
+      intro.prepend(edition);
+    }
+
+    // Schnee ist rein dekorativ: reduziert bei kleinen Displays und deaktiviert
+    // bei Bewegungsreduktion bzw. aktiviertem Datensparmodus.
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const saveData = navigator.connection?.saveData === true;
+    if (!reducedMotion && !saveData) {
+      const snow = document.createElement("div");
+      snow.className = "christmas-snow";
+      snow.setAttribute("aria-hidden", "true");
+      const count = window.matchMedia("(max-width: 640px)").matches ? 16 : 32;
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const flake = document.createElement("span");
+        flake.className = "christmas-snowflake";
+        flake.textContent = i % 5 === 0 ? "❄" : "•";
+        const x = (i * 37.17 + 13) % 100;
+        const size = i % 5 === 0 ? 11 + (i % 3) * 2 : 7 + (i % 4) * 2;
+        flake.style.setProperty("--snow-x", `${x}%`);
+        flake.style.setProperty("--snow-size", `${size}px`);
+        flake.style.setProperty("--snow-drift", `${(i % 2 ? 1 : -1) * (28 + i % 65)}px`);
+        flake.style.setProperty("--snow-speed", `${12 + (i * 7) % 14}s`);
+        flake.style.setProperty("--snow-delay", `${-((i * 11) % 26)}s`);
+        flake.style.setProperty("--snow-opacity", `${0.22 + (i % 5) * 0.12}`);
+        fragment.append(flake);
+      }
+      snow.append(fragment);
+      document.body.append(snow);
+    }
+  }
+
   // Keyboard users can jump past the repeated navigation on every page.
   const primaryContent = document.querySelector("main, .regelwerk, .rdn-page, .log");
   if (primaryContent) {
