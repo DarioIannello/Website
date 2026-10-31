@@ -1,0 +1,35 @@
+name: Sync LMU special events
+
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lmu-events-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Read official calendar
+        run: python scripts/sync_endurance_events.py
+      - name: Commit updated event data when needed
+        run: |
+          if git diff --quiet -- data/endurance-events.json; then
+            echo "Calendar is unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/endurance-events.json
+          git commit -m "Update official LMU special events"
+          git push
