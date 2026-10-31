@@ -1622,3 +1622,91 @@ body[data-theme='wdl'] .f1-driver-grid .team-card .wdl-team-assignment img { wid
 @media (prefers-reduced-motion: reduce) {
   .slider-track.logo-marquee-ready { animation: none; }
 }
+
+/* v6: center every result carousel and heading as one unit. The track
+   itself may be wider than the viewport, but the viewport never drifts. */
+.carousel-section .middle-carousel {
+  position: relative;
+  left: auto;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: min(100%,520px);
+  max-width: 100%;
+  margin: 2.75rem auto 3rem !important;
+}
+.carousel-section .middle-carousel > h2 {
+  align-self: center;
+  width: 100%;
+  margin: 0 auto 1rem;
+  padding: 0;
+  text-align: center !important;
+}
+.carousel-section .middle-carousel > .carousel {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto !important;
+  max-width: 100%;
+}
+.carousel-section .middle-carousel .carousel-track-container {
+  flex: 0 0 auto;
+  margin: 0 auto !important;
+  max-width: 100%;
+}
+body[data-theme='lmu'] .carousel-section .middle-carousel {
+  width: min(100%,880px);
+  max-width: 880px;
+}
+
+/* WDL's overview and league identities get more room than F1 GP results. */
+body[data-theme='wdl'] .carousel-section .middle-carousel {
+  width: min(100%,960px);
+  max-width: 960px;
+}
+body[data-theme='wdl'] .middle-carousel .carousel,
+body[data-theme='wdl'] .middle-carousel .carousel-track-container,
+body[data-theme='wdl'] .middle-carousel .carousel-track img {
+  width: min(90vw,960px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+body[data-theme='wdl'] .middle-carousel .carousel-track img { max-width: none; }
+body[data-theme='wdl'] .wdl-section-title { margin: 4rem auto 1.5rem; font-size: clamp(3rem,6vw,5.25rem); }
+body[data-theme='wdl'] .f1-driver-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  width: min(1240px,calc(100% - 2rem));
+  gap: 1.2rem;
+}
+body[data-theme='wdl'] .f1-driver-grid .team-card {
+  min-height: 240px;
+  padding: clamp(1.2rem,2.2vw,2rem);
+}
+body[data-theme='wdl'] .f1-driver-grid .team-card a { grid-template-columns: 118px minmax(0,1fr); gap: 1.25rem; }
+body[data-theme='wdl'] .f1-driver-grid .team-card > a > img { width: 118px; height: 126px; }
+body[data-theme='wdl'] .f1-driver-grid .team-card .drivers h2 { font-size: clamp(1.2rem,2.3vw,1.65rem); }
+body[data-theme='wdl'] .f1-driver-grid .team-card .wdl-team-assignment img { width: 100px; height: 65px; max-width: 100px; }
+
+/* Names only: no artificial 01/02/03 labels beside any driver. */
+body[data-theme='friday'] .f1-driver-grid .drivers > div::before,
+body[data-theme='sunday'] .f1-driver-grid .drivers > div::before,
+body[data-theme='lmu'] .f1-driver-grid .drivers > div::before {
+  display: none !important;
+  content: none !important;
+}
+body[data-theme='friday'] .f1-driver-grid .drivers > div,
+body[data-theme='sunday'] .f1-driver-grid .drivers > div,
+body[data-theme='lmu'] .f1-driver-grid .drivers > div { gap: 0; }
+@media (max-width: 750px) {
+  body[data-theme='wdl'] .f1-driver-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 460px) {
+  body[data-theme='wdl'] .f1-driver-grid .team-card a { grid-template-columns: 90px minmax(0,1fr); gap: .75rem; }
+  body[data-theme='wdl'] .f1-driver-grid .team-card > a > img { width: 90px; height: 110px; }
+  body[data-theme='wdl'] .f1-driver-grid .team-card .drivers h2 { font-size: 1.1rem; }
+  body[data-theme='wdl'] .f1-driver-grid .team-card { min-height: 175px; }
+}
