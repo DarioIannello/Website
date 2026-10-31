@@ -150,7 +150,6 @@
     <main>
       <div class="header lmu-hero">
         <div>
-          <span class="eyebrow">KRL · GT3 Meisterschaft</span>
           <h1>LE MANS <span>ULTIMATE.</span></h1>
         </div>
         <img src="/resources/pictures/general/krllogos/KRL_LMU.png" alt="KRL Le Mans Ultimate Liga Logo" loading="lazy" />
@@ -411,36 +410,6 @@
         </div>
       </section>
 
-      <script>
-        document.querySelectorAll(".carousel").forEach((carousel) => {
-          const track = carousel.querySelector(".carousel-track");
-          const images = track.querySelectorAll("img");
-          let index = images.length - 1; // Start with the last image
-
-          const prevBtn = carousel.querySelector(".carousel-btn.prev");
-          const nextBtn = carousel.querySelector(".carousel-btn.next");
-
-          function updateCarousel() {
-            // Berechnung nach Bildbreite dynamisch
-            const imgWidth = images[0].clientWidth;
-            track.style.transform = `translateX(-${index * imgWidth}px)`;
-          }
-
-          // Show the last image by default
-          window.addEventListener("load", updateCarousel);
-          setTimeout(updateCarousel, 200);
-
-          prevBtn.addEventListener("click", () => {
-            index = (index - 1 + images.length) % images.length;
-            updateCarousel();
-          });
-
-          nextBtn.addEventListener("click", () => {
-            index = (index + 1) % images.length;
-            updateCarousel();
-          });
-        });
-      </script>
 
       <div class="slider-container2">
         <div class="slider-track2" id="slider-track2"></div>

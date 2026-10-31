@@ -26,6 +26,7 @@ class VisualStructureTests(unittest.TestCase):
         home = page("index.html")
         anchors = (
             'class="LigenContainer"',
+            'class="counter-container"',
             'class="home-lmu"',
             'class="home-endurance"',
             'class="home-quote-section"',
@@ -57,6 +58,45 @@ class VisualStructureTests(unittest.TestCase):
         self.assertIn('class="header lmu-hero"', lmu)
         for document in (wdl, lmu):
             self.assertIn("punkte-container points-showcase", document)
+        self.assertEqual(wdl.count('class="wdl-team-assignment"'), 11)
+        self.assertNotIn("teamMappingContainer", wdl)
+        self.assertNotIn("team-mapping-section", wdl)
+
+    def test_histories_are_shared_rails_with_separate_details(self):
+        for file in (
+            "pages/DetailViews/F1Leagues/friday.html",
+            "pages/DetailViews/F1Leagues/sunday.html",
+            "pages/DetailViews/F1Leagues/saturday.html",
+            "pages/DetailViews/wdl.html",
+        ):
+            document = page(file)
+            self.assertIn('class="history-timeline"', document)
+            self.assertIn('class="history-detail"', document)
+            self.assertIn("window.krlHistoryData =", document)
+            self.assertNotIn('class="info-box"', document)
+
+    def test_shared_carousels_and_typography(self):
+        modern_js = page("js/modern.js")
+        css = page("css/modern.css")
+        self.assertIn('document.querySelectorAll(".carousel")', modern_js)
+        self.assertIn("historyDetail.replaceChildren", modern_js)
+        self.assertIn("width: min(88vw,520px)", css)
+        self.assertIn(".points-showcase { display: none !important; }", css)
+        self.assertNotIn("Barlow Condensed", css)
+        for file in (
+            "pages/DetailViews/F1Leagues/friday.html",
+            "pages/DetailViews/F1Leagues/sunday.html",
+            "pages/DetailViews/F1Leagues/saturday.html",
+            "pages/DetailViews/lmu.html",
+            "pages/DetailViews/wdl.html",
+        ):
+            self.assertNotIn('document.querySelectorAll(".carousel")', page(file))
+
+    def test_organizer_and_decorative_eyebrows(self):
+        home = page("index.html")
+        self.assertIn("<h2>DXZXPTI0N</h2>", home)
+        for file in ("pages/rdn_f1.html", "pages/rdn_lmu.html", "pages/DetailViews/wdl.html"):
+            self.assertNotIn(" · ", page(file))
 
     def test_race_director_pages_have_no_instruction_steps(self):
         for file in ("pages/rdn_f1.html", "pages/rdn_lmu.html"):
