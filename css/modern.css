@@ -39,6 +39,23 @@ button, input, select, textarea { font: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.skip-link {
+  position: fixed;
+  z-index: 2000;
+  top: .75rem;
+  left: .75rem;
+  padding: .7rem 1rem;
+  border-radius: 8px;
+  background: #e8faf9;
+  color: #091721;
+  font-weight: 800;
+  text-decoration: none;
+  transform: translateY(-180%);
+}
+.skip-link:focus { transform: translateY(0); }
+/* Consistent heading scale for legal, rules and retired-league pages. */
+.rules-page-title { font-size: clamp(2.2rem, 6vw, 4.5rem); margin: 2.5rem auto 1.25rem; }
+.saturday-archive-notice { max-width: 900px; font-size: clamp(1.45rem, 3.4vw, 2.7rem); line-height: 1.2; margin: 3rem auto; }
 ::selection { background: var(--accent); color: #071219; }
 body h1, body h2, body h3, .header {
   font-family: 'Inter', sans-serif;
@@ -1710,3 +1727,36 @@ body[data-theme='lmu'] .f1-driver-grid .drivers > div { gap: 0; }
   body[data-theme='wdl'] .f1-driver-grid .team-card .drivers h2 { font-size: 1.1rem; }
   body[data-theme='wdl'] .f1-driver-grid .team-card { min-height: 175px; }
 }
+
+/* KRL Help: the formerly empty route is now a responsive resource hub. */
+.help-page {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4rem) 0 5rem;
+}
+.help-hero { text-align: center; margin-bottom: clamp(2rem, 5vw, 4rem); }
+.help-hero .eyebrow { color: var(--accent); font-weight: 800; font-size: .8rem; letter-spacing: .16em; }
+.help-hero h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); margin: .5rem 0 0; padding: 0; }
+.help-section + .help-section { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.help-section > h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin: 0 0 1.25rem; }
+.help-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.help-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 195px;
+  padding: clamp(1.1rem, 2vw, 1.6rem);
+  text-decoration: none;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #182937, #111c29);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.help-card:hover, .help-card:focus-visible { border-color: var(--accent); }
+.help-card-label { color: var(--accent); font-weight: 800; font-size: .77rem; letter-spacing: .13em; }
+.help-card h3 { margin: .85rem 0 1.4rem; font-size: clamp(1.15rem, 1.6vw, 1.5rem); line-height: 1.25; overflow-wrap: anywhere; }
+.help-card-action { margin-top: auto; color: #ccdce7; font-size: .9rem; font-weight: 600; }
+@media (max-width: 760px) { .help-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .help-grid { grid-template-columns: 1fr; } .help-card { min-height: 160px; } }
+@media (prefers-reduced-motion: reduce) { .help-card { transition: none; } }
