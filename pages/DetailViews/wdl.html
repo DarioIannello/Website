@@ -147,8 +147,12 @@
     </header>
 
     <main>
-      <div class="header">
-        <h1>WETTKAMPF DER LIGEN</h1>
+      <div class="header wdl-hero">
+        <div>
+          <span class="eyebrow">KRL · F1 Ligaevent</span>
+          <h1>WETTKAMPF <span>DER LIGEN.</span></h1>
+        </div>
+        <img src="/resources/pictures/general/krllogos/WDL_LOGO_RUND.png" alt="Wettkampf der Ligen Logo" loading="lazy" />
       </div>
       <div class="features">
         <div class="feature-item">
@@ -169,7 +173,16 @@
         </div>
       </div>
 
-      <h1>Teilnehmende Ligen</h1>
+      <section class="wdl-contacts" aria-labelledby="wdl-contacts-title">
+        <h2 id="wdl-contacts-title">ANSPRECHPARTNER</h2>
+        <div class="wdl-contact-grid">
+          <article class="wdl-contact"><span class="wdl-contact-monogram" aria-hidden="true">DX</span><div><span class="eyebrow">Organisation</span><h3>DXZXPTI0N</h3></div></article>
+          <article class="wdl-contact"><img src="/resources/pictures/profilbilder/EMESHA.png" alt="EMESHA" loading="lazy" /><div><span class="eyebrow">Organisation</span><h3>EMESHA</h3></div></article>
+        </div>
+        <a href="https://discord.gg/2r9wDfKdSB" class="text-link">Kontakt über Discord <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <h1 class="wdl-section-title">TEILNEHMENDE LIGEN</h1>
       <section class="f1-driver-grid">
         <!-- Red Bull Racing -->
         <div class="team-card redbull">
@@ -338,6 +351,7 @@
         </div>
       </section>
       <section class="team-mapping-section">
+        <h2>TEAMZUORDNUNG</h2>
         <div class="team-mapping-list" id="teamMappingContainer"></div>
       </section>
 
@@ -533,8 +547,9 @@
         });
       </script>
 
-      <div class="punkte-container">
-        <h2>Punktesystem</h2>
+      <div class="punkte-container points-showcase">
+        <span class="eyebrow">Die Wertung</span>
+        <h2>PUNKTESYSTEM</h2>
         <div class="punkte-grid">
           <!-- Wird per JS automatisch befüllt -->
         </div>

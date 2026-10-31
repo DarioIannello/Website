@@ -148,8 +148,12 @@
     </header>
 
     <main>
-      <div class="header">
-        <h1>LE MANS ULTIMATE</h1>
+      <div class="header lmu-hero">
+        <div>
+          <span class="eyebrow">KRL · GT3 Meisterschaft</span>
+          <h1>LE MANS <span>ULTIMATE.</span></h1>
+        </div>
+        <img src="/resources/pictures/general/krllogos/KRL_LMU.png" alt="KRL Le Mans Ultimate Liga Logo" loading="lazy" />
       </div>
       <div class="features">
         <div class="feature-item">
@@ -166,7 +170,7 @@
         </div>
       </div>
 
-      <h1>FAHRERFELD</h1>
+      <h1 class="lmu-section-title">FAHRERFELD</h1>
       <section class="f1-driver-grid">
         <div class="team-card">
           <h2>A.C.N. Racing</h2>
@@ -487,8 +491,9 @@
         });
       </script>
 
-      <div class="punkte-container">
-        <h2>Punktesystem</h2>
+      <div class="punkte-container points-showcase">
+        <span class="eyebrow">Die Wertung</span>
+        <h2>PUNKTESYSTEM</h2>
         <div class="punkte-grid">
           <!-- Wird per JS automatisch befüllt -->
         </div>
@@ -524,7 +529,7 @@
         const grid = document.querySelector(".punkte-grid");
         punkteSystem.forEach((eintrag) => {
           const item = document.createElement("div");
-          item.className = "punkte-item";
+          item.className = "punkte-item" + (/^(FL|Pole)/.test(eintrag.platz) ? " is-bonus" : "");
           item.innerHTML = `
       <div class="punkte-platz">${eintrag.platz}</div>
       <div class="punkte-wert">${eintrag.punkte} Punkt${
