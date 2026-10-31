@@ -1,63 +1,19 @@
 /* Shared progressive enhancements. Works on all static HTML pages. */
 (() => {
-  // 🎄 EINZIGER SCHALTER: true = Weihnachtsdesign an, false = komplett aus.
-  const CHRISTMAS_ENABLED = true;
-
-  if (CHRISTMAS_ENABLED) {
-    document.documentElement.classList.add("christmas-on");
-
-    const hatTargets = [
-      [".navbar .logo", "nav"],
-      [".LigenContainer > div > a", "league"],
-      [".home-lmu-visual, .home-endurance-visual, .icons-hero-badge, .e-hero-logo", "feature"],
-      [".home-quote-visual", "community"],
-      [".wdl-hero, .lmu-hero", "hero"],
-    ];
-    hatTargets.forEach(([selector, style]) => {
-      document.querySelectorAll(selector).forEach((target) => {
-        target.classList.add("christmas-hat-anchor");
-        const hat = document.createElement("span");
-        hat.className = `christmas-hat christmas-hat--${style}`;
-        hat.setAttribute("aria-hidden", "true");
-        target.append(hat);
-      });
-    });
-
-    const intro = document.querySelector(".hero-intro");
-    if (intro) {
-      const edition = document.createElement("span");
-      edition.className = "christmas-edition";
-      edition.textContent = "❄ KRL WINTER EDITION";
-      intro.prepend(edition);
-    }
-
-    // Schnee ist rein dekorativ: reduziert bei kleinen Displays und deaktiviert
-    // bei Bewegungsreduktion bzw. aktiviertem Datensparmodus.
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const saveData = navigator.connection?.saveData === true;
-    if (!reducedMotion && !saveData) {
-      const snow = document.createElement("div");
-      snow.className = "christmas-snow";
-      snow.setAttribute("aria-hidden", "true");
-      const count = window.matchMedia("(max-width: 640px)").matches ? 16 : 32;
-      const fragment = document.createDocumentFragment();
-      for (let i = 0; i < count; i++) {
-        const flake = document.createElement("span");
-        flake.className = "christmas-snowflake";
-        flake.textContent = i % 5 === 0 ? "❄" : "•";
-        const x = (i * 37.17 + 13) % 100;
-        const size = i % 5 === 0 ? 11 + (i % 3) * 2 : 7 + (i % 4) * 2;
-        flake.style.setProperty("--snow-x", `${x}%`);
-        flake.style.setProperty("--snow-size", `${size}px`);
-        flake.style.setProperty("--snow-drift", `${(i % 2 ? 1 : -1) * (28 + i % 65)}px`);
-        flake.style.setProperty("--snow-speed", `${12 + (i * 7) % 14}s`);
-        flake.style.setProperty("--snow-delay", `${-((i * 11) % 26)}s`);
-        flake.style.setProperty("--snow-opacity", `${0.22 + (i % 5) * 0.12}`);
-        fragment.append(flake);
-      }
-      snow.append(fragment);
-      document.body.append(snow);
-    }
+  // One passive, frame-coalesced progress listener; no per-page duplicates.
+  const progressBar = document.getElementById("progressBar");
+  if (progressBar) {
+    let queued = false;
+    const paint = () => {
+      queued = false;
+      const extent = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.transform = `scaleX(${extent > 0 ? Math.min(1, window.scrollY / extent) : 0})`;
+    };
+    window.addEventListener("scroll", () => {
+      if (!queued) { queued = true; requestAnimationFrame(paint); }
+    }, { passive: true });
+    window.addEventListener("resize", paint);
+    paint();
   }
 
   // Keyboard users can jump past the repeated navigation on every page.
@@ -72,7 +28,8 @@
     document.body.prepend(skip);
   }
 
-  const path = window.location.pathname.toLowerCase();
+  const currentPath = new URL(document.querySelector('link[rel="canonical"]')?.href || window.location.href).pathname;
+  const path = currentPath.toLowerCase();
   const themes = [
     [/freitag|friday/, "friday"],
     [/sonntag|sunday/, "sunday"],
@@ -122,6 +79,7 @@
       if (event.key !== "Escape") return;
       setMenu(false);
       nav.querySelectorAll(".submenu-open").forEach((item) => item.classList.remove("submenu-open"));
+      nav.querySelectorAll(".dropdown > button").forEach((button) => button.setAttribute("aria-expanded", "false"));
       if (nav.contains(document.activeElement)) toggle.focus();
     });
 
@@ -129,16 +87,22 @@
       if (window.innerWidth > 1100) setMenu(false);
     });
 
-    nav.querySelectorAll(".dropdown > a:not([href])").forEach((trigger) => {
-      trigger.setAttribute("role", "button");
-      trigger.setAttribute("tabindex", "0");
-      trigger.setAttribute("aria-haspopup", "true");
+    nav.querySelectorAll(".dropdown > button").forEach((trigger) => {
+      const submenu = trigger.parentElement.querySelector(".dropdown-content");
+      submenu.id ||= `nav-submenu-${[...nav.querySelectorAll(".dropdown > button")].indexOf(trigger)}`;
+      trigger.setAttribute("aria-controls", submenu.id);
       trigger.setAttribute("aria-expanded", "false");
 
       const setSubmenu = (open) => {
         trigger.parentElement.classList.toggle("submenu-open", open);
         trigger.setAttribute("aria-expanded", String(open));
       };
+      trigger.parentElement.addEventListener("pointerenter", (event) => {
+        if (window.innerWidth > 1100 && event.pointerType !== "touch") setSubmenu(true);
+      });
+      trigger.parentElement.addEventListener("pointerleave", () => {
+        if (window.innerWidth > 1100 && !trigger.parentElement.contains(document.activeElement)) setSubmenu(false);
+      });
       trigger.addEventListener("click", (event) => {
         event.preventDefault();
         const open = !trigger.parentElement.classList.contains("submenu-open");
@@ -148,20 +112,15 @@
         });
         setSubmenu(open);
       });
-      trigger.addEventListener("keydown", (event) => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          trigger.click();
-        }
-      });
     });
 
     nav.querySelectorAll("a[href]").forEach((link) => {
+      link.addEventListener("click", () => setMenu(false));
       try {
         const url = new URL(link.href, window.location.href);
         const clean = (value) => value.replace(/\/$/, "") || "/";
         if (url.origin === window.location.origin &&
-            clean(url.pathname) === clean(window.location.pathname)) {
+            clean(url.pathname) === clean(currentPath)) {
           link.setAttribute("aria-current", "page");
         }
       } catch {
@@ -208,6 +167,12 @@
       viewport.setAttribute("aria-label", current.alt || `Grafik ${index + 1} von ${images.length}`);
     };
 
+    viewport.tabIndex = 0;
+    viewport.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      show(index + (event.key === "ArrowRight" ? 1 : -1));
+    });
     const show = (nextIndex) => {
       index = (nextIndex + images.length) % images.length;
       render();
@@ -296,7 +261,7 @@
       historyDetail.classList.remove("history-animate");
       void historyDetail.offsetWidth;
       historyDetail.classList.add("history-animate");
-      if (scroll) tabs[position].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      if (scroll) tabs[position].scrollIntoView({ block: "nearest", inline: "center", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     };
     tabs.forEach((button, position) => {
       button.addEventListener("click", () => select(position));

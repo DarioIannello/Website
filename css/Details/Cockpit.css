@@ -39,7 +39,7 @@
   gap: 18px;
   margin-top: 15px;
 }
-.drivers h2 {
+.drivers :is(h2,h3,h4) {
   font-size: var(--font-sizetext);
   margin: 0;
   text-transform: uppercase;
