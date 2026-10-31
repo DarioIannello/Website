@@ -11,25 +11,31 @@
     <meta property="og:description" content="Die Persönlichkeiten und Geschichten der KRL Icons: unsere Hall of Fame im Simracing." />
     <meta property="og:url" content="https://katzes-racing-league.de/icons" />
     <meta property="og:image" content="https://katzes-racing-league.de/resources/pictures/general/krllogos/KRL_Community4.png" />
-    <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/icons.styles.css" />
-    <link rel="stylesheet" href="../css/navbar.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/icons.styles.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
     <link
       rel="icon"
       type="image/png"
-      href="../resources/pictures/general/krllogos/KRL_Community4.png"
+      href="/resources/optimized/KRL_Community4-icon-32.png"
     />
     <link rel="stylesheet" href="/css/modern.css" />
-  </head>
+    <link rel="preload" href="/resources/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/christmas.css" />
+  <script src="/js/site-config.js"></script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KRL Icons – Hall of Fame | Katzes Racing League" />
+  <meta name="twitter:description" content="Die Persönlichkeiten und Geschichten der KRL Icons: unsere Hall of Fame im Simracing." />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:image:alt" content="Katzes Racing League – Simracing und Community" />
+</head>
   <body>
     <header>
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <!-- Logo der Liga -->
-        <a href="https://katzes-racing-league.de/">
+        <a href="/">
           <div class="logo">
-            <img
+            <img srcset="/resources/optimized/KRL_Community4-160.webp 160w, /resources/optimized/KRL_Community4-320.webp 320w" sizes="64px" decoding="async" width="656" height="656"
               src="/resources/pictures/general/krllogos/KRL_Community4.png"
               alt="Liga Logo"
             />
@@ -37,49 +43,51 @@
         </a>
 
         <!-- Menü-Button für mobile Ansicht -->
-        <button class="menu-toggle">☰</button>
+        <button type="button" class="menu-toggle" aria-label="Menü öffnen" aria-controls="main-navigation" aria-expanded="false">☰</button>
 
         <!-- Hauptnavigationslinks -->
-        <ul class="nav-links">
+        <ul class="nav-links" id="main-navigation">
+          <li data-seasonal><a class="advent-nav-link" href="/weihnachtskalender">Adventskalender <span aria-hidden="true">🎄</span></a></li>
           <li class="dropdown">
-            <a class="Formel1">KRL F1 Liga</a>
+            <button type="button" class="Formel1">KRL F1 Liga</button>
             <ul class="dropdown-content f1ligen">
+              <li><a href="/samstagsliga">Samstagsliga (Archiv)</a></li>
               <li class="text1">
-                <a href="https://katzes-racing-league.de/freitagsliga"
+                <a href="/freitagsliga"
                   >Freitagsliga</a
                 >
               </li>
 
               <li class="text3">
-                <a href="https://katzes-racing-league.de/sonntagsliga"
+                <a href="/sonntagsliga"
                   >Sonntagsliga</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/race-director-notes"
+                <a href="/f1/race-director-notes"
                   >RDN</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/regelwerk"
+                <a href="/f1/regelwerk"
                   >Regelwerk</a
                 >
               </li>
             </ul>
           </li>
           <li class="dropdown">
-            <a class="lmu-nav" href="https://katzes-racing-league.de/lmu"
+            <a class="lmu-nav" href="/lmu"
               >KRL LMU LIGA</a
-            >
+            ><button type="button" class="submenu-toggle" aria-label="Untermenü Le Mans Ultimate öffnen"><span aria-hidden="true">⌄</span></button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
                 <a
-                  href="https://katzes-racing-league.de/lmu/race-director-notes"
+                  href="/lmu/race-director-notes"
                   >RDN</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/lmu/regelwerk"
+                <a href="/lmu/regelwerk"
                   >Regelwerk</a
                 >
               </li>
@@ -88,20 +96,21 @@
           <li>
             <a
               class="WDL-nav"
-              href="https://katzes-racing-league.de/wettkampf-der-ligen"
+              href="/wettkampf-der-ligen"
               >Wettkampf der Ligen</a
             >
           </li>
           <li>
-            <a class="ETeam" href="https://katzes-racing-league.de/endurance"
+            <a class="ETeam" href="/endurance"
               >Endurance</a
             >
           </li>
           <li class="dropdown">
-            <a class="Formel1">Sonstiges</a>
+            <button type="button" class="Formel1">Sonstiges</button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
-                <a href="https://katzes-racing-league.de/icons">Icons</a>
+                <a href="/icons">Icons</a>
+              </li><li><a href="/krlhelp">Hilfe &amp; Guides</a>
               </li>
               <li class="text3">
                 <a href="https://xoose.de/krl/">Merch Shop</a>
@@ -115,35 +124,17 @@
         </ul>
       </nav>
     </header>
+    <div class="christmas-ribbon" data-seasonal>
+      <span class="christmas-ribbon-label">WINTER PADDOCK / <span data-advent-year>2026</span></span>
+      <a href="/weihnachtskalender">24 Türchen für unsere Community →</a>
+      <button type="button" class="christmas-motion" disabled>Bewegung pausieren</button>
+    </div>
 
-    <script>
-      const menuToggle = document.querySelector(".menu-toggle");
-      const navLinks = document.querySelector(".nav-links");
-
-      menuToggle.addEventListener("click", () => {
-        navLinks.classList.toggle("open");
-      });
-
-      // Optional: Klick außerhalb schließt das Menü
-      document.addEventListener("click", (e) => {
-        if (!e.target.closest("nav")) {
-          navLinks.classList.remove("open");
-        }
-      });
-      //Scroolbar
-      window.addEventListener("scroll", () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.body.scrollHeight - window.innerHeight;
-        const scrollPercent = (scrollTop / docHeight) * 100;
-        document.getElementById("progressBar").style.width =
-          scrollPercent + "%";
-      });
-    </script>
 
     <main class="icons-page">
       <section class="icons-hero" aria-labelledby="icons-title">
         <div class="icons-hero-badge">
-          <img src="/resources/pictures/general/krllogos/KRL_Community4.png" alt="KRL Community Logo" />
+          <img srcset="/resources/optimized/KRL_Community4-160.webp 160w, /resources/optimized/KRL_Community4-320.webp 320w" sizes="(max-width: 640px) 128px, 240px" decoding="async" width="656" height="656" src="/resources/pictures/general/krllogos/KRL_Community4.png" alt="KRL Community Logo" />
           <span>HALL OF FAME</span>
         </div>
         <div class="icons-hero-copy">
@@ -167,7 +158,7 @@
         <div class="icons-gallery">
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>ALARIC01</h2>
+          <h3>ALARIC01</h3>
         </header>
         <div class="blocktext">
           Paul ist Ligagründer der Katzes Racing League. Nach einer
@@ -206,7 +197,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>BERT</h2>
+          <h3>BERT</h3>
         </header>
         <div class="blocktext">
           Malte ist Fahrer der Stunde Null und hat die KRL als Admin, Steward,
@@ -242,7 +233,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>SCHENICO</h2>
+          <h3>SCHENICO</h3>
         </header>
         <div class="blocktext">
           Nico ist nicht nur einer der zuverlässigsten Fahrer, die jemals Teil
@@ -275,7 +266,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>SHELBY182009</h2>
+          <h3>SHELBY182009</h3>
         </header>
         <div class="blocktext">
           Kevin ist über mehrere Jahre aktiv in der KRL gefahren und brachte
@@ -296,7 +287,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>TOASTIXX</h2>
+          <h3>TOASTIXX</h3>
         </header>
         <div class="blocktext">
           Maik ist seit Ende 2016 Teil der Liga und hat sich durch sein
@@ -319,7 +310,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>RUBEN</h2>
+          <h3>RUBEN</h3>
         </header>
         <div class="blocktext">
           Ruben ist nicht nur Fahrer seit der ersten Stunde, sondern auch einer
@@ -350,7 +341,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>SUNNY</h2>
+          <h3>SUNNY</h3>
         </header>
         <div class="blocktext">
           Markus hat die KRL über mehrere Jahre als Admin, sowie Liga- &
@@ -374,7 +365,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>YANNICK</h2>
+          <h3>YANNICK</h3>
         </header>
         <div class="blocktext">
           Yannick ist ein unermüdliches Mitglied unserer Liga. Er hat seit der
@@ -392,7 +383,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>CORNI</h2>
+          <h3>CORNI</h3>
         </header>
         <div class="blocktext">
           Alexander hat die KRL über mehrere Saisons als Admin, Kommentator,
@@ -416,7 +407,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>MARVIN</h2>
+          <h3>MARVIN</h3>
         </header>
         <div class="blocktext">
           Marvin ist bereits von Beginn an Teil der KRL-Community und hat sich
@@ -435,7 +426,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>MOMOMCFLY</h2>
+          <h3>MOMOMCFLY</h3>
         </header>
         <div class="blocktext">
           Maurice ist bereits seit 2018 Teil der KRL. Seitdem hat er uns als
@@ -463,7 +454,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>MRSIRDAVIDOFF</h2>
+          <h3>MRSIRDAVIDOFF</h3>
         </header>
         <div class="blocktext">
           Jan-Patrick hat die KRL in den Anfangsjahren geprägt und mitgestaltet.
@@ -490,7 +481,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>EMESHA</h2>
+          <h3>EMESHA</h3>
         </header>
         <div class="blocktext">
           Marco ist seit 2018 Teil der KRL und hat sich seitdem durch sein
@@ -511,7 +502,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>SUSHINGER</h2>
+          <h3>SUSHINGER</h3>
         </header>
         <div class="blocktext">
           Sushinger ist nicht nur für die vielen Rennen die er bisher in der KRL
@@ -538,7 +529,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>MICHEL</h2>
+          <h3>MICHEL</h3>
         </header>
         <div class="blocktext">
           Michel hat sich über die letzten Jahre als Community-Mitglied
@@ -561,7 +552,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>GAMEX</h2>
+          <h3>GAMEX</h3>
         </header>
         <div class="blocktext">
           Steven ist ein langjähriges und geschätztes Mitglied der
@@ -585,7 +576,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>DXZXPTI0N</h2>
+          <h3>DXZXPTI0N</h3>
         </header>
         <div class="blocktext">
           Bjarne, auch bekannt als dxzxpti0n, ist seit vielen Jahren ein
@@ -615,7 +606,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>M@XS</h2>
+          <h3>M@XS</h3>
         </header>
         <div class="blocktext">
           Max ist der Beweis dafür, dass man kein offizielles Amt in der
@@ -650,7 +641,7 @@
       </article>
       <article class="icon-profile">
         <header class="icon-profile-header">
-          <h2>JAN</h2>
+          <h3>JAN</h3>
         </header>
         <div class="blocktext">
           Jan ist seit Ende der Saison F1 2020 Teil der KRL. Zunächst als
@@ -685,49 +676,48 @@
       <div class="container">
         <span
           >© 2024-2026 Katzes Racing League. All rights reserved. -
-          <a href="https://katzes-racing-league.de/changelog"
+          <a href="/changelog"
             >Version: 03.01.00</a
           >
           - </span
-        ><a href="https://katzes-racing-league.de/impressum">Impressum</a>
+        ><a href="/impressum">Impressum</a>
       </div>
       <div>
         <a href="https://discord.gg/2r9wDfKdSB">
-          <img
-            src="../resources/pictures/general/socials/discord.png"
-            alt="discord"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/discord.png"
+            alt="Discord"
           />
         </a>
         <a href="https://twitch.tv/katzesracingleague">
-          <img
-            src="../resources/pictures/general/socials/twitch.png"
-            alt="twitch"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/twitch.png"
+            alt="Twitch"
           />
         </a>
         <a href="https://youtube.com/@KatzesRacingLeague">
-          <img
-            src="../resources/pictures/general/socials/youtube.png"
-            alt="youtube"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/youtube.png"
+            alt="YouTube"
           />
         </a>
         <a href="https://instagram.com/katzesracingleague">
-          <img
-            src="../resources/pictures/general/socials/instagram.png"
-            alt="instagram"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/instagram.png"
+            alt="Instagram"
           />
         </a>
         <a href="https://tiktok.com/@katzesracingleaguef1ligs">
-          <img
-            src="../resources/pictures/general/socials/tiktok.png"
-            alt="tiktok"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/tiktok.png"
+            alt="TikTok"
           />
         </a>
       </div>
     </footer>
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="../js/script.js"></script>
+    <script src="/js/script.js"></script>
     <script src="/js/modern.js" defer></script>
+    <script src="/js/christmas.js" defer></script>
   </body>
 </html>
 

@@ -1,15 +1,15 @@
 // Slideshow 1
 const imagePaths = [
-  "F1Logos/16.png",
-  "F1Logos/17.png",
-  "F1Logos/18.png",
-  "F1Logos/19.png",
-  "F1Logos/20.png",
-  "F1Logos/21.png",
-  "F1Logos/22.png",
-  "F1Logos/23.png",
-  "F1Logos/24.png",
-  "F1Logos/25.png",
+  "/F1Logos/16.png",
+  "/F1Logos/17.png",
+  "/F1Logos/18.png",
+  "/F1Logos/19.png",
+  "/F1Logos/20.png",
+  "/F1Logos/21.png",
+  "/F1Logos/22.png",
+  "/F1Logos/23.png",
+  "/F1Logos/24.png",
+  "/F1Logos/25.png",
 ];
 const track = document.getElementById("slider-track");
 const allImages = imagePaths.concat(imagePaths); // Duplizieren für Endlosschleife

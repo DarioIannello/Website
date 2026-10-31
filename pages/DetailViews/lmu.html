@@ -17,27 +17,29 @@
     <link rel="stylesheet" href="/css/Details/ZeitstrahlLigen.css" />
     <link rel="stylesheet" href="/css/Details/StandingsLigenSeiten.css" />
     <link rel="stylesheet" href="/css/lmu.styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-    />
     <link
       rel="icon"
       type="image/png"
-      href="/resources/pictures/general/krllogos/KRL_LMU.png"
+      href="/resources/optimized/KRL_LMU-icon-32.png"
     />
     <link rel="stylesheet" href="/css/modern.css" />
-  </head>
+    <link rel="preload" href="/resources/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/christmas.css" />
+  <script src="/js/site-config.js"></script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Le Mans Ultimate Liga | Katzes Racing League" />
+  <meta name="twitter:description" content="Die KRL Le Mans Ultimate Liga: Fahrerfeld, Rennkalender und WM-Stände im Überblick." />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:image:alt" content="Katzes Racing League – Simracing und Community" />
+</head>
 
   <body>
     <header>
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <!-- Logo der Liga -->
-        <a href="https://katzes-racing-league.de/">
+        <a href="/">
           <div class="logo">
-            <img
+            <img srcset="/resources/optimized/KRL_LMU-160.webp 160w, /resources/optimized/KRL_LMU-320.webp 320w" sizes="64px" decoding="async" width="656" height="656"
               src="/resources/pictures/general/krllogos/KRL_LMU.png"
               alt="Liga Logo"
             />
@@ -45,49 +47,51 @@
         </a>
 
         <!-- Menü-Button für mobile Ansicht -->
-        <button class="menu-toggle">☰</button>
+        <button type="button" class="menu-toggle" aria-label="Menü öffnen" aria-controls="main-navigation" aria-expanded="false">☰</button>
 
         <!-- Hauptnavigationslinks -->
-        <ul class="nav-links">
+        <ul class="nav-links" id="main-navigation">
+          <li data-seasonal><a class="advent-nav-link" href="/weihnachtskalender">Adventskalender <span aria-hidden="true">🎄</span></a></li>
           <li class="dropdown">
-            <a class="Formel1">KRL F1 Liga</a>
+            <button type="button" class="Formel1">KRL F1 Liga</button>
             <ul class="dropdown-content f1ligen">
+              <li><a href="/samstagsliga">Samstagsliga (Archiv)</a></li>
               <li class="text1">
-                <a href="https://katzes-racing-league.de/freitagsliga"
+                <a href="/freitagsliga"
                   >Freitagsliga</a
                 >
               </li>
 
               <li class="text3">
-                <a href="https://katzes-racing-league.de/sonntagsliga"
+                <a href="/sonntagsliga"
                   >Sonntagsliga</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/race-director-notes"
+                <a href="/f1/race-director-notes"
                   >RDN</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/regelwerk"
+                <a href="/f1/regelwerk"
                   >Regelwerk</a
                 >
               </li>
             </ul>
           </li>
           <li class="dropdown">
-            <a class="lmu-nav" href="https://katzes-racing-league.de/lmu"
+            <a class="lmu-nav" href="/lmu"
               >KRL LMU LIGA</a
-            >
+            ><button type="button" class="submenu-toggle" aria-label="Untermenü Le Mans Ultimate öffnen"><span aria-hidden="true">⌄</span></button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
                 <a
-                  href="https://katzes-racing-league.de/lmu/race-director-notes"
+                  href="/lmu/race-director-notes"
                   >RDN</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/lmu/regelwerk"
+                <a href="/lmu/regelwerk"
                   >Regelwerk</a
                 >
               </li>
@@ -96,20 +100,21 @@
           <li>
             <a
               class="WDL-nav"
-              href="https://katzes-racing-league.de/wettkampf-der-ligen"
+              href="/wettkampf-der-ligen"
               >Wettkampf der Ligen</a
             >
           </li>
           <li>
-            <a class="ETeam" href="https://katzes-racing-league.de/endurance"
+            <a class="ETeam" href="/endurance"
               >Endurance</a
             >
           </li>
           <li class="dropdown">
-            <a class="Formel1">Sonstiges</a>
+            <button type="button" class="Formel1">Sonstiges</button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
-                <a href="https://katzes-racing-league.de/icons">Icons</a>
+                <a href="/icons">Icons</a>
+              </li><li><a href="/krlhelp">Hilfe &amp; Guides</a>
               </li>
               <li class="text3">
                 <a href="https://xoose.de/krl/">Merch Shop</a>
@@ -123,236 +128,218 @@
         </ul>
       </nav>
 
-      <script>
-        const menuToggle = document.querySelector(".menu-toggle");
-        const navLinks = document.querySelector(".nav-links");
-
-        menuToggle.addEventListener("click", () => {
-          navLinks.classList.toggle("open");
-        });
-
-        // Optional: Klick außerhalb schließt das Menü
-        document.addEventListener("click", (e) => {
-          if (!e.target.closest("nav")) {
-            navLinks.classList.remove("open");
-          }
-        });
-        //Scroolbar
-        window.addEventListener("scroll", () => {
-          const scrollTop = window.scrollY;
-          const docHeight = document.body.scrollHeight - window.innerHeight;
-          const scrollPercent = (scrollTop / docHeight) * 100;
-          document.getElementById("progressBar").style.width =
-            scrollPercent + "%";
-        });
-      </script>
-
-      <div id="progressBar"></div>
+      <div id="progressBar" aria-hidden="true"></div>
     </header>
+    <div class="christmas-ribbon" data-seasonal>
+      <span class="christmas-ribbon-label">WINTER PADDOCK / <span data-advent-year>2026</span></span>
+      <a href="/weihnachtskalender">24 Türchen für unsere Community →</a>
+      <button type="button" class="christmas-motion" disabled>Bewegung pausieren</button>
+    </div>
+
 
     <main>
       <div class="header lmu-hero">
         <div>
           <h1>LE MANS <span>ULTIMATE.</span></h1>
         </div>
-        <img src="/resources/pictures/general/krllogos/KRL_LMU.png" alt="KRL Le Mans Ultimate Liga Logo" loading="lazy" />
+        <img srcset="/resources/optimized/KRL_LMU-160.webp 160w, /resources/optimized/KRL_LMU-320.webp 320w" sizes="(max-width: 640px) 128px, 240px" decoding="async" width="656" height="656" src="/resources/pictures/general/krllogos/KRL_LMU.png" alt="KRL Le Mans Ultimate Liga Logo" loading="lazy" />
       </div>
       <div class="features">
         <div class="feature-item">
-          <i class="fas fa-car"></i>
+          <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#car"></use></svg>
           <p>GT3 - Freie Fahrzeugwahl</p>
         </div>
         <div class="feature-item">
-          <i class="fas fa-flag-checkered"></i>
+          <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#flag-checkered"></use></svg>
           <p>3 Fahrer pro Team</p>
         </div>
         <div class="feature-item">
-          <i class="fab fa-twitch"></i>
+          <img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/twitch.png" alt="" aria-hidden="true" width="28" height="28" />
           <p>Sonntag 19:00 Uhr</p>
         </div>
       </div>
 
       <h2 class="lmu-section-title">FAHRERFELD</h2>
-      <section class="f1-driver-grid">
+      <section class="f1-driver-grid" aria-label="Fahrerfeld">
         <div class="team-card">
-          <h2>A.C.N. Racing</h2>
+          <h3>A.C.N. Racing</h3>
           <div class="drivers">
             <div>
-              <h2>P. SCHOBER</h2>
+              <h4>P. SCHOBER</h4>
             </div>
             <div>
-              <h2>A. SNIZEK</h2>
+              <h4>A. SNIZEK</h4>
             </div>
             <div>
-              <h2>L. KLEIN</h2>
+              <h4>L. KLEIN</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Blackline Racing</h2>
+          <h3>Blackline Racing</h3>
           <div class="drivers">
             <div>
-              <h2>V. SIMPLY</h2>
+              <h4>V. SIMPLY</h4>
             </div>
             <div>
-              <h2>J. VAUPEL</h2>
+              <h4>J. VAUPEL</h4>
             </div>
             <div>
-              <h2>M. OTTEN</h2>
+              <h4>M. OTTEN</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Erdbeermarmelade</h2>
+          <h3>Erdbeermarmelade</h3>
           <div class="drivers">
             <div>
-              <h2>M. NEUBER</h2>
+              <h4>M. NEUBER</h4>
             </div>
             <div>
-              <h2>J. SINGH</h2>
+              <h4>J. SINGH</h4>
             </div>
             <div>
-              <h2>M. STOLL</h2>
+              <h4>M. STOLL</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Leopard Motorsport</h2>
+          <h3>Leopard Motorsport</h3>
           <div class="drivers">
             <div>
-              <h2>F. BERGMANN</h2>
+              <h4>F. BERGMANN</h4>
             </div>
             <div>
-              <h2>F. SCHUSTER</h2>
+              <h4>F. SCHUSTER</h4>
             </div>
             <div>
-              <h2>A. LEHMANN</h2>
+              <h4>A. LEHMANN</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Mexximus Prime Racing</h2>
+          <h3>Mexximus Prime Racing</h3>
           <div class="drivers">
             <div>
-              <h2>J. ODERMATT</h2>
+              <h4>J. ODERMATT</h4>
             </div>
             <div>
-              <h2>J. JURACAI</h2>
+              <h4>J. JURACAI</h4>
             </div>
             <div>
-              <h2>M. MÜLLER</h2>
+              <h4>M. MÜLLER</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Mythen Racing</h2>
+          <h3>Mythen Racing</h3>
           <div class="drivers">
             <div>
-              <h2>U. ROTHENFLUH</h2>
+              <h4>U. ROTHENFLUH</h4>
             </div>
             <div>
-              <h2>H. NORINHA</h2>
+              <h4>H. NORINHA</h4>
             </div>
             <div>
-              <h2>M. LINDNER</h2>
+              <h4>M. LINDNER</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Plan C Racing</h2>
+          <h3>Plan C Racing</h3>
           <div class="drivers">
             <div>
-              <h2>H. RACINGPOTTER</h2>
+              <h4>H. RACINGPOTTER</h4>
             </div>
             <div>
-              <h2>J. AKRITIDIS</h2>
+              <h4>J. AKRITIDIS</h4>
             </div>
             <div>
-              <h2>L. DECKERS</h2>
+              <h4>L. DECKERS</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>PROJECT.D</h2>
+          <h3>PROJECT.D</h3>
           <div class="drivers">
             <div>
-              <h2>M. HOELZER</h2>
+              <h4>M. HOELZER</h4>
             </div>
             <div>
-              <h2>D. MUELLER</h2>
+              <h4>D. MUELLER</h4>
             </div>
             <div>
-              <h2>M. BRUHN</h2>
+              <h4>M. BRUHN</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Sch(R)ott Gaming</h2>
+          <h3>Sch(R)ott Gaming</h3>
           <div class="drivers">
             <div>
-              <h2>L. VON HOF</h2>
+              <h4>L. VON HOF</h4>
             </div>
             <div>
-              <h2>Y. FRICKE</h2>
+              <h4>Y. FRICKE</h4>
             </div>
             <div>
-              <h2>P. R32</h2>
+              <h4>P. R32</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Sinful Titans Racing</h2>
+          <h3>Sinful Titans Racing</h3>
           <div class="drivers">
             <div>
-              <h2>M. DITTMAIER</h2>
+              <h4>M. DITTMAIER</h4>
             </div>
             <div>
-              <h2>L. HERMANN</h2>
+              <h4>L. HERMANN</h4>
             </div>
             <div>
-              <h2>V. LOKI</h2>
+              <h4>V. LOKI</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Team Spica</h2>
+          <h3>Team Spica</h3>
           <div class="drivers">
             <div>
-              <h2>F. GRUENER</h2>
+              <h4>F. GRUENER</h4>
             </div>
             <div>
-              <h2>A. LUCA</h2>
+              <h4>A. LUCA</h4>
             </div>
             <div>
-              <h2>FREI</h2>
+              <h4>FREI</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>TNT Racing Team</h2>
+          <h3>TNT Racing Team</h3>
           <div class="drivers">
             <div>
-              <h2>M. LEHMBERG</h2>
+              <h4>M. LEHMBERG</h4>
             </div>
             <div>
-              <h2>L. IMPULSIV</h2>
+              <h4>L. IMPULSIV</h4>
             </div>
             <div>
-              <h2>M. SIMROTH</h2>
+              <h4>M. SIMROTH</h4>
             </div>
           </div>
         </div>
         <div class="team-card">
-          <h2>Wylde13 Motorsport</h2>
+          <h3>Wylde13 Motorsport</h3>
           <div class="drivers">
             <div>
-              <h2>C. MARTIN</h2>
+              <h4>C. MARTIN</h4>
             </div>
             <div>
-              <h2>S. VREUND</h2>
+              <h4>S. VREUND</h4>
             </div>
             <div>
-              <h2>FREI</h2>
+              <h4>FREI</h4>
             </div>
           </div>
         </div>
@@ -365,35 +352,35 @@
             <button class="carousel-btn prev">&#10094;</button>
             <div class="carousel-track-container">
               <div class="carousel-track">
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/lmu/standings/DriverTeamStandings_1.png"
                   alt="WM 1"
                 />
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/lmu/standings/DriverTeamStandings_2.png"
                   alt="WM 2"
                 />
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/lmu/standings/DriverTeamStandings_3.png"
                   alt="WM 3"
                 />
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/lmu/standings/DriverTeamStandings_4.png"
                   alt="WM 4"
                 />
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/lmu/standings/DriverTeamStandings_5.png"
                   alt="WM 5"
                 />
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/lmu/standings/DriverTeamStandings_6.png"
                   alt="WM 6"
                 />
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/lmu/standings/DriverTeamStandings_7.png"
                   alt="WM 7"
                 />
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/lmu/standings/DriverTeamStandings_8.png"
                   alt="WM 8"
                 />
@@ -517,46 +504,47 @@
       <div class="container">
         <span
           >© 2024-2026 Katzes Racing League. All rights reserved. -
-          <a href="https://katzes-racing-league.de/changelog"
+          <a href="/changelog"
             >Version: 03.01.00</a
           >
           - </span
-        ><a href="https://katzes-racing-league.de/impressum">Impressum</a>
+        ><a href="/impressum">Impressum</a>
       </div>
       <div>
         <a href="https://discord.gg/2r9wDfKdSB">
-          <img
-            src="../../../resources/pictures/general/socials/discord.png"
-            alt="discord"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/discord.png"
+            alt="Discord"
           />
         </a>
         <a href="https://twitch.tv/katzesracingleague">
-          <img
-            src="../../../resources/pictures/general/socials/twitch.png"
-            alt="twitch"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/twitch.png"
+            alt="Twitch"
           />
         </a>
         <a href="https://youtube.com/@KatzesRacingLeague">
-          <img
-            src="../../../resources/pictures/general/socials/youtube.png"
-            alt="youtube"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/youtube.png"
+            alt="YouTube"
           />
         </a>
         <a href="https://instagram.com/katzesracingleague">
-          <img
-            src="../../../resources/pictures/general/socials/instagram.png"
-            alt="instagram"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/instagram.png"
+            alt="Instagram"
           />
         </a>
         <a href="https://tiktok.com/@katzesracingleaguef1liga">
-          <img
-            src="../../../resources/pictures/general/socials/tiktok.png"
-            alt="tiktok"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/tiktok.png"
+            alt="TikTok"
           />
         </a>
       </div>
     </footer>
     <script src="/js/modern.js" defer></script>
+    <script src="/js/christmas.js" defer></script>
   </body>
 </html>
 

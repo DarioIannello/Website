@@ -124,7 +124,7 @@ class VisualStructureTests(unittest.TestCase):
 
     def test_organizer_and_decorative_eyebrows(self):
         home = page("index.html")
-        self.assertIn("<h2>DXZXPTI0N</h2>", home)
+        self.assertIn("<h3>DXZXPTI0N</h3>", home)
         for file in ("pages/rdn_f1.html", "pages/rdn_lmu.html", "pages/DetailViews/wdl.html"):
             self.assertNotIn(" · ", page(file))
 

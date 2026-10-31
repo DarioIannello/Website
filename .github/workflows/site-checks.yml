@@ -1,0 +1,35 @@
+name: Check static KRL website
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Existing tests and site integrity
+        run: python3 -m unittest discover -s tests -p 'test_*.py' -v
+      - name: Seasonal configuration and calendar rules
+        run: |
+          node tests/christmas-theme.test.cjs
+          node tests/advent-calendar.test.cjs
+      - name: JavaScript syntax
+        run: |
+          for source in js/*.js data/advent-questions.js; do
+            node --check "$source"
+          done

@@ -1,0 +1,95 @@
+{
+  "date": "2026-10-31",
+  "baseline_commit": "64d402e18b7e981c9039d0b8d74d8076ffaafe09",
+  "python_tests_passed": 24,
+  "node_tests_passed": 21,
+  "public_pages": 16,
+  "widths": [
+    320,
+    375,
+    430,
+    768,
+    1024,
+    1440,
+    1920
+  ],
+  "full_browser_layouts_passed": 224,
+  "targeted_final_layouts_passed": 42,
+  "browser_failures": 0,
+  "axe_version": "4.11.0",
+  "axe_automatic_violations": 0,
+  "axe_full_audits_with_incomplete_manual_contrast_checks": 40,
+  "local_performance": [
+    {
+      "mode": "winter",
+      "width": 375,
+      "route": "/",
+      "lcp": 196,
+      "cls": 0,
+      "encodedResourceBytes": 1147438
+    },
+    {
+      "mode": "winter",
+      "width": 375,
+      "route": "/weihnachtskalender",
+      "lcp": 64,
+      "cls": 0,
+      "encodedResourceBytes": 269080
+    },
+    {
+      "mode": "winter",
+      "width": 1440,
+      "route": "/",
+      "lcp": 232,
+      "cls": 0,
+      "encodedResourceBytes": 1286752
+    },
+    {
+      "mode": "winter",
+      "width": 1440,
+      "route": "/weihnachtskalender",
+      "lcp": 112,
+      "cls": 0,
+      "encodedResourceBytes": 293006
+    },
+    {
+      "mode": "normal",
+      "width": 375,
+      "route": "/",
+      "lcp": 184,
+      "cls": 0,
+      "encodedResourceBytes": 1130282
+    },
+    {
+      "mode": "normal",
+      "width": 375,
+      "route": "/weihnachtskalender",
+      "lcp": 68,
+      "cls": 0,
+      "encodedResourceBytes": 251922
+    },
+    {
+      "mode": "normal",
+      "width": 1440,
+      "route": "/",
+      "lcp": 180,
+      "cls": 0,
+      "encodedResourceBytes": 1269596
+    },
+    {
+      "mode": "normal",
+      "width": 1440,
+      "route": "/weihnachtskalender",
+      "lcp": 68,
+      "cls": 1.7894101240997944e-05,
+      "encodedResourceBytes": 275848
+    }
+  ],
+  "limitations": [
+    "Local metrics are not production Core Web Vitals field data.",
+    "Some gradient/image contrast checks require manual review.",
+    "PDF contents and external destinations are outside the DOM audit.",
+    "GitHub Actions workflow has not been executed remotely.",
+    "No submission backend exists; no answers are sent or stored."
+  ]
+}

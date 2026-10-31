@@ -150,8 +150,8 @@
   object-fit: cover;
 }
 
-.admin-card h2,
-.admin-card2 h2 {
+.admin-card :is(h2,h3),
+.admin-card2 :is(h2,h3) {
   margin: 10px 0 5px 0;
   font-size: 33px;
   color: #ffffff;
