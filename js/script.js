@@ -14,12 +14,14 @@ const imagePaths = [
 const track = document.getElementById("slider-track");
 const allImages = imagePaths.concat(imagePaths); // Duplizieren für Endlosschleife
 
-allImages.forEach((src) => {
-  const img = document.createElement("img");
-  img.src = src;
-  img.alt = "Slideshow Bild";
-  track.appendChild(img);
-});
+if (track) {
+  allImages.forEach((src) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Slideshow Bild";
+    track.appendChild(img);
+  });
+}
 
 const textItems = [
   "1. Bahrain",
@@ -45,17 +47,19 @@ const textItems = [
 const track2 = document.getElementById("slider-track2");
 const allTextItems = textItems.concat(textItems); // doppeln für Endlosschleife
 
-allTextItems.forEach((text, index) => {
-  const div = document.createElement("div");
-  div.classList.add("text-slide");
-  div.textContent = text;
+if (track2) {
+  allTextItems.forEach((text, index) => {
+    const div = document.createElement("div");
+    div.classList.add("text-slide");
+    div.textContent = text;
 
-  if (index < 10) {
-    div.style.color = "var(--sundaysplit)";
-  }
+    if (index < 10) {
+      div.style.color = "var(--sundaysplit)";
+    }
 
-  track2.appendChild(div);
-});
+    track2.appendChild(div);
+  });
+}
 
 //Counter
 window.addEventListener("DOMContentLoaded", () => {
@@ -109,3 +113,4 @@ window.addEventListener("DOMContentLoaded", () => {
     observer.observe(counter);
   });
 });
+

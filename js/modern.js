@@ -102,4 +102,34 @@
     if (!img.hasAttribute("loading")) img.loading = "lazy";
     if (!img.hasAttribute("decoding")) img.decoding = "async";
   });
+
+  // Legacy rules pages contain empty chapter anchors; populate them from their targets.
+  document.querySelectorAll("#regelListe a[href^='#']").forEach((link) => {
+    const id = link.getAttribute("href").slice(1);
+    const heading = document.getElementById(id)?.querySelector("h2");
+    if (heading) link.textContent = heading.textContent.trim();
+    else link.parentElement.hidden = true;
+  });
+
+  // GP results use their image's actual aspect ratio, including slide changes.
+  document.querySelectorAll(".middle-carousel .carousel").forEach((carousel) => {
+    const viewport = carousel.querySelector(".carousel-track-container");
+    const track = carousel.querySelector(".carousel-track");
+    const images = [...(track?.querySelectorAll("img") || [])];
+    if (!viewport || !track || !images.length) return;
+
+    const fitCurrentImage = () => {
+      const width = images[0].getBoundingClientRect().width;
+      if (!width) return;
+      const offset = Math.abs(Number(track.style.transform.match(/-?\d+(?:\.\d+)?/)?.[0] || 0));
+      const index = Math.max(0, Math.min(images.length - 1, Math.round(offset / width)));
+      const height = images[index].getBoundingClientRect().height;
+      if (height) viewport.style.height = `${height}px`;
+    };
+
+    images.forEach((image) => image.addEventListener("load", fitCurrentImage));
+    new MutationObserver(fitCurrentImage).observe(track, { attributes: true, attributeFilter: ["style"] });
+    window.addEventListener("resize", fitCurrentImage);
+    fitCurrentImage();
+  });
 })();
