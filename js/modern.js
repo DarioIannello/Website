@@ -243,16 +243,38 @@
     select(history.length - 1, false);
   }
 
-  // Use the same recognizable F1 team labels alongside all league line-ups.
-  if (["friday", "sunday"].includes(document.body.dataset.theme)) {
-    document.querySelectorAll(".f1-driver-grid .team-card").forEach((card) => {
-      const image = card.querySelector("img");
-      const drivers = card.querySelector(".drivers");
-      if (!image || !drivers) return;
-      const label = document.createElement("span");
-      label.className = "lineup-team-name";
-      label.textContent = image.alt;
-      card.insertBefore(label, drivers);
+  // Seamless, viewport-filling F1 logo strip. The original page scripts build
+  // two identical runs; keep one run and duplicate it as often as needed.
+  document.querySelectorAll(".slider-track").forEach((track) => {
+    const original = [...track.children];
+    if (original.length < 2) return;
+    const count = original.length % 2 === 0 ? original.length / 2 : original.length;
+    const segment = document.createElement("div");
+    segment.className = "logo-marquee-segment";
+    original.slice(0, count).forEach((item) => segment.appendChild(item));
+    let resizeTimer;
+
+    const rebuild = () => {
+      track.classList.remove("logo-marquee-ready");
+      track.replaceChildren(segment);
+      const step = segment.scrollWidth;
+      const viewWidth = track.parentElement?.clientWidth || window.innerWidth;
+      if (!step) return;
+      const copies = Math.max(2, Math.ceil(viewWidth / step) + 2);
+      for (let i = 1; i < copies; i++) {
+        const clone = segment.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        track.appendChild(clone);
+      }
+      track.style.setProperty("--logo-shift", `${step}px`);
+      track.style.setProperty("--logo-duration", `${Math.max(22, Math.round(step / 32))}s`);
+      track.classList.add("logo-marquee-ready");
+    };
+
+    rebuild();
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(rebuild, 120);
     });
-  }
+  });
 })();
