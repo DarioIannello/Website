@@ -48,6 +48,10 @@ class VisualStructureTests(unittest.TestCase):
         self.assertNotIn('class="e-roster"', endurance)
         self.assertIn("<h3>NYSTHO</h3></div>", endurance)
         self.assertIn("<h3>HAMMDALL</h3></div>", endurance)
+        self.assertEqual(endurance.count("e-title-word"), 3)
+        self.assertNotIn(
+            "Die Termine werden aus dem offiziellen Eventkalender", endurance
+        )
 
     def test_leagues_feature_new_points_and_contacts(self):
         wdl = page("pages/DetailViews/wdl.html")
@@ -59,6 +63,10 @@ class VisualStructureTests(unittest.TestCase):
         for document in (wdl, lmu):
             self.assertIn("punkte-container points-showcase", document)
         self.assertEqual(wdl.count('class="wdl-team-assignment"'), 11)
+        for line in wdl.splitlines():
+            if 'class="wdl-team-assignment"' in line:
+                self.assertIn("<img ", line)
+                self.assertNotIn("<span>", line)
         self.assertNotIn("teamMappingContainer", wdl)
         self.assertNotIn("team-mapping-section", wdl)
 
@@ -91,6 +99,18 @@ class VisualStructureTests(unittest.TestCase):
             "pages/DetailViews/wdl.html",
         ):
             self.assertNotIn('document.querySelectorAll(".carousel")', page(file))
+
+    def test_ticker_and_banner_use_correct_sizes(self):
+        css = page("css/modern.css")
+        modern_js = page("js/modern.js")
+        self.assertIn("max-height: none;", css)
+        self.assertIn("krl-logo-loop", css)
+        self.assertIn("logo-marquee-segment", modern_js)
+        self.assertIn('track.classList.add("logo-marquee-ready")', modern_js)
+        self.assertIn("width: min(92vw,880px)", css)
+        self.assertIn("repeat(4,minmax(0,1fr))", css)
+        self.assertIn(".history-year.is-active", css)
+        self.assertNotIn('label.className = "lineup-team-name"', modern_js)
 
     def test_organizer_and_decorative_eyebrows(self):
         home = page("index.html")

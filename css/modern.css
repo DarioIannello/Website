@@ -1474,3 +1474,151 @@ body[data-theme='wdl'] .f1-driver-grid .team-card .wdl-team-assignment img { wid
   .history-detail.history-animate { animation: none; }
   .history-year { transition: none; }
 }
+
+/* v5: preserve the full original home-banner image (no cover crop). */
+.homepage .landing_page {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+}
+.homepage .hero-intro { margin: 1.25rem auto 0; }
+
+/* Each complete Endurance headline word (including its period) stays together. */
+.endurance-page .e-hero { grid-template-columns: minmax(0,1.35fr) minmax(0,.65fr); }
+.endurance-page .e-hero-copy { min-width: 0; }
+.endurance-page .e-hero h1 {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: .28em;
+  row-gap: .05em;
+  align-items: baseline;
+  max-width: 100%;
+  margin: .4rem 0 1.1rem;
+  font-size: clamp(1.5rem, 5vw, 4.8rem);
+  letter-spacing: -.035em;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.endurance-page .e-hero h1 .e-title-word {
+  display: inline-block;
+  white-space: nowrap;
+  color: #f2f8fb;
+}
+.endurance-page .e-hero h1 .e-title-highlight { color: #f5aa6a; }
+
+/* LMU standings are larger than compact GP result galleries. */
+body[data-theme='lmu'] .middle-carousel { width: min(100%,880px); max-width: 880px; }
+body[data-theme='lmu'] .middle-carousel .carousel,
+body[data-theme='lmu'] .middle-carousel .carousel-track-container,
+body[data-theme='lmu'] .middle-carousel .carousel-track img {
+  width: min(92vw,880px);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+/* LMU entrants as a compact, quieter start list rather than tall feature cards. */
+body[data-theme='lmu'] .f1-driver-grid {
+  width: min(1190px,calc(100% - 2rem));
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: .7rem;
+}
+body[data-theme='lmu'] .f1-driver-grid .team-card {
+  display: block;
+  min-height: 0;
+  padding: 1rem;
+  border: 1px solid var(--stroke);
+  border-left: 3px solid #fa6874;
+  border-radius: 11px;
+  background: #181f2d;
+  box-shadow: none;
+}
+body[data-theme='lmu'] .f1-driver-grid .team-card > h2 {
+  display: flex;
+  align-items: center;
+  min-height: 2.1rem;
+  margin: 0 0 .6rem;
+  font-size: clamp(1rem,1.5vw,1.24rem);
+  line-height: 1.2;
+}
+body[data-theme='lmu'] .f1-driver-grid .drivers { gap: 0; }
+body[data-theme='lmu'] .f1-driver-grid .drivers > div {
+  padding: .37rem 0;
+  gap: .55rem;
+  border: 0;
+  border-top: 1px solid rgba(255,255,255,.07);
+  background: transparent;
+}
+body[data-theme='lmu'] .f1-driver-grid .drivers > div::before { font-size: .76rem; opacity: .75; }
+body[data-theme='lmu'] .f1-driver-grid .drivers h2 { font-size: .83rem; font-weight: 600; line-height: 1.3; letter-spacing: .01em; }
+
+/* F1 driver line-ups use only the logos for team identity. */
+body[data-theme='friday'] .f1-driver-grid .team-card,
+body[data-theme='sunday'] .f1-driver-grid .team-card { grid-template-rows: 1fr; }
+body[data-theme='friday'] .f1-driver-grid .team-card img,
+body[data-theme='sunday'] .f1-driver-grid .team-card img { grid-row: 1; }
+body[data-theme='friday'] .f1-driver-grid .team-card .drivers,
+body[data-theme='sunday'] .f1-driver-grid .team-card .drivers { grid-column: 2; grid-row: 1; }
+.lineup-team-name { display: none !important; }
+body[data-theme='friday'] .team-card.cadillac,
+body[data-theme='sunday'] .team-card.cadillac { --team-color: #dfc35b; }
+
+/* The selected year is marked by the dot itself, not a rectangular button. */
+.history-year.is-active, .history-year:hover, .history-year:focus-visible {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+.history-year.is-active { color: var(--accent); }
+.krl-history .history-detail {
+  min-height: 0;
+  margin-top: .55rem;
+  padding: 1.2rem 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+/* WDL uses the vehicle crest, without a redundant F1 team-name label. */
+.wdl-team-assignment { justify-content: flex-start; }
+body[data-theme='wdl'] .f1-driver-grid .team-card .wdl-team-assignment img { width: 84px; height: 52px; max-width: 84px; }
+
+/* No ending or blank half-screen in the continuous F1-logo marquee. */
+.slider-track { animation: none; gap: 0; }
+.slider-track.logo-marquee-ready {
+  animation: krl-logo-loop var(--logo-duration,36s) linear infinite;
+  will-change: transform;
+}
+.logo-marquee-segment {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+.logo-marquee-segment img { flex: 0 0 85px; }
+@keyframes krl-logo-loop {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(0px - var(--logo-shift))); }
+}
+@media (max-width: 1040px) {
+  body[data-theme='lmu'] .f1-driver-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 900px) {
+  .endurance-page .e-hero { grid-template-columns: minmax(0,1fr); }
+}
+@media (max-width: 720px) {
+  body[data-theme='lmu'] .f1-driver-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .endurance-page .e-hero h1 { font-size: clamp(1.5rem,5.6vw,3rem); }
+}
+@media (max-width: 460px) {
+  body[data-theme='lmu'] .f1-driver-grid { grid-template-columns: 1fr; }
+  .endurance-page .e-hero h1 { font-size: clamp(1.32rem,6vw,1.75rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slider-track.logo-marquee-ready { animation: none; }
+}
