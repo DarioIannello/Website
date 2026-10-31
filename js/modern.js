@@ -1,5 +1,17 @@
 /* Shared progressive enhancements. Works on all static HTML pages. */
 (() => {
+  // Keyboard users can jump past the repeated navigation on every page.
+  const primaryContent = document.querySelector("main, .regelwerk, .rdn-page, .log");
+  if (primaryContent) {
+    primaryContent.id ||= "main-content";
+    primaryContent.setAttribute("tabindex", "-1");
+    const skip = document.createElement("a");
+    skip.className = "skip-link";
+    skip.href = `#${primaryContent.id}`;
+    skip.textContent = "Direkt zum Inhalt";
+    document.body.prepend(skip);
+  }
+
   const path = window.location.pathname.toLowerCase();
   const themes = [
     [/freitag|friday/, "friday"],
