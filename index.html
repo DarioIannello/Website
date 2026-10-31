@@ -85,6 +85,7 @@
       href="https://fonts.googleapis.com/css2?family=Bangers&family=Concert+One&family=Days+One&family=Orbitron:wght@400..900&family=Patrick+Hand&family=Playpen+Sans:wght@100..800&family=Syne+Mono&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="/css/modern.css" />
   </head>
 
   <body>
@@ -205,42 +206,33 @@
       <div id="progressBar"></div>
     </header>
 
-    <main>
-      <!--Hintergrund top-->
-      <div>
+    <main class="homepage">
+      <section class="hero" aria-label="Katzes Racing League">
         <img
           class="landing_page"
           src="resources/pictures/general/landing_page.png"
           alt="Katzes Racing League - Landing"
         />
-      </div>
+        <div class="hero-intro">
+          <span class="eyebrow">Deine Sim-Racing-Community · Seit 2016</span>
+          <h1>GEMEINSAM <span>AM LIMIT.</span></h1>
+          <p>
+            Leidenschaft für Racing, spannende Meisterschaften und eine
+            Community, die zusammenhält. Finde deine Liga und werde Teil der KRL.
+          </p>
+          <div class="hero-actions">
+            <a href="https://discord.gg/2r9wDfKdSB">Jetzt mitfahren</a>
+            <a class="secondary" href="#ligen">Unsere Ligen entdecken</a>
+          </div>
+        </div>
+      </section>
 
-      <!--Welcome Quote-->
-      <p id="greeting"></p>
-      <h1 id="typing" class="welcome"></h1>
-      <script>
-        const text = "<< Willkommen bei der KRL! >>";
-        let index = 0;
-        const speed = 100;
-
-        function typeWriter() {
-          if (index < text.length) {
-            document.getElementById("typing").innerHTML += text.charAt(index);
-            index++;
-            setTimeout(typeWriter, speed);
-          }
-        }
-
-        typeWriter();
-        //Moin
-        const hour = new Date().getHours();
-        let greeting;
-
-        document.getElementById("greeting").textContent = greeting;
-      </script>
-
-      <!--Icons-->
-      <div class="features">
+      <section class="features-section" aria-labelledby="features-title">
+        <div class="section-heading">
+          <span class="eyebrow">Was uns ausmacht</span>
+          <h2 id="features-title">MEHR ALS NUR RENNEN.</h2>
+        </div>
+        <div class="features">
         <div class="feature-item">
           <i class="fas fa-flag-checkered"></i>
           <p>Gründung 2016</p>
@@ -269,17 +261,8 @@
           <i class="fas fa-users"></i>
           <p>Offen für jeden</p>
         </div>
-      </div>
-
-      <!--Join Now Button-->
-      <div class="button">
-        <a
-          id="class-button"
-          class="class-button"
-          href="https://discord.gg/2r9wDfKdSB"
-          >Jetzt Beitreten</a
-        >
-      </div>
+        </div>
+      </section>
 
       <!--Slideshow-->
       <div class="slider-container">
@@ -287,7 +270,7 @@
       </div>
 
       <!--Header H1-->
-      <h1>KRL RACING</h1>
+      <h2 id="ligen" class="section-title">UNSERE LIGEN</h2>
 
       <!--Logos der Ligen-->
       <section class="LigenContainer">
@@ -296,7 +279,7 @@
             ><img
               src="/resources/pictures/general/krllogos/KRL_Freitag.png"
               alt="KRL Freitag"
-          /></a>
+          /><span class="league-name">Freitagsliga</span></a>
         </div>
         <!-- <div id="Saturday" class="Saturday fly-in">
           <a href="https://katzes-racing-league.de/samstagsliga">
@@ -310,14 +293,14 @@
             <img
               src="/resources/pictures/general/krllogos/KRL_Sonntag.png"
               alt="KRL Sonntag"
-          /></a>
+          /><span class="league-name">Sonntagsliga</span></a>
         </div>
         <div id="LMU" class="LMU fly-in">
           <a href="https://katzes-racing-league.de/lmu">
             <img
               src="/resources/pictures/general/krllogos/KRL_LMU.png"
               alt="KRL LMU LIGA"
-            />
+            /><span class="league-name">Le Mans Ultimate</span>
           </a>
         </div>
         <div id="WDL" class="WDL fly-in">
@@ -325,14 +308,14 @@
             <img
               src="/resources/pictures/general/krllogos/WDL_LOGO_RUND.png"
               alt="WDL"
-          /></a>
+          /><span class="league-name">Wettkampf der Ligen</span></a>
         </div>
         <div id="Endurance" class="Endurance fly-in">
           <a href="https://katzes-racing-league.de/endurance">
             <img
               src="/resources/pictures/general/krllogos/KRL_Endurance.png"
               alt="Endurance"
-          /></a>
+          /><span class="league-name">Endurance</span></a>
         </div>
       </section>
       <script>
@@ -381,7 +364,7 @@
         <div class="slider-track2" id="slider-track2"></div>
       </div>
 
-      <h1>UNSER TEAM</h1>
+      <h2 class="section-title">DAS TEAM HINTER DER KRL</h2>
       <h2 class="überschrift">Planungsgruppe</h2>
       <div class="team-grid2">
         <!-- Admin-Mitglied -->
@@ -892,5 +875,7 @@
     </footer>
     <script src="js/script.js"></script>
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="/js/modern.js" defer></script>
   </body>
 </html>
+
