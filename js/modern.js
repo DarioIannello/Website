@@ -4,6 +4,7 @@
   const themes = [
     [/freitag|friday/, "friday"],
     [/sonntag|sunday/, "sunday"],
+    [/samstag|saturday/, "saturday"],
     [/\blmu\b/, "lmu"],
     [/wettkampf|\bwdl\b/, "wdl"],
     [/endurance/, "endurance"],
@@ -111,25 +112,147 @@
     else link.parentElement.hidden = true;
   });
 
-  // GP results use their image's actual aspect ratio, including slide changes.
-  document.querySelectorAll(".middle-carousel .carousel").forEach((carousel) => {
+  // One carousel controller for standings and GP graphics. It sizes the viewport
+  // from each picture's real ratio and keeps the slide offset in sync on resize.
+  document.querySelectorAll(".carousel").forEach((carousel) => {
     const viewport = carousel.querySelector(".carousel-track-container");
     const track = carousel.querySelector(".carousel-track");
     const images = [...(track?.querySelectorAll("img") || [])];
     if (!viewport || !track || !images.length) return;
+    const previous = carousel.querySelector(".carousel-btn.prev");
+    const next = carousel.querySelector(".carousel-btn.next");
+    let index = images.length - 1;
 
-    const fitCurrentImage = () => {
-      const width = images[0].getBoundingClientRect().width;
+    const render = () => {
+      const width = viewport.clientWidth;
       if (!width) return;
-      const offset = Math.abs(Number(track.style.transform.match(/-?\d+(?:\.\d+)?/)?.[0] || 0));
-      const index = Math.max(0, Math.min(images.length - 1, Math.round(offset / width)));
-      const height = images[index].getBoundingClientRect().height;
-      if (height) viewport.style.height = `${height}px`;
+      images.forEach((img) => { img.style.width = `${width}px`; });
+      track.style.transform = `translate3d(-${index * width}px, 0, 0)`;
+      const current = images[index];
+      if (current.naturalWidth && current.naturalHeight) {
+        viewport.style.height = `${Math.ceil(width * current.naturalHeight / current.naturalWidth)}px`;
+      }
+      viewport.setAttribute("role", "group");
+      viewport.setAttribute("aria-label", current.alt || `Grafik ${index + 1} von ${images.length}`);
     };
 
-    images.forEach((image) => image.addEventListener("load", fitCurrentImage));
-    new MutationObserver(fitCurrentImage).observe(track, { attributes: true, attributeFilter: ["style"] });
-    window.addEventListener("resize", fitCurrentImage);
-    fitCurrentImage();
+    const show = (nextIndex) => {
+      index = (nextIndex + images.length) % images.length;
+      render();
+    };
+    if (previous) {
+      previous.type = "button";
+      previous.setAttribute("aria-label", "Vorherige Grafik");
+      previous.addEventListener("click", () => show(index - 1));
+    }
+    if (next) {
+      next.type = "button";
+      next.setAttribute("aria-label", "Nächste Grafik");
+      next.addEventListener("click", () => show(index + 1));
+    }
+    if (images.length === 1) {
+      if (previous) previous.hidden = true;
+      if (next) next.hidden = true;
+    }
+    let startX = null;
+    viewport.addEventListener("pointerdown", (event) => {
+      if (event.pointerType !== "mouse") startX = event.clientX;
+    });
+    viewport.addEventListener("pointerup", (event) => {
+      if (startX === null) return;
+      const distance = event.clientX - startX;
+      startX = null;
+      if (Math.abs(distance) > 45) show(index + (distance < 0 ? 1 : -1));
+    });
+    viewport.addEventListener("pointercancel", () => { startX = null; });
+    images.forEach((image) => image.addEventListener("load", render));
+    window.addEventListener("resize", render);
+    render();
   });
+
+  // An accessible horizontal timeline with a single detail pane below the rail.
+  // All former champions are retained in their original season order.
+  const historyRail = document.getElementById("yearMarker");
+  const historyDetail = document.getElementById("historyDetail");
+  const history = window.krlHistoryData;
+  if (historyRail && historyDetail && Array.isArray(history) && history.length) {
+    const tabs = history.map((entry, position) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "history-year";
+      button.id = `history-year-${position}`;
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-controls", "historyDetail");
+      button.setAttribute("aria-selected", "false");
+      button.tabIndex = -1;
+      button.textContent = entry.year;
+      historyRail.appendChild(button);
+      return button;
+    });
+
+    const addChampion = (parent, title, name) => {
+      const box = document.createElement("div");
+      box.className = "history-champion";
+      const label = document.createElement("span");
+      label.textContent = title;
+      const value = document.createElement("strong");
+      value.textContent = name;
+      box.append(label, value);
+      parent.appendChild(box);
+    };
+    const select = (position, scroll = true) => {
+      const entry = history[position];
+      tabs.forEach((tab, i) => {
+        const active = i === position;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
+        tab.tabIndex = active ? 0 : -1;
+      });
+      const season = document.createElement("div");
+      season.className = "history-season";
+      const kicker = document.createElement("span");
+      kicker.textContent = "SAISON";
+      const year = document.createElement("strong");
+      year.textContent = entry.year;
+      season.append(kicker, year);
+      const winners = document.createElement("div");
+      winners.className = "history-winners";
+      addChampion(winners, "FAHRER-WELTMEISTER", entry.fahrer);
+      addChampion(winners, document.body.dataset.theme === "wdl" ? "SIEGER-LIGA" : "TEAM-WELTMEISTER", entry.team);
+      historyDetail.replaceChildren(season, winners);
+      historyDetail.setAttribute("aria-labelledby", tabs[position].id);
+      historyDetail.classList.remove("history-animate");
+      void historyDetail.offsetWidth;
+      historyDetail.classList.add("history-animate");
+      if (scroll) tabs[position].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    };
+    tabs.forEach((button, position) => {
+      button.addEventListener("click", () => select(position));
+      button.addEventListener("keydown", (event) => {
+        let nextIndex = position;
+        if (event.key === "ArrowRight") nextIndex = (position + 1) % tabs.length;
+        else if (event.key === "ArrowLeft") nextIndex = (position - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = tabs.length - 1;
+        else return;
+        event.preventDefault();
+        tabs[nextIndex].focus();
+        select(nextIndex);
+      });
+    });
+    select(history.length - 1, false);
+  }
+
+  // Use the same recognizable F1 team labels alongside all league line-ups.
+  if (["friday", "sunday"].includes(document.body.dataset.theme)) {
+    document.querySelectorAll(".f1-driver-grid .team-card").forEach((card) => {
+      const image = card.querySelector("img");
+      const drivers = card.querySelector(".drivers");
+      if (!image || !drivers) return;
+      const label = document.createElement("span");
+      label.className = "lineup-team-name";
+      label.textContent = image.alt;
+      card.insertBefore(label, drivers);
+    });
+  }
 })();

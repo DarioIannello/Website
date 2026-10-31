@@ -387,43 +387,12 @@
         </div>
       </section>
 
-      <script>
-        document.querySelectorAll(".carousel").forEach((carousel) => {
-          const track = carousel.querySelector(".carousel-track");
-          const images = track.querySelectorAll("img");
-          let index = images.length - 1; // Start with the last image
 
-          const prevBtn = carousel.querySelector(".carousel-btn.prev");
-          const nextBtn = carousel.querySelector(".carousel-btn.next");
-
-          function updateCarousel() {
-            // Berechnung nach Bildbreite dynamisch
-            const imgWidth = images[0].clientWidth;
-            track.style.transform = `translateX(-${index * imgWidth}px)`;
-          }
-
-          // Show the last image by default
-          window.addEventListener("load", updateCarousel);
-          setTimeout(updateCarousel, 200);
-
-          prevBtn.addEventListener("click", () => {
-            index = (index - 1 + images.length) % images.length;
-            updateCarousel();
-          });
-
-          nextBtn.addEventListener("click", () => {
-            index = (index + 1) % images.length;
-            updateCarousel();
-          });
-        });
-      </script>
-
-      <h1 class="headlineHistorie">Historie</h1>
-
-      <div class="timeline-container">
-        <div class="timeline-line"></div>
-        <div class="year-marker" id="yearMarker"></div>
-      </div>
+      <section class="krl-history" aria-labelledby="history-title">
+        <div class="history-heading"><h2 id="history-title">HISTORIE</h2><span>HALL OF CHAMPIONS</span></div>
+        <div class="history-timeline" id="yearMarker" role="tablist" aria-label="Weltmeister nach Saison"></div>
+        <div class="history-detail" id="historyDetail" role="tabpanel" aria-live="polite"></div>
+      </section>
 
       <script>
         const champions = {
@@ -436,48 +405,7 @@
           2024: { fahrer: "SENDEOX", team: "MERCEDES" },
           2025: { fahrer: "MARCEL PAPST", team: "RACING BULLS" },
         };
-
-        const yearMarker = document.getElementById("yearMarker");
-        let activeDot = null;
-        let currentInfoBox = null;
-
-        Object.entries(champions).forEach(([year, { fahrer, team }]) => {
-          const block = document.createElement("div");
-          block.classList.add("year-block");
-
-          const dot = document.createElement("div");
-          dot.classList.add("dot");
-          dot.id = `dot-${year}`;
-
-          const btn = document.createElement("button");
-          btn.textContent = year;
-          btn.classList.add("year-button");
-
-          function handleClick() {
-            if (activeDot) activeDot.classList.remove("active-dot");
-            dot.classList.add("active-dot");
-            activeDot = dot;
-
-            if (currentInfoBox) currentInfoBox.remove();
-
-            const infoBox = document.createElement("div");
-            infoBox.classList.add("info-box");
-            infoBox.innerHTML = `
-        <p><strong>FAHRER-WELTMEISTER:</strong> ${fahrer}</p>
-        <p><strong>TEAM-WELTMEISTER:</strong> ${team}</p>
-      `;
-
-            block.appendChild(infoBox);
-            currentInfoBox = infoBox;
-          }
-
-          btn.onclick = handleClick;
-          dot.onclick = handleClick;
-
-          block.appendChild(dot);
-          block.appendChild(btn);
-          yearMarker.appendChild(block);
-        });
+        window.krlHistoryData = Object.entries(champions).map(([year, { fahrer, team }]) => ({ year, fahrer, team }));
       </script>
     </main>
 
