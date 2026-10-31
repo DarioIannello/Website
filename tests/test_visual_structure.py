@@ -112,6 +112,16 @@ class VisualStructureTests(unittest.TestCase):
         self.assertIn(".history-year.is-active", css)
         self.assertNotIn('label.className = "lineup-team-name"', modern_js)
 
+    def test_results_are_centered_and_driver_numbers_hidden(self):
+        css = page("css/modern.css")
+        self.assertIn(".carousel-section .middle-carousel > .carousel", css)
+        self.assertIn("text-align: center !important;", css)
+        self.assertIn("body[data-theme='lmu'] .carousel-section .middle-carousel", css)
+        self.assertIn("body[data-theme='wdl'] .carousel-section .middle-carousel", css)
+        self.assertIn("width: min(90vw,960px)", css)
+        self.assertIn("body[data-theme='wdl'] .f1-driver-grid .team-card", css)
+        self.assertIn("content: none !important;", css)
+
     def test_organizer_and_decorative_eyebrows(self):
         home = page("index.html")
         self.assertIn("<h2>DXZXPTI0N</h2>", home)
