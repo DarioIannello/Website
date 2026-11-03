@@ -639,7 +639,7 @@ main.background details summary { cursor: pointer; font-size: 1.2rem; font-weigh
 }
 
 /* ---------- Community storytelling on the homepage ---------- */
-.home-quote-section, .home-endurance {
+.home-quote-section, .home-endurance, .home-lmu {
   width: min(1220px, calc(100% - 2rem));
   margin: 4.5rem auto;
   display: grid;
