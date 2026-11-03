@@ -987,22 +987,31 @@ body[data-theme='icons'] { --accent: #fa86b7; }
 
 /* Homepage: clear sequence of leagues, LMU, endurance and Icons. */
 .home-lmu {
-  width: min(1240px, calc(100% - 2rem));
+  width: min(1220px, calc(100% - 2rem));
   display: grid;
-  grid-template-columns: minmax(260px,.8fr) minmax(0,1.2fr);
-  margin: 5rem auto 1.5rem;
+  grid-template-columns: minmax(180px, .6fr) minmax(0, 1.4fr);
+  align-items: center;
+  margin: 4.5rem auto;
   overflow: hidden;
   border: 1px solid rgba(250,104,116,.3);
-  border-radius: 22px;
+  border-radius: 24px;
   background: linear-gradient(115deg,#301b29,#181d2b 63%,#111a26);
 }
-.home-lmu-visual { min-height: 310px; padding: 2.4rem; display: flex; flex-direction: column; gap: 1.5rem; align-items: center; justify-content: center; background: radial-gradient(circle,rgba(250,104,116,.16),transparent 66%); }
-.home-lmu-visual img { width: min(210px,100%); max-height: 210px; object-fit: contain; }
+.home-lmu-visual { display: grid; place-items: center; height: 100%; min-height: 250px; padding: 2rem; background: radial-gradient(circle,rgba(250,104,116,.16),transparent 66%); }
+.home-lmu-visual img { width: min(220px,100%); max-height: 220px; object-fit: contain; }
 .home-lmu-visual span { font-size: .72rem; font-weight: 800; letter-spacing: .18em; color: #ffacb4; }
-.home-lmu-content { align-self: center; padding: clamp(1.5rem,4.5vw,4rem); }
+.home-lmu-content { align-self: center; padding: clamp(1.6rem,4vw,3.5rem); }
 .home-lmu-content .eyebrow { color: #ff909d; }
-.home-lmu-content h2 { max-width: 660px; font-size: clamp(2.6rem,5.5vw,4.9rem); margin: .5rem 0 1.8rem; }
+.home-lmu-content h2 { max-width: 660px; margin: .4rem 0 1rem; font-size: clamp(2rem,4.3vw,3.7rem); overflow-wrap: anywhere; }
 .home-lmu-content .class-button { background: #fa6874; border-color: #fa6874; color: #1d141b; }
+@media (max-width: 900px) {
+  .home-lmu { grid-template-columns: 1fr; }
+  .home-lmu-visual { min-height: 180px; }
+  .home-lmu-visual img { width: 150px; }
+}
+@media (max-width: 700px) {
+  .home-lmu { margin: 3rem auto; border-radius: 17px; }
+}
 .home-quote-section { margin-top: 1.5rem; }
 .home-quote-visual { background: radial-gradient(circle at 30% 20%,rgba(233,30,99,.12),transparent 60%),#1d2331; }
 .home-quote-visual .eyebrow, .home-quote-copy .text-link { color: #ff75a0; }
@@ -1280,10 +1289,6 @@ body .legal-page {
   .homepage .people-section { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 @media (max-width: 740px) {
-  .home-lmu { grid-template-columns: 1fr; margin: 3rem auto 1rem; }
-  .home-lmu-visual { min-height: 190px; padding: 1.5rem; }
-  .home-lmu-visual img { width: 130px; max-height: 130px; }
-  .home-lmu-content { padding: 2rem; }
   .homepage .people-section { grid-template-columns: 1fr; }
   .wdl-hero, .lmu-hero { min-height: 0; flex-direction: column-reverse; align-items: flex-start; padding: 1.7rem; }
   .wdl-hero img, .lmu-hero img { width: 126px; height: 120px; }
