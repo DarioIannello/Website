@@ -717,26 +717,25 @@ main.background details summary { cursor: pointer; font-size: 1.2rem; font-weigh
 /* A second game-logo marquee, independent from the F1 season-logo strip. */
 .homepage .home-endurance { margin-bottom: 1.25rem; }
 .homepage .home-sim-marquee { margin: 0 auto 1.5rem; }
-.home-sim-marquee .slider-track { min-height: 116px; align-items: center; }
-.home-sim-marquee .logo-marquee-segment { gap: 1.5rem; padding-right: 1.5rem; }
+.home-sim-marquee .slider-track { min-height: 88px; align-items: center; }
+.home-sim-marquee .logo-marquee-segment { gap: 3rem; padding-right: 3rem; }
 .home-sim-marquee .sim-marquee-logo {
-  flex: 0 0 230px;
-  width: 230px;
-  height: 92px;
-  display: grid;
-  place-items: center;
-  padding: .5rem;
-  border: 1px solid rgba(255,255,255,.2);
-  border-radius: 12px;
-  background: rgba(255,255,255,.94);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
-.home-sim-marquee .sim-marquee-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.home-sim-marquee .sim-logo-iracing img { width: 86px; }
+.home-sim-marquee .sim-marquee-logo img { display: block; width: auto; height: 64px; max-width: 200px; object-fit: contain; }
+.home-sim-marquee .sim-logo-lmu img { height: 56px; filter: drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 2px rgba(255,255,255,.55)); }
 .home-sim-marquee .slider-track.logo-marquee-ready:hover { animation-play-state: paused; }
 @media (max-width: 600px) {
-  .home-sim-marquee .sim-marquee-logo { flex-basis: 185px; width: 185px; height: 78px; }
-  .home-sim-marquee .sim-logo-iracing img { width: 72px; }
-  .home-sim-marquee .slider-track { min-height: 96px; }
+  .home-sim-marquee .sim-marquee-logo img { height: 52px; }
+  .home-sim-marquee .sim-logo-lmu img { height: 44px; }
+  .home-sim-marquee .slider-track { min-height: 76px; }
 }
 
 .people-section { padding-top: 1rem; }
