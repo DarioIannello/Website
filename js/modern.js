@@ -280,12 +280,14 @@
     select(history.length - 1, false);
   }
 
-  // Seamless, viewport-filling F1 logo strip. The original page scripts build
-  // two identical runs; keep one run and duplicate it as often as needed.
+  // Seamless logo strips: the F1 strip begins with duplicated items, whereas
+  // explicitly marked strips contain only their unique logo sequence.
   document.querySelectorAll(".slider-track").forEach((track) => {
     const original = [...track.children];
     if (original.length < 2) return;
-    const count = original.length % 2 === 0 ? original.length / 2 : original.length;
+    const count = track.dataset.marqueeUnique === "true"
+      ? original.length
+      : (original.length % 2 === 0 ? original.length / 2 : original.length);
     const segment = document.createElement("div");
     segment.className = "logo-marquee-segment";
     original.slice(0, count).forEach((item) => segment.appendChild(item));
