@@ -110,3 +110,6 @@ html.christmas-on .winter-promo-copy { position: relative; }
 
 html.christmas-on .winter-promo .winter-promo-title { font-weight: 800; text-wrap: balance; max-width: none; color: #f2f8fb; }
 @media (prefers-reduced-motion: reduce) { html.christmas-on .christmas-motion { display: none; } }
+
+/* Hide the winter paddock promotion ribbon on every page; keep festive nav lights. */
+.christmas-ribbon { display: none !important; }
