@@ -1,23 +1,7 @@
 {
   "source": "https://lemansultimate.com/special-events-calendar-q3-4-2026/",
-  "generated_at": "2026-10-31T16:15:27.958263+00:00",
+  "generated_at": "2026-11-02T17:03:55.654423+00:00",
   "events": [
-    {
-      "id": "2026-10-23-le-mans",
-      "title": "24 Hours Le Mans",
-      "duration_hours": 24,
-      "track": "Le Mans",
-      "classes": [
-        "Hypercar",
-        "WEC LMP2",
-        "LMGT3"
-      ],
-      "week_of": "2026-10-20",
-      "start_date": "2026-10-23",
-      "end_date": "2026-10-25",
-      "date_status": "expected_weekend",
-      "source": "https://lemansultimate.com/special-events-calendar-q3-4-2026/"
-    },
     {
       "id": "2026-11-13-bahrain",
       "title": "8 Hours Bahrain",
