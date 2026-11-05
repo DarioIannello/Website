@@ -730,7 +730,7 @@ main.background details summary { cursor: pointer; font-size: 1.2rem; font-weigh
   background: transparent;
 }
 .home-sim-marquee .sim-marquee-logo img { display: block; width: auto; height: 64px; max-width: 200px; object-fit: contain; }
-.home-sim-marquee .sim-logo-lmu img { height: 56px; filter: drop-shadow(0 0 1px rgba(255,255,255,.95)) drop-shadow(0 0 2px rgba(255,255,255,.55)); }
+.home-sim-marquee .sim-logo-lmu img { height: 56px; }
 .home-sim-marquee .slider-track.logo-marquee-ready:hover { animation-play-state: paused; }
 @media (max-width: 600px) {
   .home-sim-marquee .sim-marquee-logo img { height: 52px; }
@@ -1124,10 +1124,44 @@ body[data-theme='icons'] { --accent: #fa86b7; }
   border-radius: 10px;
   object-fit: cover;
 }
-.homepage .people-section .admin-card :is(h2,h3), .homepage .people-section .admin-card2 :is(h2,h3) { grid-column: 2; grid-row: 1; align-self: end; font-size: 1.55rem; margin: 0; overflow-wrap: anywhere; }
-.homepage .people-section .admin-card .role, .homepage .people-section .admin-card2 .role { grid-column: 2; grid-row: 2; align-self: start; color: #82dcd5; font-size: .71rem; }
-.homepage .people-section .admin-card p, .homepage .people-section .admin-card2 p,
-.homepage .people-section .header-image, .homepage .people-section .admin-card > a { display: none; }
+
+.homepage .people-section .admin-card :is(h2,h3),
+.homepage .people-section .admin-card2 :is(h2,h3) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+    font-size: 1.55rem;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.homepage .people-section .admin-card .role,
+.homepage .people-section .admin-card2 .role {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    color: #82dcd5;
+    font-size: .71rem;
+}
+
+/* P-Tag sichtbar machen */
+.homepage .people-section .admin-card p,
+.homepage .people-section .admin-card2 p {
+    display: block;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    margin: 5px 0 0;
+    color: #a8b8c7;
+    font-size: 0.85rem;
+}
+
+/* Nur diese Elemente ausblenden */
+.homepage .people-section .header-image,
+.homepage .people-section .admin-card > a {
+    display: none;
+}
+
 
 /* Icons: the complete biographies are readable in a permanent gallery. */
 main.icons-page { background: radial-gradient(circle at 55% 0,rgba(233,30,99,.07),transparent 35%); }
