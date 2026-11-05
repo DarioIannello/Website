@@ -10,7 +10,7 @@
 ///IMPORTANT: The following code is part of the advent calendar feature and is designed to be accessible and user-friendly. It manages the state of the advent calendar, including which doors are unlocked based on the current date and user interactions. The code also handles displaying questions for each day and managing local storage for opened doors.
 
 
-    window.KRL_CONFIG.adventUnlockAll === false);
+    window.KRL_CONFIG.adventUnlockAll === true);
 
   const formUrl = answerFormUrl(window.KRL_CONFIG.adventAnswerFormUrl);
   document.querySelectorAll("[data-advent-year]").forEach((el) => { el.textContent = String(year); });
