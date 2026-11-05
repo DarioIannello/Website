@@ -13,10 +13,10 @@
     { team: "Red Bull", color: "#4064a7", logo: "/resources/pictures/general/f1teams/RED%20BULL_NEW.png", drivers: [{ name: "Mexx Müller", number: "19" }, { name: "Marvin Mietzner", number: "27" }] },
     { team: "Ferrari", color: "#c93438", logo: "/resources/pictures/general/f1teams/FERRARI.png", drivers: [{ name: "Andreas Lehmann", number: "93" }, { name: "Jannik Bauer", number: "33" }] },
     { team: "Haas", color: "#aeb7c2", logo: "/resources/pictures/general/f1teams/HAAS.png", drivers: [{ name: "Jan Kling", number: "67" }, { name: "Max Dittmaier", number: "99" }] },
-    { team: "Porsche", color: "#876ba4", logo: "", drivers: [{ name: "Lino Hermann", number: "12" }, { name: "Justin Juracai", number: "16" }] },
-    { team: "Renault", color: "#d1b44a", logo: "", drivers: [{ name: "Bjarne Schnepel", number: "84" }, { name: "Pascal Sonnenberg", number: "97" }] },
+    { team: "Porsche", color: "#876ba4", logo: "/resources/pictures/general/f1teams/Porsche-Logo.png", drivers: [{ name: "Lino Hermann", number: "12" }, { name: "Justin Juracai", number: "16" }] },
+    { team: "Renault", color: "#d1b44a", logo: "/resources/pictures/general/f1teams/renault.png", drivers: [{ name: "Bjarne Schnepel", number: "84" }, { name: "Pascal Sonnenberg", number: "97" }] },
     { team: "Williams", color: "#4c80c9", logo: "/resources/pictures/general/f1teams/WILLIAMS_NEW.png", drivers: [{ name: "Noah Stark", number: "29" }, { name: "Maik Lehmberg", number: "4" }] },
-    { team: "BOD", color: "#b6a64c", logo: "", drivers: [{ name: "Lewis Hamilton", number: "44" }, { name: "Max Verstappen", number: "56" }] },
+    { team: "BOD", color: "#b6a64c", logo: "/resources/pictures/general/f1teams/byd-logo.png", drivers: [{ name: "Lewis Hamilton", number: "44" }, { name: "Max Verstappen", number: "56" }] },
   ];
 
   // 7 Events à 2 Rennen = 14 Rennen. Weitere Strecken/Daten folgen.
