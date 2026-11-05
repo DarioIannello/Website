@@ -1,5 +1,7 @@
 """F1 Manager routing and roster/calendar regression checks."""
 from pathlib import Path
+import re
+from urllib.parse import unquote
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,10 +19,15 @@ class F1ManagerTests(unittest.TestCase):
         data = (ROOT / "js/f1-manager.js").read_text(encoding="utf-8")
         self.assertIn('id="manager-lineup"', source)
         self.assertIn('id="manager-calendar"', source)
-        self.assertEqual(data.count('{ name: "", drivers: ["", ""] }'), 11)
+        self.assertIn('class="manager-lineup-stage"', source)
+        self.assertIn('KRL_F1_Manager.webp', source)
+        self.assertEqual(data.count('{ team:'), 11)
         self.assertEqual(data.count('{ location:'), 7)
         self.assertIn('location: "Australien"', data)
         self.assertIn('location: "Japan"', data)
+        for logo in re.findall(r'logo: "(/[^"]+)"', data):
+            with self.subTest(logo=logo):
+                self.assertTrue((ROOT / unquote(logo).lstrip("/")).is_file())
 
 
 if __name__ == "__main__":

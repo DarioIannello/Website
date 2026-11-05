@@ -1,24 +1,24 @@
 /* F1 Manager league page: all selectors scoped to the new section. */
-body[data-theme="manager"] { --accent: #f39db9; }
+body[data-theme="manager"] { --accent: #69adff; }
 .manager-page { width: min(100% - 2rem, 1320px); margin: 0 auto; padding: 1.5rem 0 5rem; }
-.manager-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) 205px; gap: 2.5rem; min-height: 520px; align-items: end; padding: clamp(2rem,6vw,5.5rem); border: 1px solid rgba(243,157,185,.22); border-radius: 20px; background: radial-gradient(ellipse at 95% 6%, rgba(233,30,99,.23), transparent 51%), linear-gradient(135deg,#161f2e,#0b121d 73%); }
+.manager-hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0,1fr) 205px; gap: 2.5rem; min-height: 520px; align-items: end; padding: clamp(2rem,6vw,5.5rem); border: 1px solid rgba(105,173,255,.22); border-radius: 20px; background: radial-gradient(ellipse at 95% 6%, rgba(25,97,236,.23), transparent 51%), linear-gradient(135deg,#161f2e,#0b121d 73%); }
 .manager-hero::before { content: ""; position: absolute; inset: 0; opacity: .18; z-index: -1; background-image: linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px), linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px); background-size: 45px 45px; mask-image: linear-gradient(90deg,transparent 10%,black 100%); }
 .manager-hero::after { content: "01"; position: absolute; right: 3rem; top: 1rem; z-index: -1; font-size: clamp(9rem,24vw,22rem); font-weight: 900; line-height: 1; color: rgba(255,255,255,.025); pointer-events: none; }
-.manager-eyebrow { margin: 0 0 1.1rem; color: #f39db9; font-size: .78rem; letter-spacing: .2em; font-weight: 850; text-transform: uppercase; }
+.manager-eyebrow { margin: 0 0 1.1rem; color: #69adff; font-size: .78rem; letter-spacing: .2em; font-weight: 850; text-transform: uppercase; }
 .manager-eyebrow span { color: rgba(255,255,255,.5); margin: 0 .5rem; }
 .manager-hero h1 { margin: 0; padding: 0; max-width: 850px; text-align: left; text-wrap: balance; font-size: clamp(3rem,6.2vw,6.7rem); letter-spacing: -.055em; line-height: .99; }
-.manager-hero h1 span, .manager-heading h2 span { color: #f39db9; }
+.manager-hero h1 span, .manager-heading h2 span { color: #69adff; }
 .manager-lead { color: #c9d5e0; max-width: 640px; font-size: clamp(1rem,1.3vw,1.18rem); line-height: 1.85; margin: 1.8rem 0 2.2rem; }
 .manager-lead strong { color: white; }
 .manager-hero-actions { display: flex; gap: .9rem; flex-wrap: wrap; }
-.manager-button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.2rem; text-decoration: none; font-size: .86rem; font-weight: 800; border: 1px solid rgba(243,157,185,.55); border-radius: 8px; transition: transform .2s ease, background .2s ease; }
+.manager-button { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; padding: .8rem 1.2rem; text-decoration: none; font-size: .86rem; font-weight: 800; border: 1px solid rgba(105,173,255,.55); border-radius: 8px; transition: transform .2s ease, background .2s ease; }
 .manager-button:hover { transform: translateY(-2px); }
-.manager-button-primary { background: #e91e63; border-color: #e91e63; color: white; }
-.manager-button-primary:hover { background: #f33c7a; }
+.manager-button-primary { background: #1961ec; border-color: #1961ec; color: white; }
+.manager-button-primary:hover { background: #347ff9; }
 .manager-button-secondary { background: rgba(255,255,255,.05); }
 .manager-button-secondary:hover { background: rgba(255,255,255,.12); }
 .manager-hero-stats { display: grid; gap: .8rem; align-self: end; }
-.manager-hero-stats div { display: flex; flex-direction: column; padding: .85rem 1rem; background: rgba(13,21,33,.72); border-left: 2px solid #f39db9; }
+.manager-hero-stats div { display: flex; flex-direction: column; padding: .85rem 1rem; background: rgba(13,21,33,.72); border-left: 2px solid #69adff; }
 .manager-hero-stats strong { font-size: 2.7rem; font-weight: 900; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .manager-hero-stats span { font-size: .69rem; text-transform: uppercase; letter-spacing: .13em; color: #b7c3d0; }
 .manager-section { padding: clamp(3.5rem,7vw,6rem) .25rem 0; }
@@ -27,32 +27,32 @@ body[data-theme="manager"] { --accent: #f39db9; }
 .manager-heading-split { display: flex; justify-content: space-between; align-items: end; gap: 2rem; }
 .manager-heading-split > p { max-width: 400px; color: #bac8d6; margin: 0 0 .2rem; font-size: .96rem; }
 .manager-features { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem; }
-.manager-features article { background: rgba(20,33,48,.76); border: 1px solid rgba(255,255,255,.1); border-top: 2px solid #f39db9; border-radius: 11px; padding: 2rem; }
-.manager-feature-index { color: #f39db9; font-size: .76rem; letter-spacing: .15em; font-weight: 850; }
+.manager-features article { background: rgba(20,33,48,.76); border: 1px solid rgba(255,255,255,.1); border-top: 2px solid #69adff; border-radius: 11px; padding: 2rem; }
+.manager-feature-index { color: #69adff; font-size: .76rem; letter-spacing: .15em; font-weight: 850; }
 .manager-features h3 { margin: 1.7rem 0 .7rem; font-size: 1.25rem; }
 .manager-features p { font-size: .91rem; color: #b6c5d3; line-height: 1.75; margin: 0; }
 .manager-lineup-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .9rem; }
 .manager-team-card { min-width: 0; padding: 1.55rem; border-radius: 12px; border: 1px solid rgba(255,255,255,.1); background: #121e2c; transition: border-color .2s ease, transform .2s ease; }
-.manager-team-card:hover { border-color: rgba(243,157,185,.5); transform: translateY(-3px); }
+.manager-team-card:hover { border-color: rgba(105,173,255,.5); transform: translateY(-3px); }
 .manager-team-top, .manager-event-top { display: flex; justify-content: space-between; gap: 1rem; align-items: center; color: #a7b8c8; font-size: .69rem; letter-spacing: .14em; font-weight: 800; text-transform: uppercase; }
-.manager-status { padding: .25rem .45rem; border-radius: 4px; background: rgba(243,157,185,.1); color: #ffc0d3; }
+.manager-status { padding: .25rem .45rem; border-radius: 4px; background: rgba(105,173,255,.1); color: #d0e6ff; }
 .manager-team-card h3 { font-size: clamp(1.25rem,2vw,1.65rem); margin: 1.6rem 0 1rem; overflow-wrap: anywhere; }
 .manager-drivers { padding: 0; margin: 0; list-style: none; }
 .manager-drivers li { display: flex; gap: .9rem; align-items: baseline; padding: .75rem 0; border-top: 1px solid rgba(255,255,255,.08); font-size: .87rem; font-weight: 650; }
 .manager-drivers li.is-pending { color: #9caec0; }
-.manager-driver-number { font-size: .72rem; font-weight: 800; color: #f39db9; }
+.manager-driver-number { font-size: .72rem; font-weight: 800; color: #69adff; }
 .manager-calendar-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; }
 .manager-event-card { padding: clamp(1.3rem,3vw,2.3rem); border-radius: 13px; border: 1px solid rgba(255,255,255,.09); background: linear-gradient(110deg,#1b2737,#111b28); }
-.manager-event-top span:first-child { color: #f39db9; }
+.manager-event-top span:first-child { color: #69adff; }
 .manager-event-card h3 { margin: 2.2rem 0 1.8rem; font-size: clamp(1.55rem,3vw,2.6rem); letter-spacing: -.03em; }
 .manager-races { display: flex; flex-wrap: wrap; gap: .7rem; }
 .manager-races span { background: #293749; padding: .35rem .65rem; border-radius: 5px; color: #dce6ef; font-size: .8rem; }
 .manager-placeholder { margin: 0; color: #bfccd8; }
-.manager-contact { margin-top: clamp(4rem,7vw,6rem); padding: clamp(2rem,5vw,4rem); border-radius: 16px; background: #202b3c; border: 1px solid rgba(243,157,185,.2); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
+.manager-contact { margin-top: clamp(4rem,7vw,6rem); padding: clamp(2rem,5vw,4rem); border-radius: 16px; background: #202b3c; border: 1px solid rgba(105,173,255,.2); display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .manager-contact p:not(.manager-eyebrow) { color: #b9c7d6; max-width: 540px; }
 .manager-people { display: flex; gap: 1rem; flex-wrap: wrap; }
 .manager-people > div { display: grid; justify-items: center; min-width: 130px; gap: .2rem; }
-.manager-people span { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; border: 2px solid #f39db9; color: #f39db9; background: #101a27; font-weight: 900; }
+.manager-people span { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; border: 2px solid #69adff; color: #69adff; background: #101a27; font-weight: 900; }
 .manager-people strong { font-size: 1rem; margin-top: .5rem; }
 .manager-people small { color: #aebdcc; }
 body[data-theme="manager"] .footer { bottom: auto; margin: 0; }
@@ -77,4 +77,224 @@ body[data-theme="manager"] .footer p { margin: 0; font-size: .86rem; color: #b4c
 }
 @media (prefers-reduced-motion: reduce) {
   .manager-team-card, .manager-button { transition: none; }
+}
+
+/* Season 2 lineup board: the original logo's electric-blue palette. */
+body[data-theme="manager"] {
+  --accent: #69adff;
+  --manager-blue: #1768ed;
+  --manager-electric: #69adff;
+}
+body[data-theme="manager"] .manager-lineup-stage {
+  position: relative;
+  min-height: 900px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(105,173,255,.16);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(31,61,122,.23), transparent 34%),
+    linear-gradient(90deg, rgba(100,135,209,.045) 1px, transparent 1px),
+    linear-gradient(rgba(100,135,209,.045) 1px, transparent 1px),
+    #0c0d12;
+  background-size: auto, 40px 40px, 40px 40px, auto;
+}
+body[data-theme="manager"] .manager-lineup-stage::before {
+  content: "";
+  position: absolute;
+  inset: 6% 30% 17%;
+  border: 1px solid rgba(120,147,228,.14);
+  background-image:
+    linear-gradient(rgba(125,147,224,.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(125,147,224,.15) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: linear-gradient(180deg, black, transparent 83%);
+  pointer-events: none;
+}
+body[data-theme="manager"] .manager-lineup-center {
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: min(36%,410px);
+  text-align: center;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+}
+body[data-theme="manager"] .manager-lineup-center img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 10px 25px rgba(22,96,235,.18));
+}
+body[data-theme="manager"] .manager-lineup-season {
+  display: block;
+  color: #8fc0ff;
+  font-size: .7rem;
+  letter-spacing: .22em;
+  font-weight: 850;
+  margin-bottom: .7rem;
+}
+body[data-theme="manager"] .manager-lineup-center strong {
+  display: block;
+  color: #f4f7fb;
+  font-size: clamp(2.5rem,4.5vw,5.25rem);
+  line-height: .88;
+  letter-spacing: -.065em;
+  font-weight: 950;
+}
+body[data-theme="manager"] .manager-lineup-grid {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%,-50%);
+  width: clamp(218px,20%,258px);
+  min-height: 122px;
+  padding: .9rem .85rem .75rem;
+  text-align: center;
+  border: 1px solid color-mix(in srgb, var(--team-color) 55%, transparent);
+  border-top: 3px solid var(--team-color);
+  border-radius: 10px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--team-color) 25%, #171b24), #17191f 75%);
+  box-shadow: 0 12px 24px rgba(0,0,0,.32);
+  transition: border-color .2s ease, filter .2s ease;
+}
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:hover {
+  transform: translate(-50%,-50%);
+  border-color: var(--team-color);
+  filter: brightness(1.15);
+}
+body[data-theme="manager"] .manager-team-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 34px;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+}
+body[data-theme="manager"] .manager-team-brand img {
+  display: block;
+  width: 42px;
+  height: 28px;
+  object-fit: contain;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,.3));
+}
+body[data-theme="manager"] .manager-team-brand h3 {
+  margin: 0;
+  font-size: 1rem;
+  letter-spacing: -.015em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #eff5fc;
+  overflow-wrap: anywhere;
+}
+body[data-theme="manager"] .manager-drivers {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: .3rem;
+  padding-top: .5rem;
+}
+body[data-theme="manager"] .manager-drivers li {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto;
+  grid-template-rows: auto auto;
+  align-items: end;
+  min-width: 0;
+  gap: 0 .15rem;
+  margin: 0;
+  padding: .3rem .35rem;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(0,0,0,.28);
+  text-align: left;
+  line-height: 1.05;
+}
+body[data-theme="manager"] .manager-driver-first {
+  grid-column: 1;
+  font-size: .68rem;
+  color: #d0d9e4;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-theme="manager"] .manager-driver-last {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: block;
+  font-size: clamp(.72rem,.9vw,.88rem);
+  color: #fff;
+  letter-spacing: -.03em;
+  font-weight: 900;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body[data-theme="manager"] .manager-driver-number {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: .83rem;
+  color: #c1cad9;
+  opacity: .8;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(1)  { left: 32%; top: 11%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(2)  { left: 68%; top: 11%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(3)  { left: 17%; top: 28%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(4)  { left: 83%; top: 28%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(5)  { left: 11%; top: 46%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(6)  { left: 89%; top: 46%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(7)  { left: 17%; top: 64%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(8)  { left: 83%; top: 64%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(9)  { left: 31%; top: 81%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(10) { left: 69%; top: 81%; }
+body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(11) { left: 50%; top: 93%; }
+@media (max-width: 1150px) {
+  body[data-theme="manager"] .manager-lineup-stage {
+    display: grid;
+    min-height: 0;
+    gap: 1.5rem;
+    padding: clamp(1rem,3vw,2rem);
+  }
+  body[data-theme="manager"] .manager-lineup-stage::before { inset: 0; }
+  body[data-theme="manager"] .manager-lineup-center {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    transform: none;
+    padding: 1.5rem .5rem .75rem;
+  }
+  body[data-theme="manager"] .manager-lineup-center strong { font-size: clamp(2.7rem,7vw,4.5rem); }
+  body[data-theme="manager"] .manager-lineup-grid {
+    position: relative;
+    inset: auto;
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: .9rem;
+  }
+  body[data-theme="manager"] .manager-lineup-grid .manager-team-card,
+  body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(n) {
+    position: static;
+    width: 100%;
+    min-height: 0;
+    transform: none;
+  }
+  body[data-theme="manager"] .manager-lineup-grid .manager-team-card:hover { transform: none; }
+}
+@media (max-width: 650px) {
+  body[data-theme="manager"] .manager-lineup-grid { grid-template-columns: 1fr; }
+  body[data-theme="manager"] .manager-lineup-center img { width: 88px; height: 88px; }
+  body[data-theme="manager"] .manager-team-brand h3 { font-size: 1.12rem; }
+  body[data-theme="manager"] .manager-driver-last { font-size: .91rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-theme="manager"] .manager-lineup-grid .manager-team-card { transition: none; }
 }
