@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KRL F1 Manager | ICONIC Grid und Rennkalender</title>
+  <meta name="description" content="Die F1-Manager-Liga der Katzes Racing League: Erfahre alles über das ICONIC Grid, die Fahreraufstellung und den Rennkalender der Saison." />
+  <link rel="canonical" href="https://katzes-racing-league.de/f1-manager" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="KRL F1 Manager | ICONIC Grid" />
+  <meta property="og:description" content="Taktik, Teamwork und packende Duelle: F1 Manager bei der Katzes Racing League." />
+  <meta property="og:url" content="https://katzes-racing-league.de/f1-manager" />
+  <meta property="og:image" content="https://katzes-racing-league.de/resources/pictures/general/krllogos/KRL_Community4.png" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:image:alt" content="Katzes Racing League – Simracing und Community" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KRL F1 Manager | ICONIC Grid" />
+  <meta name="twitter:description" content="Die F1-Manager-Liga der KRL mit Line-up und Rennkalender." />
+  <link rel="stylesheet" href="/css/navbar.css" />
+  <link rel="stylesheet" href="/css/modern.css" />
+  <link rel="stylesheet" href="/css/f1-manager.css" />
+  <link rel="stylesheet" href="/css/christmas.css" />
+  <link rel="preload" href="/resources/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <script src="/js/site-config.js"></script>
+</head>
+<body data-theme="manager">
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+  <header>
+    <nav class="navbar" aria-label="Hauptnavigation">
+        <!-- Logo der Liga -->
+        <a href="/">
+          <div class="logo">
+            <img
+              srcset="/resources/optimized/KRL_Community4-160.webp 160w, /resources/optimized/KRL_Community4-320.webp 320w"
+              sizes="64px"
+              decoding="async"
+              width="656"
+              height="656"
+              src="/resources/pictures/general/krllogos/KRL_Community4.png"
+              alt="Liga Logo"
+            />
+          </div>
+        </a>
+
+        <!-- Menü-Button für mobile Ansicht -->
+        <button type="button" class="menu-toggle" aria-label="Menü öffnen" aria-controls="main-navigation" aria-expanded="false">☰</button>
+
+        <!-- Hauptnavigationslinks -->
+        <ul class="nav-links" id="main-navigation">
+          <li data-seasonal><a class="advent-nav-link" href="/weihnachtskalender">Adventskalender <span aria-hidden="true">🎄</span></a></li>
+          <li class="dropdown">
+            <button type="button" class="Formel1">KRL F1 Liga</button>
+            <ul class="dropdown-content f1ligen">
+              <li class="text1">
+                <a
+                  href="/freitagsliga"
+                >Freitagsliga</a>
+              </li>
+              <li class="text3">
+                <a
+                  href="/sonntagsliga"
+                >Sonntagsliga</a>
+              </li>
+              <li class="text3">
+                <a
+                  href="/f1/race-director-notes"
+                >RDN</a>
+              </li>
+              <li class="text3">
+                <a
+                  href="/f1/regelwerk"
+                >Regelwerk</a>
+              </li>
+            </ul>
+          </li>
+          <li><a class="manager-nav" href="/f1-manager">F1 Manager</a></li>
+          <li class="dropdown">
+            <a
+              class="lmu-nav"
+              href="/lmu"
+            >KRL LMU LIGA</a><button type="button" class="submenu-toggle" aria-label="Untermenü Le Mans Ultimate öffnen"><span aria-hidden="true">⌄</span></button>
+            <ul class="dropdown-content sonstiges">
+              <li class="text3">
+                <a
+                  href="/lmu/race-director-notes"
+                >RDN</a>
+              </li>
+              <li class="text3">
+                <a
+                  href="/lmu/regelwerk"
+                >Regelwerk</a>
+              </li>
+            </ul>
+          </li>
+          <li>
+            <a
+              class="WDL-nav"
+              href="/wettkampf-der-ligen"
+            >Wettkampf der Ligen</a>
+          </li>
+          <li>
+            <a
+              class="ETeam"
+              href="/endurance"
+            >Endurance</a>
+          </li>
+          <li class="dropdown">
+            <button type="button" class="Formel1">Sonstiges</button>
+            <ul class="dropdown-content sonstiges">
+              <li class="text3">
+                <a href="/icons">Icons</a>
+              </li><li><a href="/krlhelp">Hilfe &amp; Guides</a>
+              </li>
+              <li class="text3">
+                <a href="https://xoose.de/krl/">Merch Shop</a>
+              </li>
+
+              <li class="text3">
+                <a href="https://paypal.me/katzesracingleague">Spenden</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    <div id="progressBar" aria-hidden="true"></div>
+  </header>
+
+  <main id="main" class="manager-page">
+    <section class="manager-hero" aria-labelledby="manager-title">
+      <div class="manager-hero-copy">
+        <p class="manager-eyebrow">KATZES RACING LEAGUE <span aria-hidden="true">/</span> F1 MANAGER</p>
+        <h1 id="manager-title">JEDE ENTSCHEIDUNG <span>ZÄHLT.</span></h1>
+        <p class="manager-lead">Im <strong>ICONIC Grid</strong> wird der Rennsonntag am Kommandostand entschieden: Strategie, Fahrerentwicklung und die richtigen Entscheidungen im richtigen Moment machen den Unterschied.</p>
+        <div class="manager-hero-actions">
+          <a class="manager-button manager-button-primary" href="#manager-lineup-title">Line-up ansehen</a>
+          <a class="manager-button manager-button-secondary" href="#manager-calendar-title">Zum Rennkalender</a>
+        </div>
+      </div>
+      <div class="manager-hero-stats" aria-label="Saisonformat">
+        <div><strong>14</strong><span>Rennen</span></div>
+        <div><strong>07</strong><span>Events</span></div>
+        <div><strong>02</strong><span>Rennen je Event</span></div>
+      </div>
+    </section>
+
+    <section class="manager-section manager-about" aria-labelledby="manager-about-title">
+      <div class="manager-heading">
+        <p class="manager-eyebrow">DAS FORMAT</p>
+        <h2 id="manager-about-title">NICHT NUR FAHREN. <span>ENTSCHEIDEN.</span></h2>
+      </div>
+      <div class="manager-features">
+        <article><span class="manager-feature-index">01 /</span><h3>Gleiche Chancen</h3><p>Das Ligaformat setzt auf vergleichbare Fahrzeugleistung. Entscheidend sind die Entscheidungen hinter dem Steuer und an der Boxenmauer.</p></article>
+        <article><span class="manager-feature-index">02 /</span><h3>Strategie &amp; Timing</h3><p>Reifenwahl, Boxenstopps und der gezielte Einsatz von Overtake oder Boost können ein Rennen drehen.</p></article>
+        <article><span class="manager-feature-index">03 /</span><h3>Ein echtes Team</h3><p>Fahrerwerte, Rennpace, Verteidigung und Zusammenarbeit bringen zusätzliche taktische Tiefe ins Grid.</p></article>
+      </div>
+    </section>
+
+    <section class="manager-section" aria-labelledby="manager-lineup-title">
+      <div class="manager-heading manager-heading-split">
+        <div><p class="manager-eyebrow">DAS FELD</p><h2 id="manager-lineup-title">LINE-<span>UP.</span></h2></div>
+        <p>11 Teamplätze für die Saison. Die offiziellen Team- und Fahrernamen werden ergänzt, sobald das Grid bestätigt ist.</p>
+      </div>
+      <div id="manager-lineup" class="manager-lineup-grid" aria-live="polite">
+        <p class="manager-placeholder">Das Fahrerfeld wird geladen. Die offiziellen Namen folgen.</p>
+      </div>
+    </section>
+
+    <section class="manager-section manager-calendar-section" aria-labelledby="manager-calendar-title">
+      <div class="manager-heading manager-heading-split">
+        <div><p class="manager-eyebrow">DER WEG ZUM TITEL</p><h2 id="manager-calendar-title">RENN<span>KALENDER.</span></h2></div>
+        <p>Sieben Events mit jeweils zwei Rennen. Die finalen Termine werden nach offizieller Bestätigung eingetragen.</p>
+      </div>
+      <div id="manager-calendar" class="manager-calendar-grid" aria-live="polite">
+        <p class="manager-placeholder">Der Rennkalender wird geladen.</p>
+      </div>
+    </section>
+
+    <section class="manager-contact" aria-labelledby="manager-contact-title">
+      <div><p class="manager-eyebrow">HINTER DEM GRID</p><h2 id="manager-contact-title">DIE SERIENLEITUNG.</h2><p>Lemi begleitet das Projekt als Projektleiter. Marvin ist in der Organisation dabei.</p></div>
+      <div class="manager-people">
+        <div><span aria-hidden="true">LE</span><strong>Lemi</strong><small>Projektleiter</small></div>
+        <div><span aria-hidden="true">MA</span><strong>Marvin</strong><small>Organisation</small></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <p>© 2024–2026 Katzes Racing League · <a href="/impressum">Impressum</a> · <a href="https://discord.gg/2r9wDfKdSB">KRL auf Discord</a></p>
+  </footer>
+  <script src="/js/script.js"></script>
+  <script src="/js/modern.js" defer></script>
+  <script src="/js/f1-manager.js" defer></script>
+  <script src="/js/christmas.js" defer></script>
+</body>
+</html>

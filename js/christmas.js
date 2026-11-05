@@ -43,9 +43,10 @@
   document.querySelector(".winter-promo-copy")?.append(art("bells", "christmas-bell"));
   document.querySelector(".navbar")?.append(lights(28, "christmas-lights--nav"));
   const ribbon = document.querySelector(".christmas-ribbon");
-  ribbon.querySelector(".christmas-ribbon-label").textContent = `WINTER PADDOCK / ${window.KRL_CONFIG.adventYear}`;
-  const pause = ribbon.querySelector(".christmas-motion");
-  pause.disabled = false;
+  const label = ribbon?.querySelector(".christmas-ribbon-label");
+  if (label) label.textContent = `WINTER PADDOCK / ${window.KRL_CONFIG.adventYear}`;
+  const pause = ribbon?.querySelector(".christmas-motion");
+  if (pause) pause.disabled = false;
 
   // KRL logos remain untouched: no decorative wreaths or extra wrappers.
   document.querySelectorAll(".hero-intro, .wdl-hero, .lmu-hero, .e-hero, .rdn-hero, .help-hero, .icons-hero").forEach((el) => {
@@ -63,16 +64,14 @@
   let paused = false;
   let flight;
   let flightTimer;
-  try { paused = sessionStorage.getItem("krl:motion-paused") === "true"; } catch { /* Optional. */ }
   function stopFlight() {
     clearTimeout(flightTimer);
     flight?.remove();
     flight = null;
   }
   function fly() {
-    let seen = false;
-    try { seen = sessionStorage.getItem(`krl:sleigh:${window.KRL_CONFIG.adventYear}`) === "seen"; } catch { /* One flight per page without storage. */ }
-    if (seen || flight) return;
+    // Only the homepage gets the welcome flight; it should not be consumed on another page.
+    if (!document.querySelector("main.homepage") || flight) return;
     flight = make("div", "christmas-flight");
     flight.setAttribute("aria-hidden", "true");
     const img = make("img", "christmas-sleigh");
@@ -82,32 +81,32 @@
     img.height = 250;
     flight.append(img);
     document.body.append(flight);
-    try { sessionStorage.setItem(`krl:sleigh:${window.KRL_CONFIG.adventYear}`, "seen"); } catch { /* Optional. */ }
     flight.addEventListener("animationend", stopFlight, { once: true });
     flightTimer = setTimeout(stopFlight, 15000);
   }
   function setMotion() {
     const still = paused || motion.matches || saveData;
     root.classList.toggle("christmas-still", still);
-    pause.setAttribute("aria-pressed", String(paused));
-    pause.textContent = paused ? "Bewegung fortsetzen" : "Bewegung pausieren";
-    pause.hidden = motion.matches || saveData;
+    if (pause) {
+      pause.setAttribute("aria-pressed", String(paused));
+      pause.textContent = paused ? "Bewegung fortsetzen" : "Bewegung pausieren";
+      pause.hidden = motion.matches || saveData;
+    }
     document.querySelector(".christmas-snow")?.remove();
     if (still) { stopFlight(); return; }
     const snow = make("div", "christmas-snow");
     snow.setAttribute("aria-hidden", "true");
-    const count = small.matches ? 12 : 24;
+    const count = small.matches ? 18 : 36;
     for (let i = 0; i < count; i++) {
       const flake = make("span", "christmas-flake");
-      flake.style.cssText = `--snow-x:${(i * 37.17 + 13) % 100}%;--snow-size:${2 + i % 4}px;--snow-opacity:${.14 + (i % 4) * .08};--snow-drift:${(i % 2 ? 1 : -1) * (18 + i % 40)}px;--snow-speed:${16 + i % 13}s;--snow-delay:${-(i * 7) % 29}s`;
+      flake.style.cssText = `--snow-x:${(i * 37.17 + 13) % 100}%;--snow-size:${3 + i % 4}px;--snow-opacity:${.24 + (i % 4) * .11};--snow-drift:${(i % 2 ? 1 : -1) * (18 + i % 40)}px;--snow-speed:${16 + i % 13}s;--snow-delay:${-(i * 7) % 29}s`;
       snow.append(flake);
     }
     document.body.append(snow);
     fly();
   }
-  pause.addEventListener("click", () => {
+  pause?.addEventListener("click", () => {
     paused = !paused;
-    try { sessionStorage.setItem("krl:motion-paused", String(paused)); } catch { /* Optional. */ }
     setMotion();
   });
   motion.addEventListener("change", setMotion);

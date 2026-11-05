@@ -24,12 +24,13 @@ class TagCounter(HTMLParser):
 class VisualStructureTests(unittest.TestCase):
     def test_homepage_highlights_follow_league_grid(self):
         home = page("index.html")
+        self.assertLess(home.index("</header>"), home.index('<main class="homepage">'))
         anchors = (
             'class="LigenContainer"',
             'class="counter-container"',
-            'class="home-lmu"',
-            'class="home-endurance"',
-            'class="home-quote-section"',
+            'class="slider-container home-sim-marquee"',
+            'class="people-section"',
+            'class="home-socials"',
         )
         positions = [home.index(anchor) for anchor in anchors]
         self.assertEqual(positions, sorted(positions))
@@ -124,7 +125,7 @@ class VisualStructureTests(unittest.TestCase):
 
     def test_organizer_and_decorative_eyebrows(self):
         home = page("index.html")
-        self.assertIn("<h3>DXZXPTI0N</h3>", home)
+        self.assertIn("<h3>DXZXPti0N</h3>", home)
         for file in ("pages/rdn_f1.html", "pages/rdn_lmu.html", "pages/DetailViews/wdl.html"):
             self.assertNotIn(" · ", page(file))
 

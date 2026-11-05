@@ -27,6 +27,7 @@ jobs:
       - name: Seasonal configuration and calendar rules
         run: |
           node tests/christmas-theme.test.cjs
+          node tests/christmas-animation.test.cjs
           node tests/advent-calendar.test.cjs
       - name: JavaScript syntax
         run: |
