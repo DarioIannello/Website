@@ -298,3 +298,78 @@ body[data-theme="manager"] .manager-lineup-grid .manager-team-card:nth-child(11)
 @media (prefers-reduced-motion: reduce) {
   body[data-theme="manager"] .manager-lineup-grid .manager-team-card { transition: none; }
 }
+
+/* Archive of the completed first F1 Manager season. */
+body[data-theme="manager"] .manager-season-review { padding-bottom: 1.5rem; }
+body[data-theme="manager"] .manager-review-highlights {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1rem;
+  margin: 2rem 0 1.2rem;
+}
+body[data-theme="manager"] .manager-review-highlights article {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+  padding: clamp(1.15rem,2.6vw,1.8rem);
+  border: 1px solid rgba(105,173,255,.19);
+  border-top: 2px solid var(--accent);
+  border-radius: 10px;
+  background: linear-gradient(145deg,#1b2a3e,#111b28);
+}
+body[data-theme="manager"] .manager-review-highlights span {
+  color: #9db7d6;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+body[data-theme="manager"] .manager-review-highlights strong {
+  color: #fff;
+  font-size: clamp(1.3rem,2.25vw,2rem);
+  line-height: 1.2;
+}
+body[data-theme="manager"] .manager-review-highlights small { color: #91beff; font-size: .85rem; }
+body[data-theme="manager"] .manager-review-figure {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(195,213,233,.17);
+  border-radius: 13px;
+  background: #151515;
+}
+body[data-theme="manager"] .manager-review-image-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-color: #367ed0 #1a1a1e;
+}
+body[data-theme="manager"] .manager-review-image-link {
+  display: block;
+  text-decoration: none;
+  line-height: 0;
+  cursor: zoom-in;
+}
+body[data-theme="manager"] .manager-review-image-link img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  object-fit: contain;
+}
+body[data-theme="manager"] .manager-review-figure figcaption {
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+  align-items: baseline;
+  padding: .9rem 1.2rem;
+  border-top: 1px solid rgba(255,255,255,.1);
+  color: #aab9c9;
+  font-size: .79rem;
+  line-height: 1.5;
+}
+body[data-theme="manager"] .manager-review-figure figcaption a { color: #8bc1ff; font-weight: 750; text-underline-offset: 3px; }
+body[data-theme="manager"] .manager-review-mobile-hint { display: none; }
+@media (max-width: 850px) {
+  body[data-theme="manager"] .manager-review-highlights { grid-template-columns: 1fr; }
+  body[data-theme="manager"] .manager-review-image-link { width: 1120px; max-width: none; }
+  body[data-theme="manager"] .manager-review-mobile-hint { display: inline; }
+}

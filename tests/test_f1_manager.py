@@ -30,5 +30,20 @@ class F1ManagerTests(unittest.TestCase):
                 self.assertTrue((ROOT / unquote(logo).lstrip("/")).is_file())
 
 
+    def test_last_season_overview_is_separate_and_linked(self):
+        source = (ROOT / "pages/DetailViews/f1-manager.html").read_text(encoding="utf-8")
+        image = ROOT / "resources/pictures/f1-manager/season-1-overview.webp"
+        self.assertTrue(image.is_file())
+        self.assertIn('id="manager-review-title"', source)
+        self.assertIn("SAISON 1 / ARCHIV", source)
+        self.assertIn("Andre Snizek", source)
+        self.assertIn("McLaren", source)
+        self.assertIn("139 Punkte", source)
+        self.assertIn("246 Punkte", source)
+        self.assertIn('/resources/pictures/f1-manager/season-1-overview.webp', source)
+        self.assertLess(source.index('id="manager-calendar"'),
+                        source.index('id="manager-review-title"'))
+
+
 if __name__ == "__main__":
     unittest.main()
