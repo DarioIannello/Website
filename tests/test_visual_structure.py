@@ -32,7 +32,10 @@ class VisualStructureTests(unittest.TestCase):
             'class="people-section"',
             'class="home-socials"',
         )
-        positions = [home.index(anchor) for anchor in anchors]
+        # Zwei Plattform-Logo-Bänder: eines vor dem Ligengitter, eines danach.
+        self.assertEqual(home.count('class="slider-container home-sim-marquee"'), 2)
+        positions = [home.index(anchor) if "home-sim-marquee" not in anchor
+                     else home.rindex(anchor) for anchor in anchors]
         self.assertEqual(positions, sorted(positions))
 
     def test_icons_have_visible_profiles_and_no_accordions(self):
