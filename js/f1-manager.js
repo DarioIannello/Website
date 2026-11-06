@@ -23,32 +23,32 @@
   // Sonderformate werden zusammen mit dem jeweiligen Rennen gepflegt.
   const events = [
     { date: "10.11.2026", isoDate: "2026-11-10", races: [
-      { location: "Barcelona", flag: "🇪🇸" },
-      { location: "China", flag: "🇨🇳", special: "Sprint" },
+      { location: "Barcelona", scene: "desert", flag: "🇪🇸" },
+      { location: "China", scene: "city", flag: "🇨🇳", special: "Sprint" },
     ] },
     { date: "17.11.2026", isoDate: "2026-11-17", races: [
-      { location: "Jeddah", flag: "🇸🇦" },
-      { location: "Ungarn", flag: "🇭🇺" },
+      { location: "Jeddah", scene: "night", flag: "🇸🇦" },
+      { location: "Ungarn", scene: "green", flag: "🇭🇺" },
     ] },
     { date: "24.11.2026", isoDate: "2026-11-24", races: [
-      { location: "Bahrain", flag: "🇧🇭", special: "Sprint" },
-      { location: "Bahrain Outdoor", flag: "🇧🇭" },
+      { location: "Bahrain", scene: "night", flag: "🇧🇭", special: "Sprint" },
+      { location: "Bahrain Outdoor", scene: "night", flag: "🇧🇭" },
     ] },
     { date: "01.12.2026", isoDate: "2026-12-01", races: [
-      { location: "Imola", flag: "🇮🇹" },
-      { location: "Monza", flag: "🇮🇹", special: "Sprint" },
+      { location: "Imola", scene: "green", flag: "🇮🇹" },
+      { location: "Monza", scene: "city", flag: "🇮🇹", special: "Sprint" },
     ] },
     { date: "08.12.2026", isoDate: "2026-12-08", races: [
-      { location: "Texas", flag: "🇺🇸" },
-      { location: "Mexiko", flag: "🇲🇽" },
+      { location: "Texas", scene: "desert", flag: "🇺🇸" },
+      { location: "Mexiko", scene: "green", flag: "🇲🇽" },
     ] },
     { date: "15.12.2026", isoDate: "2026-12-15", races: [
-      { location: "Kalinago Circuit", flag: "🇩🇲" },
-      { location: "Abu Dhabi", flag: "🇦🇪", special: "Sprint" },
+      { location: "Kalinago Circuit", scene: "sunset", flag: "🇩🇲" },
+      { location: "Abu Dhabi", scene: "night", flag: "🇦🇪", special: "Sprint" },
     ] },
     { date: "22.12.2026", isoDate: "2026-12-22", races: [
-      { location: "Frankreich", flag: "🇫🇷" },
-      { location: "Brasilien", flag: "🇧🇷", special: "Doppelte Punkte" },
+      { location: "Frankreich", scene: "green", flag: "🇫🇷" },
+      { location: "Brasilien", scene: "finale", flag: "🇧🇷", special: "Doppelte Punkte" },
     ] },
   ];
 
@@ -98,32 +98,32 @@
 
   const calendar = document.getElementById("manager-calendar");
   if (calendar) {
-    const cards = events.map((event, index) => {
-      const card = element("article", "manager-event-card");
-      const top = element("div", "manager-event-top");
-      const date = element("time", "", event.date);
-      date.dateTime = event.isoDate;
-      top.append(element("span", "", "EVENT " + String(index + 1).padStart(2, "0")), date);
+    const cards = events.flatMap((event, eventIndex) => event.races.map((race, raceIndex) => {
+      const card = element("article", "manager-race-card manager-race-card--" + race.scene);
+      const scene = element("div", "manager-race-scene");
+      scene.setAttribute("aria-hidden", "true");
 
-      const races = element("ol", "manager-race-list");
-      event.races.forEach((race, raceIndex) => {
-        const row = element("li", "manager-race-row");
-        const number = String(index * 2 + raceIndex + 1).padStart(2, "0");
-        row.append(
-          element("span", "manager-race-number", number),
-          element("strong", "manager-race-track", race.flag + " " + race.location)
-        );
-        if (race.special) {
-          const badgeClass = race.special === "Doppelte Punkte"
-            ? "manager-race-badge manager-race-badge--finale"
-            : "manager-race-badge";
-          row.append(element("span", badgeClass, race.special));
-        }
-        races.append(row);
-      });
-      card.append(top, races);
+      const number = element("span", "manager-race-number", String(eventIndex * 2 + raceIndex + 1));
+      const flag = element("span", "manager-race-flag", race.flag);
+      flag.setAttribute("aria-hidden", "true");
+
+      const date = element("time", "manager-race-date", event.date.slice(0, 5).replace(/^0/, ""));
+      date.dateTime = event.isoDate;
+
+      const name = element("h3", "manager-race-name", race.location);
+      card.append(scene, number, flag, date, name);
+
+      if (race.special === "Sprint") {
+        card.append(element("span", "manager-race-sprint", "SPRINT"));
+      } else if (race.special === "Doppelte Punkte") {
+        card.append(element("span", "manager-race-finale-label", "🏆 DOPPELTE PUNKTE 🏆"));
+      }
       return card;
-    });
-    calendar.replaceChildren(...cards);
+    }));
+
+    const finish = element("div", "manager-calendar-finish");
+    finish.setAttribute("aria-hidden", "true");
+    finish.append(element("span", "", "KRL F1 Manager"), element("strong", "", "SEASON 2"));
+    calendar.replaceChildren(...cards, finish);
   }
 })();

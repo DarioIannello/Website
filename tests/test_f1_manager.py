@@ -17,16 +17,17 @@ class F1ManagerTests(unittest.TestCase):
     def test_page_has_lineup_and_calendar_and_data_source(self):
         source = (ROOT / "pages/DetailViews/f1-manager.html").read_text(encoding="utf-8")
         data = (ROOT / "js/f1-manager.js").read_text(encoding="utf-8")
-        image = ROOT / "resources/pictures/f1-manager/season-2-race-calendar.webp"
+        styles = (ROOT / "css/f1-manager.css").read_text(encoding="utf-8")
 
         self.assertIn('id="manager-lineup"', source)
         self.assertIn('id="manager-calendar"', source)
         self.assertIn('class="manager-lineup-stage"', source)
-        self.assertIn('class="manager-calendar-image-scroll"', source)
-        self.assertIn('class="manager-calendar-details"', source)
+        self.assertIn('class="manager-calendar-grid"', source)
         self.assertIn("KRL_F1_Manager.webp", source)
-        self.assertTrue(image.is_file())
-        self.assertIn("/resources/pictures/f1-manager/season-2-race-calendar.webp", source)
+        self.assertNotIn("manager-calendar-details", source)
+        self.assertNotIn("season-2-race-calendar.webp", source)
+        self.assertIn(".manager-race-card", styles)
+        self.assertIn('element("article", "manager-race-card', data)
         self.assertEqual(data.count('{ team:'), 11)
         self.assertEqual(data.count('isoDate: "'), 7)
         self.assertEqual(data.count('location: "'), 14)
