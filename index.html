@@ -58,13 +58,13 @@
   </head>
 
   <body>
+    <!--Navigationsleiste-->
     <header>
       <nav class="navbar" aria-label="Hauptnavigation">
         <!-- Logo der Liga -->
         <a href="/">
           <div class="logo">
             <img
-              srcset="/resources/optimized/KRL_Community4-160.webp 160w, /resources/optimized/KRL_Community4-320.webp 320w"
               sizes="64px"
               decoding="async"
               width="656"
@@ -160,332 +160,431 @@
 
 
 
-
-      <main class="homepage">
+    <main class="homepage">
      
-        <section class="hero" aria-label="Katzes Racing League">
-          <img
-            srcset="/resources/optimized/landing_page-640.webp 640w, /resources/optimized/landing_page-1280.webp 1280w, /resources/optimized/landing_page-1346.webp 1346w"
-            sizes="100vw"
-            width="1346"
-            height="660"
-            class="landing_page"
-            src="/resources/pictures/general/landing_page.png"
-            alt="Katzes Racing League - Landing"
-            fetchpriority="high"
-            decoding="async"
-          />
+      <section class="hero" aria-label="Katzes Racing League">
+        <img
+          sizes="100vw"
+          width="1346"
+          height="660"
+          class="landing_page"
+          src="/resources/pictures/general/landing_page.png"
+          alt="Katzes Racing League - Landing"
+          fetchpriority="high"
+          decoding="async"
+        />
 
 
           
-          <div class="hero-intro">
-            <span class="eyebrow">Deine Motorsport-Community seit 2016</span>
-            <h1>GEMEINSAM <span>AM LIMIT.</span></h1>
-            <div class="hero-actions">
-              <a href="https://discord.gg/2r9wDfKdSB">Jetzt mitfahren</a>
-              <a class="secondary" href="#ligen">Unsere Ligen entdecken</a>
-            </div>
+        <div class="hero-intro">
+          <span class="eyebrow">Deine Motorsport-Community seit 2016</span>
+          <h1>GEMEINSAM <span>AM LIMIT.</span></h1>
+          <div class="hero-actions">
+            <a href="https://discord.gg/2r9wDfKdSB">Jetzt mitfahren</a>
+            <a class="secondary" href="#ligen">Unsere Ligen entdecken</a>
           </div>
-        </section>
-
-           <section class="winter-promo" data-seasonal aria-labelledby="winter-promo-title">
-          <div class="winter-promo-copy">
-            <p class="winter-promo-title" id="winter-promo-title">24 Tage.<br/>24 Türchen.<br/><span>Eine Community.</span></p>
-            <p>Der schönste Boxenstopp des Jahres. Lichter an, Alltag aus, entdecke den KRL-Adventskalender.</p>
-            <a class="winter-cta" href="/weihnachtskalender">Jetzt den KRL-Adventskalender entdecken <span aria-hidden="true">→</span></a>
-  
-          </div>
-          <img class="winter-promo-art" data-seasonal-src="/resources/illustrations/winter-paddock.svg" alt="" aria-hidden="true" width="1200" height="610"/>
-        </section>
-
-
-        <section class="features-section" aria-labelledby="features-title">
-          <div class="section-heading">
-            <h2 id="features-title">Was uns ausmacht</h2>
-          </div>
-          <div class="features">
-            <div class="feature-item">
-              <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#flag-checkered"></use></svg>
-              <p>Gründung 2016</p>
-            </div>
-            <div class="feature-item">
-              <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#car"></use></svg>
-              <p>Volle Fahrerfelder</p>
-            </div>
-            <div class="feature-item">
-              <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#headset"></use></svg>
-              <p>Interaktive Rennleitung</p>
-            </div>
-            <div class="feature-item">
-              <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#tasks"></use></svg>
-              <p>Professionelle Organisation</p>
-            </div>
-            <div class="feature-item">
-              <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#video"></use></svg>
-              <p>Liveübertragung aller Rennen</p>
-            </div>
-            <div class="feature-item">
-              <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#users"></use></svg>
-              <p>Offen für jeden</p>
-            </div>
-          </div>
-        </section>
-
-        <!--Slideshow-->
-        <div class="slider-container">
-          <div class="slider-track" id="slider-track"></div>
         </div>
+      </section>
 
-        <!--Header H1-->
-        <h2 id="ligen" class="section-title">UNSER ANGEBOT </h2>
+      <section class="winter-promo" data-seasonal aria-labelledby="winter-promo-title">
+        <div class="winter-promo-copy">
+          <p class="winter-promo-title" id="winter-promo-title">24 Tage.<br/>24 Türchen.<br/><span>Eine Community.</span></p>
+          <p>Der schönste Boxenstopp des Jahres. Lichter an, Alltag aus, entdecke den KRL-Adventskalender.</p>
+          <a class="winter-cta" href="/weihnachtskalender">Jetzt den KRL-Adventskalender entdecken <span aria-hidden="true">→</span></a>
+  
+        </div>
+        <img class="winter-promo-art" data-seasonal-src="/resources/illustrations/winter-paddock.svg" alt="" aria-hidden="true" width="1200" height="610"/>
+      </section>
 
-        <!--Logos der Ligen-->
-        <section class="LigenContainer" aria-labelledby="ligen">
-          <div id="Friday" class="Friday fly-in">
-            <a
-              href="/freitagsliga"
-            ><img
-                srcset="/resources/optimized/KRL_Freitag-160.webp 160w, /resources/optimized/KRL_Freitag-320.webp 320w"
-                sizes="(max-width: 640px) 128px, 240px"
-                decoding="async"
-                width="656"
-                height="656"
-                src="/resources/pictures/general/krllogos/KRL_Freitag.png"
-                alt="KRL Freitag"
-              /><span class="league-name">Freitagsliga</span>
-              <span class="game-logos">
-                <img src="/resources/pictures/F1Logos/26.png" alt="F1">
-              </span></a>
-          
+
+      <section class="features-section" aria-labelledby="features-title">
+        <div class="section-heading">
+          <h2 id="features-title">Was uns ausmacht</h2>
+        </div>
+        <div class="features">
+          <div class="feature-item">
+            <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#flag-checkered"></use></svg>
+            <p>Gründung 2016</p>
           </div>
-          <!-- <div id="Saturday" class="Saturday fly-in">
+          <div class="feature-item">
+            <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#car"></use></svg>
+            <p>Volle Fahrerfelder</p>
+          </div>
+          <div class="feature-item">
+            <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#headset"></use></svg>
+            <p>Interaktive Rennleitung</p>
+          </div>
+          <div class="feature-item">
+            <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#tasks"></use></svg>
+            <p>Professionelle Organisation</p>
+          </div>
+          <div class="feature-item">
+            <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#video"></use></svg>
+            <p>Liveübertragung aller Rennen</p>
+          </div>
+          <div class="feature-item">
+            <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#users"></use></svg>
+            <p>Offen für jeden</p>
+          </div>
+        </div>
+      </section>
+
+      <!--Slideshow
+      <div class="slider-container">
+        <div class="slider-track" id="slider-track"></div>
+      </div>-->
+
+      <div class="slider-container home-sim-marquee" role="img" aria-label="Sim-Racing-Plattformen iRacing und Le Mans Ultimate">
+        <div class="slider-track" data-marquee-unique="true">
+          <div class="sim-marquee-logo sim-logo-iracing">
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/16.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/17.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/18.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/19.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/20.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/21.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/22.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/23.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/24.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/25.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+            <div class="sim-marquee-logo sim-logo-lmu">
+
+              <img src="/resources/pictures/F1Logos/26.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!--Header H1-->
+      <h2 id="ligen" class="section-title">UNSER ANGEBOT </h2>
+
+      <!--Logos der Ligen-->
+      <section class="LigenContainer" aria-labelledby="ligen">
+        <div id="Friday" class="Friday fly-in">
+          <a
+            href="/freitagsliga"
+          ><img
+              srcset="/resources/optimized/KRL_Freitag-160.webp 160w, /resources/optimized/KRL_Freitag-320.webp 320w"
+              sizes="(max-width: 640px) 128px, 240px"
+              decoding="async"
+              width="656"
+              height="656"
+              src="/resources/pictures/general/krllogos/KRL_Freitag.png"
+              alt="KRL Freitag"
+            /><span class="league-name">Freitagsliga</span>
+            <span class="game-logos">
+              <img src="/resources/pictures/F1Logos/26.png" alt="F1">
+            </span></a>
+          
+        </div>
+        <!-- <div id="Saturday" class="Saturday fly-in">
           <a href="/samstagsliga">
             <img srcset="/resources/optimized/KRL_Samstag-160.webp 160w, /resources/optimized/KRL_Samstag-320.webp 320w" sizes="(max-width: 640px) 128px, 240px" decoding="async" width="656" height="656"
               src="/resources/pictures/general/krllogos/KRL_Samstag.png"
               alt="KRL Samstag"
           /></a>
         </div> -->
-          <div id="Sunday" class="Sunday fly-in">
-            <a href="/sonntagsliga">
-              <img
-                srcset="/resources/optimized/KRL_Sonntag-160.webp 160w, /resources/optimized/KRL_Sonntag-320.webp 320w"
-                sizes="(max-width: 640px) 128px, 240px"
-                decoding="async"
-                width="656"
-                height="656"
-                src="/resources/pictures/general/krllogos/KRL_Sonntag.png"
-                alt="KRL Sonntag"
-              /><span class="league-name">Sonntagsliga</span>
-              <span class="game-logos">
-                <img src="/resources/pictures/F1Logos/26.png" alt="F1">
-              </span></a>
+        <div id="Sunday" class="Sunday fly-in">
+          <a href="/sonntagsliga">
+            <img
+              srcset="/resources/optimized/KRL_Sonntag-160.webp 160w, /resources/optimized/KRL_Sonntag-320.webp 320w"
+              sizes="(max-width: 640px) 128px, 240px"
+              decoding="async"
+              width="656"
+              height="656"
+              src="/resources/pictures/general/krllogos/KRL_Sonntag.png"
+              alt="KRL Sonntag"
+            /><span class="league-name">Sonntagsliga</span>
+            <span class="game-logos">
+              <img src="/resources/pictures/F1Logos/26.png" alt="F1">
+            </span></a>
            
-          </div>
-          <div id="WDL" class="WDL fly-in">
-            <a href="/wettkampf-der-ligen">
-              <img
-                srcset="/resources/optimized/WDL_LOGO_RUND-160.webp 160w, /resources/optimized/WDL_LOGO_RUND-320.webp 320w"
-                sizes="(max-width: 640px) 128px, 240px"
-                decoding="async"
-                width="656"
-                height="656"
-                src="/resources/pictures/general/krllogos/WDL_LOGO_RUND.png"
-                alt="WDL"
-              /><span class="league-name">WDL</span>
-              <span class="game-logos">
-                <img src="/resources/pictures/F1Logos/26.png" alt="F1">
-              </span></a>
+        </div>
+        <div id="WDL" class="WDL fly-in">
+          <a href="/wettkampf-der-ligen">
+            <img
+              srcset="/resources/optimized/WDL_LOGO_RUND-160.webp 160w, /resources/optimized/WDL_LOGO_RUND-320.webp 320w"
+              sizes="(max-width: 640px) 128px, 240px"
+              decoding="async"
+              width="656"
+              height="656"
+              src="/resources/pictures/general/krllogos/WDL_LOGO_RUND.png"
+              alt="WDL"
+            /><span class="league-name">WDL</span>
+            <span class="game-logos">
+              <img src="/resources/pictures/F1Logos/26.png" alt="F1">
+            </span></a>
            
-          </div>
-          <div id="LMU" class="LMU fly-in">
-            <a href="/lmu">
-              <img
-                srcset="/resources/optimized/KRL_LMU-160.webp 160w, /resources/optimized/KRL_LMU-320.webp 320w"
-                sizes="(max-width: 640px) 128px, 240px"
-                decoding="async"
-                width="656"
-                height="656"
-                src="/resources/pictures/general/krllogos/KRL_LMU.png"
-                alt="KRL LMU LIGA"
-              /><span class="league-name">LMU</span>
-              <span class="game-logos">
-                <img src="/resources/pictures/lmulogo/lmu.png" alt="Le Mans Ultimate">
-              </span>
-            </a>
-          </div>
+        </div>
+        <div id="LMU" class="LMU fly-in">
+          <a href="/lmu">
+            <img
+              srcset="/resources/optimized/KRL_LMU-160.webp 160w, /resources/optimized/KRL_LMU-320.webp 320w"
+              sizes="(max-width: 640px) 128px, 240px"
+              decoding="async"
+              width="656"
+              height="656"
+              src="/resources/pictures/general/krllogos/KRL_LMU.png"
+              alt="KRL LMU LIGA"
+            /><span class="league-name">LMU</span>
+            <span class="game-logos">
+              <img src="/resources/pictures/lmulogo/lmu.png" alt="Le Mans Ultimate">
+            </span>
+          </a>
+        </div>
          
-          <div id="Endurance" class="Endurance fly-in">
-            <a href="/endurance">
-              <img
-                srcset="/resources/optimized/KRL_Endurance-160.webp 160w, /resources/optimized/KRL_Endurance-320.webp 320w"
-                sizes="(max-width: 640px) 128px, 240px"
-                decoding="async"
-                width="656"
-                height="656"
-                src="/resources/pictures/general/krllogos/KRL_Endurance.png"
-                alt="Endurance"
-              /><span class="league-name">Endurance</span>
-              <span class="game-logos">
-                <img src="/resources/pictures/iracing/iracing-logo-blue-horizontal-r.png" alt="iRacing">
-                <img src="/resources/pictures/lmulogo/lmu.png" alt="Le Mans Ultimate">
-              </span></a>
+        <div id="Endurance" class="Endurance fly-in">
+          <a href="/endurance">
+            <img
+              srcset="/resources/optimized/KRL_Endurance-160.webp 160w, /resources/optimized/KRL_Endurance-320.webp 320w"
+              sizes="(max-width: 640px) 128px, 240px"
+              decoding="async"
+              width="656"
+              height="656"
+              src="/resources/pictures/general/krllogos/KRL_Endurance.png"
+              alt="Endurance"
+            /><span class="league-name">Endurance</span>
+            <span class="game-logos">
+              <img src="/resources/pictures/iracing/iracing-logo-blue-horizontal-r.png" alt="iRacing">
+              <img src="/resources/pictures/lmulogo/lmu.png" alt="Le Mans Ultimate">
+            </span></a>
         
-          </div>
-        </section>
-        <script>
-          document.addEventListener("DOMContentLoaded", () => {
-            const observer = new IntersectionObserver(
-              (entries) => {
-                entries.forEach((entry) => {
-                  if (entry.isIntersecting) {
-                    entry.target.classList.add("visible");
-                    observer.unobserve(entry.target); // nur einmal animieren
-                  }
-                });
-              },
-              {
-                threshold: 0.2, // 20% im Sichtfeld reicht
-              },
-            );
+        </div>
+      </section>
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target); // nur einmal animieren
+                }
+              });
+            },
+            {
+              threshold: 0.2, // 20% im Sichtfeld reicht
+            },
+          );
 
-            document.querySelectorAll(".fly-in").forEach((el) => observer.observe(el));
-          });
-        </script>
+          document.querySelectorAll(".fly-in").forEach((el) => observer.observe(el));
+        });
+      </script>
 
-        <!-- KRL in Zahlen – direkt nach den Liga-Logos -->
-        <div class="counter-container">
-          <div class="counter-box">
-            <div class="counter-number" data-target="11">0</div>
-            <div class="counter-label">SAISONS</div>
+      <!-- KRL in Zahlen – direkt nach den Liga-Logos -->
+      <div class="counter-container">
+        <div class="counter-box">
+          <div class="counter-number" data-target="11">0</div>
+          <div class="counter-label">SAISONS</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-number" data-target="90">0</div>
+          <div class="counter-label">FAHRER</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-number" data-target="5">0</div>
+          <div class="counter-label">LIGEN</div>
+        </div>
+        <div class="counter-box">
+          <div class="counter-number" data-target="1190">0</div>
+          <div class="counter-label">TWITCH FOLLOWER</div>
+        </div>
+      </div>
+
+      <div class="slider-container home-sim-marquee" role="img" aria-label="Sim-Racing-Plattformen iRacing und Le Mans Ultimate">
+        <div class="slider-track" data-marquee-unique="true">
+          <div class="sim-marquee-logo sim-logo-iracing">
+            <img src="/resources/pictures/iracing/iracing-logo-blue-horizontal-r.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
           </div>
-          <div class="counter-box">
-            <div class="counter-number" data-target="90">0</div>
-            <div class="counter-label">FAHRER</div>
-          </div>
-          <div class="counter-box">
-            <div class="counter-number" data-target="5">0</div>
-            <div class="counter-label">LIGEN</div>
-          </div>
-          <div class="counter-box">
-            <div class="counter-number" data-target="1190">0</div>
-            <div class="counter-label">TWITCH FOLLOWER</div>
+          <div class="sim-marquee-logo sim-logo-lmu">
+            <img src="/resources/pictures/lmulogo/lmu.png" alt="" width="640" height="259" loading="lazy" decoding="async"/>
           </div>
         </div>
-        <!-- 
-        <section class="home-lmu" aria-labelledby="home-lmu-title">
-          <div class="home-lmu-visual">
-            <img srcset="/resources/optimized/KRL_LMU-160.webp 160w, /resources/optimized/KRL_LMU-320.webp 320w" sizes="(max-width: 640px) 128px, 240px" decoding="async" width="656" height="656" src="/resources/pictures/general/krllogos/KRL_LMU.png" alt="Logo der KRL Le Mans Ultimate Liga" loading="lazy"/>
+      </div>
+
+
+
+
+      <h2 class="section-title">#WEAREKRL</h2>
+
+      <section class="people-section">
+
+
+        <!--Planungsgruppe-->
+        <h2 class="überschrift2">Planungsgruppe</h2>
+        <div class="team-grid2">
+          <div class="admin-card">
+            <div class="header-image"></div>
+            <img
+              src="/resources/pictures/profilbilder/Paul.png"
+              sizes="(max-width: 640px) 128px, 240px"
+              loading="lazy"
+              decoding="async"
+              width="478"
+              height="639"
+              alt="Paul"
+              class="avatar"
+            />
+              
+            <h3>Paul</h3>
+            <p>Liga-/ Communityleitung</p>
           </div>
-
-
-          <div class="home-lmu-content">
-            <h2 id="home-lmu-title">Action in Le Mans Ultimate</h2>
-            <a class="class-button" href="/lmu">Zur LMU-Liga <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
-
-        <section class="home-endurance" aria-labelledby="endurance-title">
-          <div class="home-endurance-visual">
-            <img srcset="/resources/optimized/KRL_Endurance-160.webp 160w, /resources/optimized/KRL_Endurance-320.webp 320w" sizes="(max-width: 640px) 128px, 240px" decoding="async" width="656" height="656" src="/resources/pictures/general/krllogos/KRL_Endurance.png" alt="KRL Endurance Team Logo" loading="lazy"/>
-          </div>
-          <div>
-            <h2 id="endurance-title">DEIN PLATZ IM ENDURANCE-TEAM.</h2>
-            <a class="class-button" href="/endurance"> anstehende Events ansehen <span aria-hidden="true">↗</span></a>
-          </div>
-        </section>
-        <br>-->
-        <!--  Separate, endlessly looping game-logo strip after Endurance. -->
-        <div class="slider-container home-sim-marquee" role="img" aria-label="Sim-Racing-Plattformen iRacing und Le Mans Ultimate">
-          <div class="slider-track" data-marquee-unique="true">
-            <div class="sim-marquee-logo sim-logo-iracing">
-              <img src="/resources/pictures/iracing/iracing-logo-blue-horizontal-r.png" alt="" width="860" height="864" loading="lazy" decoding="async"/>
-            </div>
-            <div class="sim-marquee-logo sim-logo-lmu">
-              <img src="/resources/pictures/lmulogo/lmu.png" alt="" width="640" height="259" loading="lazy" decoding="async"/>
-            </div>
-          </div>
-        </div>
-
-
-
-
-        <h2 class="section-title">#WEAREKRL</h2>
-        <section class="people-section" aria-label="KRL Webseite und Discord Bot">
-
-
-          <!--Planungsgruppe-->
-          <h2 class="überschrift2">Planungsgruppe</h2>
           <div class="team-grid2">
             <div class="admin-card">
               <div class="header-image"></div>
               <img
-                src="/resources/pictures/profilbilder/Paul.png"
+                src="/resources/pictures/profilbilder/jan.jpg"
                 sizes="(max-width: 640px) 128px, 240px"
                 loading="lazy"
                 decoding="async"
                 width="478"
                 height="639"
-                alt="Paul"
+                alt="Jan"
                 class="avatar"
               />
               
-              <h3>Paul</h3>
-              <p>Liga-/ Communityleitung</p>
+              <h3>Jan</h3>
+              <p>Administration</p>
             </div>
+
             <div class="team-grid2">
               <div class="admin-card">
                 <div class="header-image"></div>
                 <img
-                  src="/resources/pictures/profilbilder/jan.jpg"
+                  src="/resources/pictures/profilbilder/HellFreeZ3r.png"
                   sizes="(max-width: 640px) 128px, 240px"
                   loading="lazy"
                   decoding="async"
                   width="478"
                   height="639"
-                  alt="Jan"
+                  alt="HellFreeZ3r"
                   class="avatar"
                 />
               
-                <h3>Jan</h3>
-                <p>Administration</p>
+                <h3>HellFreeZ3r</h3>
+                <p>Administration <br> Rennleitungsvorsitzender</p> 
               </div>
 
               <div class="team-grid2">
                 <div class="admin-card">
                   <div class="header-image"></div>
                   <img
-                    src="/resources/pictures/profilbilder/HellFreeZ3r.png"
+                    src="/resources/pictures/profilbilder/Han05.jpg"
                     sizes="(max-width: 640px) 128px, 240px"
                     loading="lazy"
                     decoding="async"
                     width="478"
                     height="639"
-                    alt="HellFreeZ3r"
+                    alt="Han05"
                     class="avatar"
                   />
               
-                  <h3>HellFreeZ3r</h3>
-                  <p>Administration <br> Rennleitungsvorsitzender</p> 
+                  <h3>Han05</h3>
+                  <p>Administration</p>
                 </div>
-
                 <div class="team-grid2">
                   <div class="admin-card">
                     <div class="header-image"></div>
                     <img
-                      src="/resources/pictures/profilbilder/Han05.jpg"
+                      src="/resources/pictures/profilbilder/Juracai.png"
                       sizes="(max-width: 640px) 128px, 240px"
                       loading="lazy"
                       decoding="async"
                       width="478"
                       height="639"
-                      alt="Han05"
+                      alt="JURACAI"
                       class="avatar"
                     />
-              
-                    <h3>Han05</h3>
+                    <h3>JURACAI</h3>
                     <p>Administration</p>
                   </div>
+            
                   <div class="team-grid2">
+                    <div class="admin-card">
+                      <div class="header-image"></div>
+                      <img
+                        src="/resources/pictures/profilbilder/mango.jpeg"
+                        sizes="(max-width: 640px) 128px, 240px"
+                        loading="lazy"
+                        decoding="async"
+                        width="478"
+                        height="639"
+                        alt="Mango"
+                        class="avatar"
+                      />
+              
+                      <h3>Mango</h3>
+                      <p>Administration</p>
+                    </div>
+
+                    <div class="admin-card">
+                      <div class="header-image"></div>
+                      <img
+                        src="/resources/pictures/profilbilder/vlembar.jpg"
+                        sizes="(max-width: 640px) 128px, 240px"
+                        loading="lazy"
+                        decoding="async"
+                        width="4003"
+                        height="3540"
+                        alt="Vlembar"
+                        class="avatar"
+                      />
+                      <h3>Vlembar</h3>
+                      <p>Administration</p>
+                    </div>
+                  </div>
+
+
+                  <!--Webseite-->
+                  <h2 class="überschrift2">Webseite</h2>
+
+                  <div class="team-grid2">
+                    <div class="admin-card">
+                      <div class="header-image"></div>
+                      <img
+                        src="/resources/pictures/profilbilder/jan.jpg"
+                        sizes="(max-width: 640px) 128px, 240px"
+                        loading="lazy"
+                        decoding="async"
+                        width="478"
+                        height="639"
+                        alt="Jan"
+                        class="avatar"
+                      />
+                      <h3>Jan</h3>
+                      <p>Webentwicklung</p>
+                    </div>
+
                     <div class="admin-card">
                       <div class="header-image"></div>
                       <img
@@ -493,113 +592,133 @@
                         sizes="(max-width: 640px) 128px, 240px"
                         loading="lazy"
                         decoding="async"
-                        width="478"
-                        height="639"
+                        width="4003"
+                        height="3540"
                         alt="JURACAI"
                         class="avatar"
                       />
                       <h3>JURACAI</h3>
-                      <p>Administration</p>
+                      <p>Webentwicklung</p>
                     </div>
-            
-                    <div class="team-grid2">
-                      <div class="admin-card">
-                        <div class="header-image"></div>
-                        <img
-                          src="/resources/pictures/profilbilder/mango.jpeg"
-                          sizes="(max-width: 640px) 128px, 240px"
-                          loading="lazy"
-                          decoding="async"
-                          width="478"
-                          height="639"
-                          alt="Mango"
-                          class="avatar"
-                        />
-              
-                        <h3>Mango</h3>
-                        <p>Administration</p>
-                      </div>
-
-                      <div class="admin-card">
-                        <div class="header-image"></div>
-                        <img
-                          src="/resources/pictures/profilbilder/vlembar.jpg"
-                          sizes="(max-width: 640px) 128px, 240px"
-                          loading="lazy"
-                          decoding="async"
-                          width="4003"
-                          height="3540"
-                          alt="Vlembar"
-                          class="avatar"
-                        />
-                        <h3>Vlembar</h3>
-                        <p>Administration</p>
-                      </div>
-                    </div>
-
-
-                    <!--Webseite-->
-                    <h2 class="überschrift2">Webseite</h2>
-
-                    <div class="team-grid2">
-                      <div class="admin-card">
-                        <div class="header-image"></div>
-                        <img
-                          src="/resources/pictures/profilbilder/jan.jpg"
-                          sizes="(max-width: 640px) 128px, 240px"
-                          loading="lazy"
-                          decoding="async"
-                          width="478"
-                          height="639"
-                          alt="Jan"
-                          class="avatar"
-                        />
-                        <h3>Jan</h3>
-                        <p>Webentwicklung</p>
-                      </div>
-
-                      <div class="admin-card">
-                        <div class="header-image"></div>
-                        <img
-                          src="/resources/pictures/profilbilder/Juracai.png"
-                          sizes="(max-width: 640px) 128px, 240px"
-                          loading="lazy"
-                          decoding="async"
-                          width="4003"
-                          height="3540"
-                          alt="JURACAI"
-                          class="avatar"
-                        />
-                        <h3>JURACAI</h3>
-                        <p>Webentwicklung</p>
-                      </div>
-                    </div>
+                  </div>
 
           
-                    <!--Discord Bot Team-->
-                    <h2 class="überschrift2">Discord Bot</h2>
+                  <!--Discord Bot Team-->
+                  <h2 class="überschrift2">Discord Bot</h2>
+
+                  <div class="team-grid2">
+                    <div class="admin-card">
+                      <div class="header-image"></div>
+                      <img
+                        src="/resources/pictures/profilbilder/jan.jpg"
+                        sizes="(max-width: 640px) 128px, 240px"
+                        loading="lazy"
+                        decoding="async"
+                        width="478"
+                        height="639"
+                        alt="Jan"
+                        class="avatar"
+                      />
+                      <h3>Jan</h3>
+                      <p>Entwicklung</p>
+                    </div>
+
+                    <div class="admin-card">
+                      <div class="header-image"></div>
+                      <img
+                        src="/resources/pictures/profilbilder/Juracai.png"
+                        sizes="(max-width: 640px) 128px, 240px"
+                        loading="lazy"
+                        decoding="async"
+                        width="4003"
+                        height="3540"
+                        alt="JURACAI"
+                        class="avatar"
+                      />
+                      <h3>JURACAI</h3>
+                      <p>Entwicklung</p>
+                    </div>
+                  </div>
+
+                  <h2 class="überschrift2">Le Mans Ultimate</h2>
+
+                  <div class="team-grid2">
+                    <div class="admin-card">
+                      <div class="header-image"></div>
+                      <img
+                        src="/resources/pictures/profilbilder/Han05.jpg"
+                        sizes="(max-width: 640px) 128px, 240px"
+                        loading="lazy"
+                        decoding="async"
+                        width="478"
+                        height="639"
+                        alt="Han05"
+                        class="avatar"
+                      />
+                      <h3>Han05</h3>
+                      <p>Projektleiter</p>
+                    </div>
+
+                    <div class="admin-card">
+                      <div class="header-image"></div>
+                      <img
+                        src="/resources/pictures/profilbilder/vlembar.jpg"
+                        sizes="(max-width: 640px) 128px, 240px"
+                        loading="lazy"
+                        decoding="async"
+                        width="4003"
+                        height="3540"
+                        alt="vlembar"
+                        class="avatar"
+                      />
+                      <h3>vlembar</h3>
+                      <p>Organisator</p>
+                    </div>
+                  </div>
+
+                  <div class="team-grid2">
+                    <div class="admin-card">
+                      <div class="header-image"></div>
+                      <img
+                        src="/resources/pictures/profilbilder/HellFreeZ3r.png"
+                        sizes="(max-width: 640px) 128px, 240px"
+                        loading="lazy"
+                        decoding="async"
+                        width="478"
+                        height="639"
+                        alt="HellFreeZ3r"
+                        class="avatar"
+                      />
+              
+                      <h3>HellFreeZ3r</h3>
+                      <p>Organisator</p>
+                    </div>
+
+
+                    <!--Wettkampf der Ligen-->
+                    <h2 class="überschrift2">Wettkampf der Ligen</h2>
 
                     <div class="team-grid2">
                       <div class="admin-card">
                         <div class="header-image"></div>
                         <img
-                          src="/resources/pictures/profilbilder/jan.jpg"
+                          src="/resources/pictures/profilbilder/msh.png"
                           sizes="(max-width: 640px) 128px, 240px"
                           loading="lazy"
                           decoding="async"
                           width="478"
                           height="639"
-                          alt="Jan"
+                          alt="eMesHa"
                           class="avatar"
                         />
-                        <h3>Jan</h3>
-                        <p>Entwicklung</p>
+                        <h3>eMesHa</h3>
+                        <p>Organisator</p>
                       </div>
 
                       <div class="admin-card">
                         <div class="header-image"></div>
                         <img
-                          src="/resources/pictures/profilbilder/Juracai.png"
+                          src="/resources/pictures/profilbilder/dxzxpti0n.png"
                           sizes="(max-width: 640px) 128px, 240px"
                           loading="lazy"
                           decoding="async"
@@ -608,177 +727,85 @@
                           alt="JURACAI"
                           class="avatar"
                         />
-                        <h3>JURACAI</h3>
-                        <p>Entwicklung</p>
+                        <h3>DXZXPti0N</h3>
+                        <p>Organisator</p>
                       </div>
                     </div>
-
-                    <h2 class="überschrift2">Le Mans Ultimate</h2>
+                    <!--Endurance Team-->
+                    <h2 class="überschrift2">Endurance Team</h2>
 
                     <div class="team-grid2">
                       <div class="admin-card">
                         <div class="header-image"></div>
                         <img
-                          src="/resources/pictures/profilbilder/Han05.jpg"
+                          src="/resources/pictures/profilbilder/nystho.gif"
                           sizes="(max-width: 640px) 128px, 240px"
                           loading="lazy"
                           decoding="async"
                           width="478"
                           height="639"
-                          alt="Han05"
+                          alt="Nystho"
                           class="avatar"
                         />
-                        <h3>Han05</h3>
+                        <h3>Nystho</h3>
+                        <p>LeMans Ultimate</p>
+                      </div>
+
+                      <div class="admin-card">
+                        <div class="header-image"></div>
+                        <img
+                          src="/resources/pictures/profilbilder/hammdall.png"
+                          sizes="(max-width: 640px) 128px, 240px"
+                          loading="lazy"
+                          decoding="async"
+                          width="4003"
+                          height="3540"
+                          alt="Hammdall"
+                          class="avatar"
+                        />
+                        <h3>Hammdall</h3>
+                        <p>iRacing</p>
+                      </div>
+                    </div>
+
+                    <!--F1 Managerliga-->
+                    <h2 class="überschrift2">F1 Managerliga</h2>
+
+                    <div class="team-grid2">
+                      <div class="admin-card">
+                        <div class="header-image"></div>
+                        <img
+                          src="/resources/pictures/profilbilder/lemi.png"
+                          sizes="(max-width: 640px) 128px, 240px"
+                          loading="lazy"
+                          decoding="async"
+                          width="478"
+                          height="639"
+                          alt="Lemi"
+                          class="avatar"
+                        />
+                        <h3>Lemi</h3>
                         <p>Projektleiter</p>
                       </div>
 
                       <div class="admin-card">
                         <div class="header-image"></div>
                         <img
-                          src="/resources/pictures/profilbilder/vlembar.jpg"
+                          src="/resources/pictures/profilbilder/marvin.png"
                           sizes="(max-width: 640px) 128px, 240px"
                           loading="lazy"
                           decoding="async"
                           width="4003"
                           height="3540"
-                          alt="vlembar"
+                          alt="Marvin"
                           class="avatar"
                         />
-                        <h3>vlembar</h3>
+                        <h3>Marvin</h3>
                         <p>Organisator</p>
                       </div>
                     </div>
 
-                    <div class="team-grid2">
-                      <div class="admin-card">
-                        <div class="header-image"></div>
-                        <img
-                          src="/resources/pictures/profilbilder/HellFreeZ3r.png"
-                          sizes="(max-width: 640px) 128px, 240px"
-                          loading="lazy"
-                          decoding="async"
-                          width="478"
-                          height="639"
-                          alt="HellFreeZ3r"
-                          class="avatar"
-                        />
-              
-                        <h3>HellFreeZ3r</h3>
-                        <p>Organisator</p>
-                      </div>
-
-
-                      <!--Wettkampf der Ligen-->
-                      <h2 class="überschrift2">Wettkampf der Ligen</h2>
-
-                      <div class="team-grid2">
-                        <div class="admin-card">
-                          <div class="header-image"></div>
-                          <img
-                            src="/resources/pictures/profilbilder/msh.png"
-                            sizes="(max-width: 640px) 128px, 240px"
-                            loading="lazy"
-                            decoding="async"
-                            width="478"
-                            height="639"
-                            alt="eMesHa"
-                            class="avatar"
-                          />
-                          <h3>eMesHa</h3>
-                          <p>Organisator</p>
-                        </div>
-
-                        <div class="admin-card">
-                          <div class="header-image"></div>
-                          <img
-                            src="/resources/pictures/profilbilder/dxzxpti0n.png"
-                            sizes="(max-width: 640px) 128px, 240px"
-                            loading="lazy"
-                            decoding="async"
-                            width="4003"
-                            height="3540"
-                            alt="JURACAI"
-                            class="avatar"
-                          />
-                          <h3>DXZXPti0N</h3>
-                          <p>Organisator</p>
-                        </div>
-                      </div>
-                      <!--Endurance Team-->
-                      <h2 class="überschrift2">Endurance Team</h2>
-
-                      <div class="team-grid2">
-                        <div class="admin-card">
-                          <div class="header-image"></div>
-                          <img
-                            src="/resources/pictures/profilbilder/nystho.gif"
-                            sizes="(max-width: 640px) 128px, 240px"
-                            loading="lazy"
-                            decoding="async"
-                            width="478"
-                            height="639"
-                            alt="Nystho"
-                            class="avatar"
-                          />
-                          <h3>Nystho</h3>
-                          <p>LeMans Ultimate</p>
-                        </div>
-
-                        <div class="admin-card">
-                          <div class="header-image"></div>
-                          <img
-                            src="/resources/pictures/profilbilder/hammdall.png"
-                            sizes="(max-width: 640px) 128px, 240px"
-                            loading="lazy"
-                            decoding="async"
-                            width="4003"
-                            height="3540"
-                            alt="Hammdall"
-                            class="avatar"
-                          />
-                          <h3>Hammdall</h3>
-                          <p>iRacing</p>
-                        </div>
-                      </div>
-
-                      <!--F1 Managerliga-->
-                      <h2 class="überschrift2">F1 Managerliga</h2>
-
-                      <div class="team-grid2">
-                        <div class="admin-card">
-                          <div class="header-image"></div>
-                          <img
-                            src="/resources/pictures/profilbilder/lemi.png"
-                            sizes="(max-width: 640px) 128px, 240px"
-                            loading="lazy"
-                            decoding="async"
-                            width="478"
-                            height="639"
-                            alt="Lemi"
-                            class="avatar"
-                          />
-                          <h3>Lemi</h3>
-                          <p>Projektleiter</p>
-                        </div>
-
-                        <div class="admin-card">
-                          <div class="header-image"></div>
-                          <img
-                            src="/resources/pictures/profilbilder/marvin.png"
-                            sizes="(max-width: 640px) 128px, 240px"
-                            loading="lazy"
-                            decoding="async"
-                            width="4003"
-                            height="3540"
-                            alt="Marvin"
-                            class="avatar"
-                          />
-                          <h3>Marvin</h3>
-                          <p>Organisator</p>
-                        </div>
-                      </div>
-
-                           <!--Eventmanagement Team-->
+                    <!--Eventmanagement Team-->
                     <h2 class="überschrift2">Eventmanagement</h2>
 
                     <div class="team-grid2">
@@ -814,121 +841,200 @@
                         <p>Organisatorin</p>
                       </div>
                     </div>
-                      <!--Kommentatoren Formel 1-->
-                      <h2 class="überschrift2">Kommentatoren Formel 1</h2>
+                    <!--Kommentatoren Formel 1-->
+                    <h2 class="überschrift2">Kommentatoren Formel 1</h2>
 
-                      <div class="team-grid2">
-                        <div class="admin-card">
-                          <div class="header-image"></div>
-                          <img
-                            src="/resources/pictures/profilbilder/Juracai.png"
-                            sizes="(max-width: 640px) 128px, 240px"
-                            loading="lazy"
-                            decoding="async"
-                            width="478"
-                            height="639"
-                            alt="juracai"
-                            class="avatar"
-                          />
-                          <h3>JURACAI</h3>
-                          <p>Freitagstreamer</p>
-                          <!-- EA und Steam -->
-                          <div class="platform-profiles">
+                    <div class="team-grid2">
+                      <div class="admin-card">
+                        <div class="header-image"></div>
+                        <img
+                          src="/resources/pictures/profilbilder/Juracai.png"
+                          sizes="(max-width: 640px) 128px, 240px"
+                          loading="lazy"
+                          decoding="async"
+                          width="478"
+                          height="639"
+                          alt="juracai"
+                          class="avatar"
+                        />
+                        <h3>JURACAI</h3>
+                        <p>Freitagstreamer</p>
+                        <!-- EA und Steam -->
+                        <div class="platform-profiles">
 
-                            <div class="platform-row">
-                              <img
-                                src="https://cdn.simpleicons.org/ea/FFFFFF"
-                                alt="EA"
-                                class="platform-icon"
-                              />
-                              <span>Juracai</span>
-                            </div>
-
-                            <div class="platform-row">
-                              <img
-                                src="https://cdn.simpleicons.org/steam/FFFFFF"
-                                alt="Steam"
-                                class="platform-icon"
-                              />
-                              <span>155048681</span>
-                            </div>
-
+                          <div class="platform-row">
+                            <img
+                              src="https://cdn.simpleicons.org/ea/FFFFFF"
+                              alt="EA"
+                              class="platform-icon"
+                            />
+                            <span>Juracai</span>
                           </div>
-                        </div>
 
-
-                        <div class="admin-card">
-                          <div class="header-image"></div>
-
-                          <img
-                            src="/resources/pictures/profilbilder/einstein.jpg"
-                            sizes="(max-width: 640px) 128px, 240px"
-                            loading="lazy"
-                            decoding="async"
-                            width="4003"
-                            height="3540"
-                            alt="Einstein"
-                            class="avatar"
-                          />
-
-                          <h3>Einstein</h3>
-                          <p>Freitagskommentator</p>
-
-                          <!-- EA und Steam -->
-                          <div class="platform-profiles">
-
-                            <div class="platform-row">
-                              <img
-                                src="https://cdn.simpleicons.org/ea/FFFFFF"
-                                alt="EA"
-                                class="platform-icon"
-                              />
-                              <span>EinKiesel</span>
-                            </div>
-
-                            <div class="platform-row">
-                              <img
-                                src="https://cdn.simpleicons.org/steam/FFFFFF"
-                                alt="Steam"
-                                class="platform-icon"
-                              />
-                              <span>164181985</span>
-                            </div>
-
+                          <div class="platform-row">
+                            <img
+                              src="https://cdn.simpleicons.org/steam/FFFFFF"
+                              alt="Steam"
+                              class="platform-icon"
+                            />
+                            <span>155048681</span>
                           </div>
+
                         </div>
+                      </div>
+
+
+                      <div class="admin-card">
+                        <div class="header-image"></div>
+
+                        <img
+                          src="/resources/pictures/profilbilder/einstein.jpg"
+                          sizes="(max-width: 640px) 128px, 240px"
+                          loading="lazy"
+                          decoding="async"
+                          width="4003"
+                          height="3540"
+                          alt="Einstein"
+                          class="avatar"
+                        />
+
+                        <h3>Einstein</h3>
+                        <p>Freitagskommentator</p>
+
+                        <!-- EA und Steam -->
+                        <div class="platform-profiles">
+
+                          <div class="platform-row">
+                            <img
+                              src="https://cdn.simpleicons.org/ea/FFFFFF"
+                              alt="EA"
+                              class="platform-icon"
+                            />
+                            <span>EinKiesel</span>
+                          </div>
+
+                          <div class="platform-row">
+                            <img
+                              src="https://cdn.simpleicons.org/steam/FFFFFF"
+                              alt="Steam"
+                              class="platform-icon"
+                            />
+                            <span>164181985</span>
+                          </div>
+
+                        </div>
+                      </div>
 
                
                   
 
+                      <div class="admin-card">
+                        <div class="header-image"></div>
+
+                        <img
+                          src="/resources/pictures/profilbilder/cheesy.jpeg"
+                          sizes="(max-width: 640px) 128px, 240px"
+                          loading="lazy"
+                          decoding="async"
+                          width="4003"
+                          height="3540"
+                          alt="Cheesy"
+                          class="avatar"
+                        />
+
+                        <h3>Cheesy</h3>
+                        <p>Sonntagsstreamer</p>
+
+                        <!-- EA und Steam -->
+                        <div class="platform-profiles">
+
+                          <div class="platform-row">
+                            <img
+                              src="https://cdn.simpleicons.org/ea/FFFFFF"
+                              alt="EA"
+                              class="platform-icon"
+                            />
+                            <span>CheesySnice</span>
+                          </div>
+
+                          <div class="platform-row">
+                            <img
+                              src="https://cdn.simpleicons.org/steam/FFFFFF"
+                              alt="Steam"
+                              class="platform-icon"
+                            />
+                            <span>859485598 </span>
+                          </div>
+
+                        </div>
+                      </div>
+
+
+                      <div class="admin-card">
+                        <div class="header-image"></div>
+
+                        <img
+                          src="/resources/pictures/profilbilder/illu.png"
+                          sizes="(max-width: 640px) 128px, 240px"
+                          loading="lazy"
+                          decoding="async"
+                          width="4003"
+                          height="3540"
+                          alt="ILLU"
+                          class="avatar"
+                        />
+
+                        <h3>ILLU</h3>
+                        <p>Kommentator</p>
+
+                        <!-- EA und Steam -->
+                        <div class="platform-profiles">
+
+                          <div class="platform-row">
+                            <img
+                              src="https://cdn.simpleicons.org/ea/FFFFFF"
+                              alt="EA"
+                              class="platform-icon"
+                            />
+                            <span>illuTheDeer</span>
+                          </div>
+
+                          <div class="platform-row">
+                            <img
+                              src="https://cdn.simpleicons.org/steam/FFFFFF"
+                              alt="Steam"
+                              class="platform-icon"
+                            />
+                            <span>929325868</span>
+                          </div>
+
+                        </div>
+                      </div>
+
+                    
+
+                      <h2 class="überschrift2">Kommentatoren LMU</h2>
+
+                      <div class="team-grid2">
                         <div class="admin-card">
                           <div class="header-image"></div>
 
                           <img
-                            src="/resources/pictures/profilbilder/cheesy.jpeg"
+                            src="/resources/pictures/profilbilder/vlembar.jpg"
                             sizes="(max-width: 640px) 128px, 240px"
                             loading="lazy"
                             decoding="async"
                             width="4003"
                             height="3540"
-                            alt="Cheesy"
+                            alt="Vlembar"
                             class="avatar"
                           />
 
-                          <h3>Cheesy</h3>
-                          <p>Sonntagsstreamer</p>
+                          <h3>Vlembar</h3>
+                          <p>Streamer</p>
 
                           <!-- EA und Steam -->
                           <div class="platform-profiles">
-
-                            <div class="platform-row">
-                              <img
-                                src="https://cdn.simpleicons.org/ea/FFFFFF"
-                                alt="EA"
-                                class="platform-icon"
-                              />
-                              <span>CheesySnice</span>
-                            </div>
 
                             <div class="platform-row">
                               <img
@@ -936,13 +1042,13 @@
                                 alt="Steam"
                                 class="platform-icon"
                               />
-                              <span>859485598 </span>
+                              <span>167830961</span>
                             </div>
 
                           </div>
                         </div>
 
-
+                    
                         <div class="admin-card">
                           <div class="header-image"></div>
 
@@ -984,62 +1090,40 @@
                           </div>
                         </div>
 
-                    
-
-                        <h2 class="überschrift2">Kommentatoren LMU</h2>
+                        <!--Wettkampf der Ligen-->
+                        <h2 class="überschrift2">Kommentatoren Wettkampf der Ligen </h2>
 
                         <div class="team-grid2">
                           <div class="admin-card">
                             <div class="header-image"></div>
-
                             <img
-                              src="/resources/pictures/profilbilder/vlembar.jpg"
+                              src="/resources/pictures/profilbilder/msh.png"
                               sizes="(max-width: 640px) 128px, 240px"
                               loading="lazy"
                               decoding="async"
-                              width="4003"
-                              height="3540"
-                              alt="Vlembar"
+                              width="478"
+                              height="639"
+                              alt="eMesHa"
                               class="avatar"
                             />
-
-                            <h3>Vlembar</h3>
+                            <h3>eMesHa</h3>
                             <p>Streamer</p>
-
-                            <!-- EA und Steam -->
-                            <div class="platform-profiles">
-
-                              <div class="platform-row">
-                                <img
-                                  src="https://cdn.simpleicons.org/steam/FFFFFF"
-                                  alt="Steam"
-                                  class="platform-icon"
-                                />
-                                <span>167830961</span>
-                              </div>
-
-                            </div>
                           </div>
 
-                    
                           <div class="admin-card">
                             <div class="header-image"></div>
-
                             <img
-                              src="/resources/pictures/profilbilder/illu.png"
+                              src="/resources/pictures/profilbilder/dxzxpti0n.png"
                               sizes="(max-width: 640px) 128px, 240px"
                               loading="lazy"
                               decoding="async"
                               width="4003"
                               height="3540"
-                              alt="ILLU"
+                              alt="JURACAI"
                               class="avatar"
                             />
-
-                            <h3>ILLU</h3>
+                            <h3>DXZXPti0N</h3>
                             <p>Kommentator</p>
-
-                            <!-- EA und Steam -->
                             <div class="platform-profiles">
 
                               <div class="platform-row">
@@ -1048,7 +1132,7 @@
                                   alt="EA"
                                   class="platform-icon"
                                 />
-                                <span>illuTheDeer</span>
+                                <span>dxzxpti0n</span>
                               </div>
 
                               <div class="platform-row">
@@ -1057,152 +1141,95 @@
                                   alt="Steam"
                                   class="platform-icon"
                                 />
-                                <span>929325868</span>
+                                <span>387424597</span>
                               </div>
 
                             </div>
                           </div>
-
-                          <!--Wettkampf der Ligen-->
-                          <h2 class="überschrift2">Kommentatoren Wettkampf der Ligen </h2>
-
-                          <div class="team-grid2">
-                            <div class="admin-card">
-                              <div class="header-image"></div>
-                              <img
-                                src="/resources/pictures/profilbilder/msh.png"
-                                sizes="(max-width: 640px) 128px, 240px"
-                                loading="lazy"
-                                decoding="async"
-                                width="478"
-                                height="639"
-                                alt="eMesHa"
-                                class="avatar"
-                              />
-                              <h3>eMesHa</h3>
-                              <p>Streamer</p>
-                            </div>
-
-                            <div class="admin-card">
-                              <div class="header-image"></div>
-                              <img
-                                src="/resources/pictures/profilbilder/dxzxpti0n.png"
-                                sizes="(max-width: 640px) 128px, 240px"
-                                loading="lazy"
-                                decoding="async"
-                                width="4003"
-                                height="3540"
-                                alt="JURACAI"
-                                class="avatar"
-                              />
-                              <h3>DXZXPti0N</h3>
-                              <p>Kommentator</p>
-                              <div class="platform-profiles">
-
-                                <div class="platform-row">
-                                  <img
-                                    src="https://cdn.simpleicons.org/ea/FFFFFF"
-                                    alt="EA"
-                                    class="platform-icon"
-                                  />
-                                  <span>dxzxpti0n</span>
-                                </div>
-
-                                <div class="platform-row">
-                                  <img
-                                    src="https://cdn.simpleicons.org/steam/FFFFFF"
-                                    alt="Steam"
-                                    class="platform-icon"
-                                  />
-                                  <span>387424597</span>
-                                </div>
-
-                              </div>
-                            </div>
-                          </div>
+                        </div>
 
 
-        </section>
-
-      </main>
-
-      <section class="home-socials" aria-labelledby="socials-title">
-        <div class="section-heading">
-          <h2 id="socials-title">VERPASS KEINE STARTAMPEL.</h2>
-        </div>
-        <div class="social-link-grid">
-          <a href="https://discord.gg/2r9wDfKdSB" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/discord.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>Discord</strong><small>Community &amp; Mitfahren</small></span><span aria-hidden="true">↗</span></a>
-          <a href="https://twitch.tv/katzesracingleague" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/twitch.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>Twitch</strong><small>Rennen live erleben</small></span><span aria-hidden="true">↗</span></a>
-          <a href="https://youtube.com/@KatzesRacingLeague" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/youtube.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>YouTube</strong><small>Replays &amp; Highlights</small></span><span aria-hidden="true">↗</span></a>
-          <a href="https://instagram.com/katzesracingleague" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/instagram.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>Instagram</strong><small>News &amp; Einblicke</small></span><span aria-hidden="true">↗</span></a>
-          <a href="https://tiktok.com/@katzesracingleaguef1liga" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/tiktok.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>TikTok</strong><small>Clips aus dem Grid</small></span><span aria-hidden="true">↗</span></a>
-        </div>
       </section>
 
-      <footer class="footer">
-        <div class="container">
-          <span>© 2024-2026 Katzes Racing League. All rights reserved. -
-            <a
-              href="/changelog"
-            >Version: 03.01.00</a>
-            - </span><a href="/impressum">Impressum</a>
-        </div>
-        <div>
-          <a href="https://discord.gg/2r9wDfKdSB">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/discord.png"
-              alt="Discord"
-            />
-          </a>
-          <a href="https://twitch.tv/katzesracingleague">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/twitch.png"
-              alt="Twitch"
-            />
-          </a>
-          <a href="https://youtube.com/@KatzesRacingLeague">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/youtube.png"
-              alt="YouTube"
-            />
-          </a>
-          <a href="https://instagram.com/katzesracingleague">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/instagram.png"
-              alt="Instagram"
-            />
-          </a>
-          <a href="https://tiktok.com/@katzesracingleaguef1liga">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/tiktok.png"
-              alt="TikTok"
-            />
-          </a>
-        </div>
-      </footer>
-      <script src="/js/script.js"></script>
-      <script src="/js/modern.js" defer></script>
-      <script src="/js/christmas.js" defer></script>
+    </main>
+
+    <section class="home-socials" aria-labelledby="socials-title">
+      <div class="section-heading">
+        <h2 id="socials-title">VERPASS KEINE STARTAMPEL.</h2>
+      </div>
+      <div class="social-link-grid">
+        <a href="https://discord.gg/2r9wDfKdSB" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/discord.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>Discord</strong><small>Community &amp; Mitfahren</small></span><span aria-hidden="true">↗</span></a>
+        <a href="https://twitch.tv/katzesracingleague" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/twitch.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>Twitch</strong><small>Rennen live erleben</small></span><span aria-hidden="true">↗</span></a>
+        <a href="https://youtube.com/@KatzesRacingLeague" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/youtube.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>YouTube</strong><small>Replays &amp; Highlights</small></span><span aria-hidden="true">↗</span></a>
+        <a href="https://instagram.com/katzesracingleague" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/instagram.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>Instagram</strong><small>News &amp; Einblicke</small></span><span aria-hidden="true">↗</span></a>
+        <a href="https://tiktok.com/@katzesracingleaguef1liga" target="_blank" rel="noopener noreferrer"><img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/tiktok.png" alt="" aria-hidden="true" width="28" height="28"/><span><strong>TikTok</strong><small>Clips aus dem Grid</small></span><span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <span>© 2024-2026 Katzes Racing League. All rights reserved. -
+          <a
+            href="/changelog"
+          >Version: 03.01.00</a>
+          - </span><a href="/impressum">Impressum</a>
+      </div>
+      <div>
+        <a href="https://discord.gg/2r9wDfKdSB">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/discord.png"
+            alt="Discord"
+          />
+        </a>
+        <a href="https://twitch.tv/katzesracingleague">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/twitch.png"
+            alt="Twitch"
+          />
+        </a>
+        <a href="https://youtube.com/@KatzesRacingLeague">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/youtube.png"
+            alt="YouTube"
+          />
+        </a>
+        <a href="https://instagram.com/katzesracingleague">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/instagram.png"
+            alt="Instagram"
+          />
+        </a>
+        <a href="https://tiktok.com/@katzesracingleaguef1liga">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/tiktok.png"
+            alt="TikTok"
+          />
+        </a>
+      </div>
+    </footer>
+    <script src="/js/script.js"></script>
+    <script src="/js/modern.js" defer></script>
+    <script src="/js/christmas.js" defer></script>
   </body>
 </html>
 

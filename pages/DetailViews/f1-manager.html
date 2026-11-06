@@ -25,105 +25,138 @@
   </head>
   <body data-theme="manager">
     <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+
+    <!--Navigationsleiste-->
     <header>
       <nav class="navbar" aria-label="Hauptnavigation">
-        <!-- Logo der Liga -->
+
+        <!-- Logo -->
         <a href="/">
           <div class="logo">
             <img
-              sizes="64px"
-              decoding="async"
-              width="656"
-              height="656"
               src="/resources/pictures/general/krllogos/KRL_F1_Manager.webp"
               alt="KRL F1 Manager Logo"
+              width="656"
+              height="656"
+              decoding="async"
             />
           </div>
         </a>
 
-        <!-- Menü-Button für mobile Ansicht -->
-        <button type="button" class="menu-toggle" aria-label="Menü öffnen" aria-controls="main-navigation" aria-expanded="false">☰</button>
+        <!-- Mobiles Menü -->
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Menü öffnen"
+          aria-controls="main-navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
 
-        <!-- Hauptnavigationslinks -->
+        <!-- Navigation -->
         <ul class="nav-links" id="main-navigation">
-          <li data-seasonal><a class="advent-nav-link" href="/weihnachtskalender">Adventskalender <span aria-hidden="true">🎄</span></a></li>
+
+          <!-- Adventskalender -->
+          <li data-seasonal>
+            <a class="advent-nav-link" href="/weihnachtskalender">
+              Adventskalender <span aria-hidden="true">🎄</span>
+            </a>
+          </li>
+
+          <!-- Formel 1 -->
           <li class="dropdown">
             <button type="button" class="Formel1">KRL F1 Liga</button>
+
             <ul class="dropdown-content f1ligen">
               <li class="text1">
-                <a
-                  href="/freitagsliga"
-                >Freitagsliga</a>
+                <a href="/freitagsliga">Freitagsliga</a>
               </li>
               <li class="text3">
-                <a
-                  href="/sonntagsliga"
-                >Sonntagsliga</a>
+                <a href="/sonntagsliga">Sonntagsliga</a>
               </li>
               <li class="text3">
-                <a
-                  href="/f1/race-director-notes"
-                >RDN</a>
+                <a href="/f1/race-director-notes">RDN</a>
               </li>
               <li class="text3">
-                <a
-                  href="/f1/regelwerk"
-                >Regelwerk</a>
+                <a href="/f1/regelwerk">Regelwerk</a>
               </li>
             </ul>
           </li>
-          <li><a class="manager-nav" href="/f1-manager">F1 Manager</a></li>
+
+          <!-- F1 Manager -->
+          <li>
+            <a class="manager-nav" href="/f1-manager">F1 Manager</a>
+          </li>
+
+          <!-- Le Mans Ultimate -->
           <li class="dropdown">
-            <a
-              class="lmu-nav"
-              href="/lmu"
-            >KRL LMU LIGA</a><button type="button" class="submenu-toggle" aria-label="Untermenü Le Mans Ultimate öffnen"><span aria-hidden="true">⌄</span></button>
+            <a class="lmu-nav" href="/lmu">KRL LMU LIGA</a>
+
+            <button
+              type="button"
+              class="submenu-toggle"
+              aria-label="Untermenü Le Mans Ultimate öffnen"
+            >
+              <span aria-hidden="true">⌄</span>
+            </button>
+
             <ul class="dropdown-content sonstiges">
               <li class="text3">
-                <a
-                  href="/lmu/race-director-notes"
-                >RDN</a>
+                <a href="/lmu/race-director-notes">RDN</a>
               </li>
               <li class="text3">
-                <a
-                  href="/lmu/regelwerk"
-                >Regelwerk</a>
+                <a href="/lmu/regelwerk">Regelwerk</a>
               </li>
             </ul>
           </li>
+
+          <!-- Wettkampf der Ligen -->
           <li>
-            <a
-              class="WDL-nav"
-              href="/wettkampf-der-ligen"
-            >Wettkampf der Ligen</a>
+            <a class="WDL-nav" href="/wettkampf-der-ligen">
+              Wettkampf der Ligen
+            </a>
           </li>
+
+          <!-- Endurance -->
           <li>
-            <a
-              class="ETeam"
-              href="/endurance"
-            >Endurance</a>
+            <a class="ETeam" href="/endurance">Endurance</a>
           </li>
+
+          <!-- Sonstiges -->
           <li class="dropdown">
             <button type="button" class="Formel1">Sonstiges</button>
+
             <ul class="dropdown-content sonstiges">
               <li class="text3">
                 <a href="/icons">Icons</a>
-              </li><li><a href="/krlhelp">Hilfe &amp; Guides</a>
+              </li>
+              <li>
+                <a href="/krlhelp">Hilfe &amp; Guides</a>
               </li>
               <li class="text3">
                 <a href="https://xoose.de/krl/">Merch Shop</a>
               </li>
-
               <li class="text3">
-                <a href="https://paypal.me/katzesracingleague">Spenden</a>
+                <a href="https://paypal.me/katzesracingleague">
+                  Spenden
+                </a>
               </li>
             </ul>
           </li>
+
         </ul>
+
       </nav>
+
+      <!-- Fortschrittsanzeige -->
       <div id="progressBar" aria-hidden="true"></div>
     </header>
 
+
+
+    <!--Box oben -->
     <main id="main" class="manager-page">
       <section class="manager-hero" aria-labelledby="manager-title">
         <div class="manager-hero-copy">
@@ -132,7 +165,6 @@
           <div class="manager-hero-actions">
             <a class="manager-button manager-button-primary" href="#manager-lineup-title">Line-up ansehen</a>
             <a class="manager-button manager-button-secondary" href="#manager-calendar-title">Zum Rennkalender</a>
-            <a class="manager-button manager-button-secondary" href="#manager-review-title">Saison-1-Ergebnisse</a>
           </div>
         </div>
         <div class="manager-hero-stats" aria-label="Saisonformat">
@@ -142,17 +174,19 @@
         </div>
       </section>
 
+      <!--Box Features-->
       <section class="manager-section manager-about" aria-labelledby="manager-about-title">
         <div class="manager-heading">
           <h2 id="manager-about-title">NICHT NUR FAHREN. <span>ENTSCHEIDEN.</span></h2>
         </div>
         <div class="manager-features">
-          <article><span class="manager-feature-index">01 /</span><h3>Gleiche Chancen</h3><p>Das Ligaformat setzt auf vergleichbare Fahrzeugleistung. Entscheidend sind die Entscheidungen hinter dem Steuer und an der Boxenmauer.</p></article>
-          <article><span class="manager-feature-index">02 /</span><h3>Strategie &amp; Timing</h3><p>Reifenwahl, Boxenstopps und der gezielte Einsatz von Overtake oder Boost können ein Rennen drehen.</p></article>
-          <article><span class="manager-feature-index">03 /</span><h3>Ein echtes Team</h3><p>Fahrerwerte, Rennpace, Verteidigung und Zusammenarbeit bringen zusätzliche taktische Tiefe ins Grid.</p></article>
+          <article><h3>Gleiche Chancen</h3><p>Das Ligaformat setzt auf gleiche Fahrzeugleistung. Entscheidend sind die Entscheidungen hinter dem Steuer und an der Boxenmauer.</p></article>
+          <article><h3>Strategie &amp; Timing</h3><p>Reifenwahl, Boxenstopps und der gezielte Einsatz von Overtake oder Boost können ein Rennen drehen.</p></article>
+          <article><h3>Ein echtes Team</h3><p>Fahrerwerte, Rennpace, Verteidigung und Zusammenarbeit bringen zusätzliche taktische Tiefe ins Grid.</p></article>
         </div>
       </section>
 
+      <!--Line Up-->
       <section class="manager-section" aria-labelledby="manager-lineup-title">
         <div class="manager-heading manager-heading-split">
           <div><h2 id="manager-lineup-title">LINE-<span>UP.</span></h2></div>
@@ -161,7 +195,7 @@
           <div class="manager-lineup-center" aria-hidden="true">
             <img src="/resources/pictures/general/krllogos/KRL_F1_Manager.webp" alt="" width="656" height="656" loading="lazy" decoding="async"/>
             <span class="manager-lineup-season">SEASON 2</span>
-            <strong>DRIVER<br/>LINEUPS</strong>
+            <strong>DRIVER<br/>LINEUP</strong>
           </div>
           <div id="manager-lineup" class="manager-lineup-grid" aria-live="polite">
             <p class="manager-placeholder">Das Fahrerfeld wird geladen.</p>
@@ -181,100 +215,81 @@
       <section class="manager-section manager-season-review" aria-labelledby="manager-review-title">
         <div class="manager-heading manager-heading-split">
           <div>
-            <p class="manager-eyebrow">SAISON 1 / ARCHIV</p>
             <h2 id="manager-review-title">SAISON<span>RÜCKBLICK.</span></h2>
           </div>
-          <p>Die Abschlussergebnisse der vergangenen F1-Manager-Saison nach 14 von 14 Rennen – inklusive Gesamtständen, Qualifying, direkten Duellen und weiteren Statistiken.</p>
         </div>
-        <div class="manager-review-highlights" aria-label="Highlights der vergangenen Saison">
-          <article>
-            <span>Fahrermeister</span>
-            <strong>Andre Snizek</strong>
-            <small>139 Punkte</small>
-          </article>
-          <article>
-            <span>Teammeister</span>
-            <strong>McLaren</strong>
-            <small>246 Punkte</small>
-          </article>
-          <article>
-            <span>Abstand an der Spitze</span>
-            <strong>4 Punkte</strong>
-            <small>Snizek vor Bjarne Schnepel (135)</small>
-          </article>
-        </div>
+    
         <figure class="manager-review-figure">
           <div class="manager-review-image-scroll" role="group" aria-label="Ergebnisgrafik, auf kleinen Bildschirmen horizontal scrollbar" tabindex="0">
             <a href="/resources/pictures/f1-manager/season-1-overview.webp" target="_blank" rel="noopener noreferrer" class="manager-review-image-link" aria-label="Saison-1-Ergebnisse in voller Auflösung in einem neuen Tab öffnen">
-              <img src="/resources/pictures/f1-manager/season-1-overview.webp" width="2048" height="927" loading="lazy" decoding="async" alt="Ergebnisübersicht nach 14 von 14 Rennen: Fahrerwertung, Teamwertung, Qualifying-Auswertung, direkte Duelle, Siege, Fahrer des Tages, Podien und Pole-Positions." />
+              <img src="/resources/pictures/f1-manager/season-1-overview.webp" width="2048" height="927" loading="lazy" decoding="async" alt="Ergebnisübersicht nach 14 von 14 Rennen: Fahrerwertung, Teamwertung, Qualifying-Auswertung, direkte Duelle, Siege, Fahrer des Tages, Podien und Pole-Positions."/>
             </a>
           </div>
-          <figcaption>Vollständige Saison-1-Auswertung aus der Liga. <a href="/resources/pictures/f1-manager/season-1-overview.webp" target="_blank" rel="noopener noreferrer">Grafik in Originalgröße öffnen <span aria-hidden="true">↗</span></a><span class="manager-review-mobile-hint"> Auf mobilen Geräten innerhalb der Grafik nach links oder rechts wischen.</span></figcaption>
         </figure>
       </section>
 
     </main>
     <footer class="footer">
-        <div class="container">
-          <span>© 2024-2026 Katzes Racing League. All rights reserved. -
-            <a
-              href="/changelog"
-            >Version: 03.01.00</a>
-            - </span><a href="/impressum">Impressum</a>
-        </div>
-        <div>
-          <a href="https://discord.gg/2r9wDfKdSB">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/discord.png"
-              alt="Discord"
-            />
-          </a>
-          <a href="https://twitch.tv/katzesracingleague">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/twitch.png"
-              alt="Twitch"
-            />
-          </a>
-          <a href="https://youtube.com/@KatzesRacingLeague">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/youtube.png"
-              alt="YouTube"
-            />
-          </a>
-          <a href="https://instagram.com/katzesracingleague">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/instagram.png"
-              alt="Instagram"
-            />
-          </a>
-          <a href="https://tiktok.com/@katzesracingleaguef1liga">
-            <img
-              loading="lazy"
-              decoding="async"
-              width="426"
-              height="426"
-              src="/resources/pictures/general/socials/tiktok.png"
-              alt="TikTok"
-            />
-          </a>
-        </div>
-      </footer>
+      <div class="container">
+        <span>© 2024-2026 Katzes Racing League. All rights reserved. -
+          <a
+            href="/changelog"
+          >Version: 03.01.00</a>
+          - </span><a href="/impressum">Impressum</a>
+      </div>
+      <div>
+        <a href="https://discord.gg/2r9wDfKdSB">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/discord.png"
+            alt="Discord"
+          />
+        </a>
+        <a href="https://twitch.tv/katzesracingleague">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/twitch.png"
+            alt="Twitch"
+          />
+        </a>
+        <a href="https://youtube.com/@KatzesRacingLeague">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/youtube.png"
+            alt="YouTube"
+          />
+        </a>
+        <a href="https://instagram.com/katzesracingleague">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/instagram.png"
+            alt="Instagram"
+          />
+        </a>
+        <a href="https://tiktok.com/@katzesracingleaguef1liga">
+          <img
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/tiktok.png"
+            alt="TikTok"
+          />
+        </a>
+      </div>
+    </footer>
     <script src="/js/script.js"></script>
     <script src="/js/modern.js" defer></script>
     <script src="/js/f1-manager.js" defer></script>
