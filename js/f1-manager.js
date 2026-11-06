@@ -21,34 +21,36 @@
 
   // Saison 2: sieben Dienstagstermine mit jeweils zwei Rennen.
   // Sonderformate werden zusammen mit dem jeweiligen Rennen gepflegt.
+  // image = Streckenbild, flagImage = Flaggenbild; beide Pfade je Rennen austauschbar.
+  // flag bleibt als Emoji-Fallback erhalten, falls flagImage entfernt wird.
   const events = [
     { date: "10.11.2026", isoDate: "2026-11-10", races: [
-      { location: "Barcelona", scene: "desert", flag: "🇪🇸" },
-      { location: "China", scene: "city", flag: "🇨🇳", special: "Sprint" },
+      { location: "Barcelona", scene: "desert", flag: "🇪🇸", image: "/resources/pictures/f1-manager/tracks/barcelona.webp", flagImage: "/resources/pictures/f1-manager/flags/es.webp" },
+      { location: "China", scene: "city", flag: "🇨🇳", image: "/resources/pictures/f1-manager/tracks/china.webp", flagImage: "/resources/pictures/f1-manager/flags/cn.webp", special: "Sprint" },
     ] },
     { date: "17.11.2026", isoDate: "2026-11-17", races: [
-      { location: "Jeddah", scene: "night", flag: "🇸🇦" },
-      { location: "Ungarn", scene: "green", flag: "🇭🇺" },
+      { location: "Jeddah", scene: "night", flag: "🇸🇦", image: "/resources/pictures/f1-manager/tracks/jeddah.webp", flagImage: "/resources/pictures/f1-manager/flags/sa.webp" },
+      { location: "Ungarn", scene: "green", flag: "🇭🇺", image: "/resources/pictures/f1-manager/tracks/ungarn.webp", flagImage: "/resources/pictures/f1-manager/flags/hu.webp" },
     ] },
     { date: "24.11.2026", isoDate: "2026-11-24", races: [
-      { location: "Bahrain", scene: "night", flag: "🇧🇭", special: "Sprint" },
-      { location: "Bahrain Outdoor", scene: "night", flag: "🇧🇭" },
+      { location: "Bahrain", scene: "night", flag: "🇧🇭", image: "/resources/pictures/f1-manager/tracks/bahrain.webp", flagImage: "/resources/pictures/f1-manager/flags/bh.webp", special: "Sprint" },
+      { location: "Bahrain Outdoor", scene: "night", flag: "🇧🇭", image: "/resources/pictures/f1-manager/tracks/bahrain-outdoor.webp", flagImage: "/resources/pictures/f1-manager/flags/bh.webp" },
     ] },
     { date: "01.12.2026", isoDate: "2026-12-01", races: [
-      { location: "Imola", scene: "green", flag: "🇮🇹" },
-      { location: "Monza", scene: "city", flag: "🇮🇹", special: "Sprint" },
+      { location: "Imola", scene: "green", flag: "🇮🇹", image: "/resources/pictures/f1-manager/tracks/imola.webp", flagImage: "/resources/pictures/f1-manager/flags/it.webp" },
+      { location: "Monza", scene: "city", flag: "🇮🇹", image: "/resources/pictures/f1-manager/tracks/monza.webp", flagImage: "/resources/pictures/f1-manager/flags/it.webp", special: "Sprint" },
     ] },
     { date: "08.12.2026", isoDate: "2026-12-08", races: [
-      { location: "Texas", scene: "desert", flag: "🇺🇸" },
-      { location: "Mexiko", scene: "green", flag: "🇲🇽" },
+      { location: "Texas", scene: "desert", flag: "🇺🇸", image: "/resources/pictures/f1-manager/tracks/texas.webp", flagImage: "/resources/pictures/f1-manager/flags/us.webp" },
+      { location: "Mexiko", scene: "green", flag: "🇲🇽", image: "/resources/pictures/f1-manager/tracks/mexiko.webp", flagImage: "/resources/pictures/f1-manager/flags/mx.webp" },
     ] },
     { date: "15.12.2026", isoDate: "2026-12-15", races: [
-      { location: "Kalinago Circuit", scene: "sunset", flag: "🇩🇲" },
-      { location: "Abu Dhabi", scene: "night", flag: "🇦🇪", special: "Sprint" },
+      { location: "Kalinago Circuit", scene: "sunset", flag: "🇩🇲", image: "/resources/pictures/f1-manager/tracks/kalinago.webp", flagImage: "/resources/pictures/f1-manager/flags/dm.webp" },
+      { location: "Abu Dhabi", scene: "night", flag: "🇦🇪", image: "/resources/pictures/f1-manager/tracks/abu-dhabi.webp", flagImage: "/resources/pictures/f1-manager/flags/ae.webp", special: "Sprint" },
     ] },
     { date: "22.12.2026", isoDate: "2026-12-22", races: [
-      { location: "Frankreich", scene: "green", flag: "🇫🇷" },
-      { location: "Brasilien", scene: "finale", flag: "🇧🇷", special: "Doppelte Punkte" },
+      { location: "Frankreich", scene: "green", flag: "🇫🇷", image: "/resources/pictures/f1-manager/tracks/frankreich.webp", flagImage: "/resources/pictures/f1-manager/flags/fr.webp" },
+      { location: "Brasilien", scene: "finale", flag: "🇧🇷", image: "/resources/pictures/f1-manager/tracks/brasilien.webp", flagImage: "/resources/pictures/f1-manager/flags/br.webp", special: "Doppelte Punkte" },
     ] },
   ];
 
@@ -102,10 +104,30 @@
       const card = element("article", "manager-race-card manager-race-card--" + race.scene);
       const scene = element("div", "manager-race-scene");
       scene.setAttribute("aria-hidden", "true");
+      if (race.image) {
+        const photo = element("img", "manager-race-photo");
+        photo.src = race.image;
+        photo.alt = "";
+        photo.width = 320;
+        photo.height = 180;
+        photo.loading = "lazy";
+        photo.decoding = "async";
+        scene.append(photo);
+      }
 
       const number = element("span", "manager-race-number", String(eventIndex * 2 + raceIndex + 1));
-      const flag = element("span", "manager-race-flag", race.flag);
+      const flag = element("span", "manager-race-flag");
       flag.setAttribute("aria-hidden", "true");
+      if (race.flagImage) {
+        const flagPhoto = element("img", "manager-race-flag-image");
+        flagPhoto.src = race.flagImage;
+        flagPhoto.alt = "";
+        flagPhoto.width = 48;
+        flagPhoto.height = 29;
+        flag.append(flagPhoto);
+      } else {
+        flag.textContent = race.flag || "";
+      }
 
       const date = element("time", "manager-race-date", event.date.slice(0, 5).replace(/^0/, ""));
       date.dateTime = event.isoDate;
