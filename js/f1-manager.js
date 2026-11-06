@@ -19,15 +19,37 @@
     { team: "BOD", color: "#b6a64c", logo: "/resources/pictures/general/f1teams/byd-logo.png", drivers: [{ name: "Lewis Hamilton", number: "44" }, { name: "Max Verstappen", number: "56" }] },
   ];
 
-  // 7 Events à 2 Rennen = 14 Rennen. Weitere Strecken/Daten folgen.
+  // Saison 2: sieben Dienstagstermine mit jeweils zwei Rennen.
+  // Sonderformate werden zusammen mit dem jeweiligen Rennen gepflegt.
   const events = [
-    { location: "Australien", date: "" },
-    { location: "Japan", date: "" },
-    { location: "", date: "" },
-    { location: "", date: "" },
-    { location: "", date: "" },
-    { location: "", date: "" },
-    { location: "", date: "" },
+    { date: "10.11.2026", isoDate: "2026-11-10", races: [
+      { location: "Barcelona", flag: "🇪🇸" },
+      { location: "China", flag: "🇨🇳", special: "Sprint" },
+    ] },
+    { date: "17.11.2026", isoDate: "2026-11-17", races: [
+      { location: "Jeddah", flag: "🇸🇦" },
+      { location: "Ungarn", flag: "🇭🇺" },
+    ] },
+    { date: "24.11.2026", isoDate: "2026-11-24", races: [
+      { location: "Bahrain", flag: "🇧🇭", special: "Sprint" },
+      { location: "Bahrain Outdoor", flag: "🇧🇭" },
+    ] },
+    { date: "01.12.2026", isoDate: "2026-12-01", races: [
+      { location: "Imola", flag: "🇮🇹" },
+      { location: "Monza", flag: "🇮🇹", special: "Sprint" },
+    ] },
+    { date: "08.12.2026", isoDate: "2026-12-08", races: [
+      { location: "Texas", flag: "🇺🇸" },
+      { location: "Mexiko", flag: "🇲🇽" },
+    ] },
+    { date: "15.12.2026", isoDate: "2026-12-15", races: [
+      { location: "Kalinago Circuit", flag: "🇩🇲" },
+      { location: "Abu Dhabi", flag: "🇦🇪", special: "Sprint" },
+    ] },
+    { date: "22.12.2026", isoDate: "2026-12-22", races: [
+      { location: "Frankreich", flag: "🇫🇷" },
+      { location: "Brasilien", flag: "🇧🇷", special: "Doppelte Punkte" },
+    ] },
   ];
 
   const element = (tag, className, text) => {
@@ -79,13 +101,27 @@
     const cards = events.map((event, index) => {
       const card = element("article", "manager-event-card");
       const top = element("div", "manager-event-top");
-      top.append(element("span", "", `EVENT ${String(index + 1).padStart(2, "0")}`));
-      top.append(element("span", "", event.date || "TERMIN FOLGT"));
-      card.append(top, element("h3", "", event.location || "Strecke folgt"));
-      const races = element("div", "manager-races");
-      races.append(element("span", "", `Rennen ${index * 2 + 1}`));
-      races.append(element("span", "", `Rennen ${index * 2 + 2}`));
-      card.append(races);
+      const date = element("time", "", event.date);
+      date.dateTime = event.isoDate;
+      top.append(element("span", "", "EVENT " + String(index + 1).padStart(2, "0")), date);
+
+      const races = element("ol", "manager-race-list");
+      event.races.forEach((race, raceIndex) => {
+        const row = element("li", "manager-race-row");
+        const number = String(index * 2 + raceIndex + 1).padStart(2, "0");
+        row.append(
+          element("span", "manager-race-number", number),
+          element("strong", "manager-race-track", race.flag + " " + race.location)
+        );
+        if (race.special) {
+          const badgeClass = race.special === "Doppelte Punkte"
+            ? "manager-race-badge manager-race-badge--finale"
+            : "manager-race-badge";
+          row.append(element("span", badgeClass, race.special));
+        }
+        races.append(row);
+      });
+      card.append(top, races);
       return card;
     });
     calendar.replaceChildren(...cards);

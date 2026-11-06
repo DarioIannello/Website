@@ -207,9 +207,20 @@
         <div class="manager-heading manager-heading-split">
           <div><h2 id="manager-calendar-title">RENN<span>KALENDER.</span></h2></div>
         </div>
-        <div id="manager-calendar" class="manager-calendar-grid" aria-live="polite">
-          <p class="manager-placeholder">Der Rennkalender wird geladen.</p>
-        </div>
+        <figure class="manager-calendar-figure">
+          <div class="manager-calendar-image-scroll" role="group" aria-label="Rennkalender als Grafik, auf kleinen Bildschirmen horizontal scrollbar" tabindex="0">
+            <a class="manager-calendar-image-link" href="/resources/pictures/f1-manager/season-2-race-calendar.webp" target="_blank" rel="noopener noreferrer" aria-label="Rennkalender der zweiten Saison in voller Größe öffnen">
+              <img src="/resources/pictures/f1-manager/season-2-race-calendar.webp" width="1185" height="670" loading="lazy" decoding="async" alt="Saison 2: 14 Rennen an sieben Terminen vom 10. November bis 22. Dezember 2026. Sprint in China, Bahrain, Monza und Abu Dhabi. Finale in Brasilien mit doppelten Punkten."/>
+            </a>
+          </div>
+          <figcaption>Saison 2 · 14 Rennen an 7 Terminen · Finale in Brasilien mit doppelten Punkten. <span class="manager-calendar-mobile-hint">Auf dem Handy seitlich wischen oder die Grafik antippen, um sie groß zu öffnen.</span></figcaption>
+        </figure>
+        <details class="manager-calendar-details">
+          <summary>Strecken, Termine und Sonderrennen als Liste anzeigen</summary>
+          <div id="manager-calendar" class="manager-calendar-grid" aria-live="polite">
+            <p class="manager-placeholder">Die Termine werden geladen.</p>
+          </div>
+        </details>
       </section>
 
       <section class="manager-section manager-season-review" aria-labelledby="manager-review-title">
