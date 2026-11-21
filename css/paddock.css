@@ -130,3 +130,71 @@ html.christmas-on .christmas-snow { opacity: .45; }
   html { scroll-behavior: auto; }
   html main *, html main *::before, html main *::after { transition-duration: 0s; }
 }
+
+/* The active result sets the frame height through its intrinsic dimensions. */
+.f1-results .top-carousels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: min(100%, 72rem);
+}
+.f1-results .carousel-box { width: 100%; }
+.f1-results .middle-carousel { width: min(100%, 38rem); }
+.f1-results .carousel-box .carousel, .f1-results .middle-carousel .carousel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  justify-items: center;
+  gap: .65rem;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto;
+}
+.f1-results .carousel .carousel-track-container {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  padding: clamp(.45rem, 1vw, .85rem);
+  border: 1px solid var(--stroke);
+  border-radius: .5rem;
+  background: var(--backgroundcolor);
+}
+.f1-results .carousel-track { display: block; width: 100%; height: auto; }
+.f1-results .carousel .carousel-track img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: contain;
+  border: 0;
+}
+.f1-results .carousel .carousel-track img[hidden] { display: none; }
+.f1-results .carousel .carousel-btn {
+  grid-row: 2;
+  position: static;
+  transform: none;
+  margin: 0;
+}
+.f1-results .carousel-btn.prev { grid-column: 1; justify-self: end; }
+.f1-results .carousel-btn.next { grid-column: 2; justify-self: start; }
+.features .feature-item .lmu-broadcast-icon { width: 2.5rem; height: 2.5rem; }
+.homepage .grid-hero {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr);
+  align-items: stretch;
+  padding: 0;
+}
+.grid-hero::after { content: none; }
+.grid-hero-copy { align-self: center; padding: clamp(1.5rem, 3.8vw, 3.5rem); }
+.homepage .grid-hero h1 { font-size: clamp(2.7rem, 5.9vw, 5.4rem); }
+.grid-hero-photo { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+html.christmas-on .grid-hero { border-block-color: var(--christmas-gold); }
+html.christmas-on .grid-hero-copy { border-inline-start: .3rem solid var(--christmas-red); }
+.grid-hero-sprig { display: block; width: 7rem; height: 1.6rem; margin-bottom: .9rem; }
+@media (max-width: 48rem) {
+  .f1-results .top-carousels, .homepage .grid-hero { grid-template-columns: minmax(0, 1fr); }
+  .grid-hero-photo { aspect-ratio: 2 / 1; height: auto; }
+}

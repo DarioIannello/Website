@@ -223,10 +223,14 @@ def main():
                     assert page.locator(".history-detail").inner_text() != before
                 viewport=page.locator(".carousel-track-container").first
                 track=page.locator(".carousel-track").first
-                viewport.focus();before=track.evaluate("el=>el.style.transform")
+                viewport.focus();before=viewport.get_attribute("aria-label")
                 page.keyboard.press("ArrowLeft")
                 if track.locator("img").count()>1:
-                    assert track.evaluate("el=>el.style.transform") != before
+                    assert viewport.get_attribute("aria-label") != before
+                    if route in ("/freitagsliga", "/sonntagsliga"):
+                        active = track.locator("img:visible")
+                        assert active.count() == 1
+                        assert active.evaluate("img => img.getBoundingClientRect().bottom <= img.closest('.carousel-track-container').getBoundingClientRect().bottom")
             for route in ("/f1/regelwerk", "/lmu/regelwerk"):
                 page.goto(base + route, wait_until="networkidle")
                 page.locator("#regelSuche").fill("KeinKapitelMitDiesemTesttext")
