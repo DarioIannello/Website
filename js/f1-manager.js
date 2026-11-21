@@ -23,32 +23,32 @@
   // Sonderformate werden zusammen mit dem jeweiligen Rennen gepflegt.
   const events = [
     { date: "10.11.2026", isoDate: "2026-11-10", races: [
-      { location: "Barcelona", scene: "desert", flag: "🇪🇸" },
-      { location: "China", scene: "city", flag: "🇨🇳", special: "Sprint" },
+      { location: "Barcelona", scene: "desert"},
+      { location: "China", scene: "city", special: "Sprint" },
     ] },
     { date: "17.11.2026", isoDate: "2026-11-17", races: [
-      { location: "Jeddah", scene: "night", flag: "🇸🇦" },
-      { location: "Ungarn", scene: "green", flag: "🇭🇺" },
+      { location: "Jeddah", scene: "night" },
+      { location: "Ungarn", scene: "green" },
     ] },
     { date: "24.11.2026", isoDate: "2026-11-24", races: [
-      { location: "Bahrain", scene: "night", flag: "🇧🇭", special: "Sprint" },
-      { location: "Bahrain Outdoor", scene: "night", flag: "🇧🇭" },
+      { location: "Bahrain", scene: "night", special: "Sprint" },
+      { location: "Bahrain Outdoor", scene: "night" },
     ] },
     { date: "01.12.2026", isoDate: "2026-12-01", races: [
-      { location: "Imola", scene: "green", flag: "🇮🇹" },
-      { location: "Monza", scene: "city", flag: "🇮🇹", special: "Sprint" },
+      { location: "Imola", scene: "green" },
+      { location: "Monza", scene: "city", special: "Sprint" },
     ] },
     { date: "08.12.2026", isoDate: "2026-12-08", races: [
-      { location: "Texas", scene: "desert", flag: "🇺🇸" },
-      { location: "Mexiko", scene: "green", flag: "🇲🇽" },
+      { location: "Texas", scene: "desert" },
+      { location: "Mexiko", scene: "green" },
     ] },
     { date: "15.12.2026", isoDate: "2026-12-15", races: [
-      { location: "Kalinago Circuit", scene: "sunset", flag: "🇩🇲" },
-      { location: "Abu Dhabi", scene: "night", flag: "🇦🇪", special: "Sprint" },
+      { location: "Kalinago Circuit", scene: "sunset" },
+      { location: "Abu Dhabi", scene: "night", special: "Sprint" },
     ] },
     { date: "22.12.2026", isoDate: "2026-12-22", races: [
-      { location: "Frankreich", scene: "green", flag: "🇫🇷" },
-      { location: "Brasilien", scene: "finale", flag: "🇧🇷", special: "Doppelte Punkte" },
+      { location: "Frankreich", scene: "green" },
+      { location: "Brasilien", scene: "finale", special: "Doppelte Punkte" },
     ] },
   ];
 

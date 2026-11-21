@@ -297,12 +297,7 @@ body[data-theme="manager"] {
 }
 
 /* Season 2 calendar: individual CSS-built cards inspired by the race poster. */
-.manager-calendar-intro {
-  margin: -.65rem 0 1.4rem;
-  color: #b6c8d8;
-  font-size: .91rem;
-  letter-spacing: .015em;
-}
+
 
 .manager-calendar-grid {
   display: grid;
@@ -311,61 +306,17 @@ body[data-theme="manager"] {
 }
 
 .manager-race-card {
-  --sky-top: #075caa;
-  --sky-bottom: #63b2d8;
-  --ground: #907b61;
-  --city: #5f6b65;
   position: relative;
   isolation: isolate;
   min-width: 0;
   min-height: clamp(175px, 15vw, 205px);
   overflow: hidden;
-  border: 2px solid #e32732;
+  border: 2px solid  rgba(105, 173, 255, .1);;
   border-radius: 15px;
   background: #121a28;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, .26), inset 0 0 0 1px rgba(255, 95, 79, .3);
-  transition: transform .2s ease, box-shadow .2s ease;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .26), inset 0 0 0 1px  rgba(105, 173, 255, .1);
 }
 
-.manager-race-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, .35), 0 0 15px rgba(232, 40, 48, .3);
-}
-
-.manager-race-card--night {
-  --sky-top: #03091a;
-  --sky-bottom: #283968;
-  --ground: #26303f;
-  --city: #0b1731;
-}
-
-.manager-race-card--desert {
-  --sky-top: #1178b9;
-  --sky-bottom: #e4ba7f;
-  --ground: #b58b57;
-  --city: #986d49;
-}
-
-.manager-race-card--city {
-  --sky-top: #064b99;
-  --sky-bottom: #82c9e4;
-  --ground: #b0a184;
-  --city: #6a797b;
-}
-
-.manager-race-card--sunset {
-  --sky-top: #21194a;
-  --sky-bottom: #e87963;
-  --ground: #71504e;
-  --city: #4e3541;
-}
-
-.manager-race-card--green {
-  --sky-top: #126ead;
-  --sky-bottom: #b2cfdb;
-  --ground: #67866c;
-  --city: #61736a;
-}
 
 .manager-race-card--finale {
   --sky-top: #261025;
@@ -395,32 +346,8 @@ body[data-theme="manager"] {
   clip-path: polygon(0 67%, 4% 67%, 4% 42%, 10% 42%, 10% 60%, 15% 60%, 15% 27%, 19% 27%, 19% 52%, 26% 52%, 26% 35%, 32% 35%, 32% 61%, 40% 61%, 40% 18%, 45% 18%, 45% 48%, 51% 48%, 51% 39%, 57% 39%, 57% 68%, 64% 68%, 64% 25%, 70% 25%, 70% 52%, 77% 52%, 77% 34%, 83% 34%, 83% 57%, 89% 57%, 89% 40%, 96% 40%, 96% 67%, 100% 67%, 100% 100%, 0 100%);
 }
 
-.manager-race-scene::after {
-  content: "";
-  position: absolute;
-  left: -18%;
-  bottom: -44%;
-  width: 149%;
-  height: 78%;
-  border: 13px solid #303741;
-  border-radius: 60% 40% 64% 45%;
-  transform: rotate(-12deg);
-  box-shadow: 0 0 0 3px #f2e8df, 0 0 0 8px #bd202a, 0 0 0 12px #e9e6df, 0 -8px 24px rgba(0, 0, 0, .35);
-}
 
-.manager-race-card--night .manager-race-scene::before {
-  opacity: .9;
-  background: repeating-linear-gradient(90deg, #142444 0 12px, #5f688d 12px 14px, #0c1830 14px 26px, #867f90 26px 28px);
-}
 
-.manager-race-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(to bottom, rgba(0, 0, 0, .22), transparent 37%, transparent 59%, rgba(0, 0, 0, .88));
-}
 
 .manager-race-number,
 .manager-race-flag,
@@ -437,7 +364,7 @@ body[data-theme="manager"] {
   left: 0;
   min-width: 3.35rem;
   padding: .17rem .65rem .28rem .5rem;
-  background: linear-gradient(125deg, #ff101a, #aa0011);
+  background: linear-gradient(125deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .08));
   clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
   color: #fff;
   font-size: clamp(1.9rem, 3vw, 2.5rem);
@@ -460,7 +387,7 @@ body[data-theme="manager"] {
   right: 0;
   min-width: 5.4rem;
   padding: .28rem .56rem .38rem 1.1rem;
-  background: linear-gradient(115deg, #e80014, #b40011);
+  background: linear-gradient(115deg,  #347ff9, hsl(354, 40%, 78%));
   clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
   color: #fff;
   font-size: clamp(1.1rem, 1.8vw, 1.45rem);
@@ -475,8 +402,8 @@ body[data-theme="manager"] {
   top: 2.2rem;
   right: 0;
   padding: .15rem .58rem .22rem .8rem;
-  background: #d90018;
-  color: #fff;
+  background: #fcfafa;
+  color: #000000;
   font-size: .9rem;
   font-style: italic;
   font-weight: 950;
@@ -519,55 +446,6 @@ body[data-theme="manager"] {
   text-transform: uppercase;
 }
 
-.manager-calendar-finish {
-  position: relative;
-  grid-column: span 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 190px;
-  overflow: hidden;
-  padding: 1.5rem clamp(1.5rem, 4vw, 3rem);
-  border-radius: 15px;
-  background:
-    radial-gradient(ellipse at 92% 70%, rgba(229, 39, 46, .5), transparent 56%),
-    linear-gradient(155deg, #0f141d, #3d0f19 70%, #160a10);
-}
-
-.manager-calendar-finish::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  opacity: .18;
-  background: repeating-linear-gradient(132deg, #fff 0 15px, transparent 15px 30px);
-  mask-image: linear-gradient(90deg, transparent 15%, #000 100%);
-}
-
-.manager-calendar-finish span,
-.manager-calendar-finish strong {
-  position: relative;
-  z-index: 1;
-  display: block;
-  font-style: italic;
-  text-transform: uppercase;
-}
-
-.manager-calendar-finish span {
-  color: #ff8792;
-  font-size: .85rem;
-  font-weight: 800;
-  letter-spacing: .3em;
-}
-
-.manager-calendar-finish strong {
-  margin-top: .2rem;
-  color: #fff;
-  font-size: clamp(2.2rem, 5vw, 4.4rem);
-  font-weight: 950;
-  line-height: 1;
-  letter-spacing: -.055em;
-  text-shadow: 0 0 23px rgba(240, 34, 44, .38);
-}
 
 @media (max-width: 1050px) {
   .manager-calendar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
