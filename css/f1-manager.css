@@ -308,143 +308,53 @@ body[data-theme="manager"] {
 .manager-race-card {
   position: relative;
   isolation: isolate;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: .4rem;
   min-height: clamp(175px, 15vw, 205px);
+  min-width: 0;
+  padding: 1rem;
   overflow: hidden;
-  border: 2px solid  rgba(105, 173, 255, .1);;
-  border-radius: 15px;
-  background: #121a28;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, .26), inset 0 0 0 1px  rgba(105, 173, 255, .1);
+  border: 1px solid var(--stroke);
+  border-radius: .5rem;
+  color: var(--paper);
+  background: var(--surface);
 }
-
-
-.manager-race-card--finale {
-  --sky-top: #261025;
-  --sky-bottom: #eb772b;
-  --ground: #4f3035;
-  --city: #3e232e;
-  border-color: #ffc44b;
-  box-shadow: 0 0 0 1px #9c5b09, 0 0 22px rgba(250, 161, 19, .35);
-}
-
-.manager-race-scene {
+.manager-race-flag-image, .manager-race-card::before {
   position: absolute;
   inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 75% 42%, rgba(255, 255, 255, .24), transparent 35%),
-    linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-bottom) 49%, var(--ground) 50%, #171d28 100%);
-}
-
-.manager-race-photo {
   width: 100%;
   height: 100%;
-  object-fit: cover;
 }
-
-
-
-
-.manager-race-number,
-.manager-race-flag,
-.manager-race-date,
-.manager-race-sprint,
-.manager-race-finale-label,
-.manager-race-name {
-  position: absolute;
-  z-index: 2;
+.manager-race-flag-image { object-fit: cover; z-index: -2; }
+.manager-race-card::before {
+  content: "";
+  z-index: -1;
+  background: linear-gradient(180deg, var(--flag-shade) 0%, var(--flag-mid) 48%, var(--flag-base) 100%);
 }
-
-.manager-race-number {
-  top: 0;
-  left: 0;
-  min-width: 3.35rem;
-  padding: .17rem .65rem .28rem .5rem;
-  background: linear-gradient(125deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .08));
-  clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
-  color: #fff;
-  font-size: clamp(1.9rem, 3vw, 2.5rem);
-  font-style: italic;
-  font-weight: 950;
-  line-height: 1;
-  text-shadow: 1px 2px 2px rgba(0, 0, 0, .35);
-}
-
-.manager-race-flag-image {
-  top: .36rem;
-  left: 3.8rem;
-  width: 2rem;
-  height: 1.4rem;
-  object-fit: contain;
-  filter: drop-shadow(2px 3px 3px rgba(0, 0, 0, .6));
-}
-
-.manager-race-date {
-  top: 0;
-  right: 0;
-  min-width: 5.4rem;
-  padding: .28rem .56rem .38rem 1.1rem;
-  background: linear-gradient(115deg,  #347ff9, hsl(354, 40%, 78%));
-  clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
-  color: #fff;
-  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
-  font-weight: 950;
-  font-style: italic;
-  text-align: right;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-}
-
-.manager-race-sprint {
-  top: 2.2rem;
-  right: 0;
-  padding: .15rem .58rem .22rem .8rem;
-  background: #fcfafa;
-  color: #000000;
-  font-size: .9rem;
-  font-style: italic;
-  font-weight: 950;
-  line-height: 1;
-  transform: skewX(-10deg);
-}
-
-.manager-race-finale-label {
-  top: 45%;
-  left: 5%;
-  right: 5%;
-  transform: translateY(-50%) rotate(-3deg);
-  padding: .7rem .2rem;
-  border-top: 2px solid rgba(255, 212, 80, .6);
-  border-bottom: 2px solid rgba(255, 212, 80, .6);
-  background: rgba(21, 12, 6, .77);
-  color: #ffcb40;
-  font-size: clamp(1.05rem, 1.75vw, 1.55rem);
-  font-style: italic;
-  font-weight: 950;
-  line-height: 1.07;
-  text-align: center;
-  text-shadow: 0 0 10px rgba(247, 185, 36, .35);
-}
-
-.manager-race-name {
-  bottom: 0;
-  left: 0;
-  right: 0;
+.manager-race-number, .manager-race-date { font-weight: 700; font-variant-numeric: tabular-nums; }
+.manager-race-date { justify-self: end; }
+.manager-race-card .manager-race-name {
+  grid-area: 3 / 1 / 4 / -1;
   margin: 0;
-  padding: 1.5rem .4rem .5rem;
-  color: #fff;
-  font-size: clamp(.9rem, 1.4vw, 1.2rem);
-  font-style: italic;
-  font-weight: 950;
-  line-height: 1.1;
-  letter-spacing: -.025em;
-  text-align: center;
-  text-shadow: 1px 2px 5px #000;
-  text-transform: uppercase;
+  padding: 0;
+  color: inherit;
+  font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+  text-align: left;
+  text-transform: none;
 }
-
-
+.manager-race-sprint, .manager-race-finale-label {
+  grid-area: 2 / 1 / 3 / -1;
+  align-self: end;
+  justify-self: start;
+  background: var(--surface);
+  border-radius: .2rem;
+  padding: .12rem .45rem;
+  font-size: .8rem;
+  font-weight: 650;
+}
 @media (max-width: 1050px) {
   .manager-calendar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
