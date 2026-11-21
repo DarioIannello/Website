@@ -27,11 +27,11 @@ class F1ManagerTests(unittest.TestCase):
         self.assertNotIn("manager-calendar-details", source)
         self.assertNotIn("season-2-race-calendar.webp", source)
         self.assertIn(".manager-race-card", styles)
-        self.assertIn(".manager-race-photo", styles)
+        self.assertNotIn(".manager-race-photo", styles)
         self.assertIn(".manager-race-flag-image", styles)
         self.assertNotIn(".manager-race-scene::before", styles)
         self.assertIn('element("article", "manager-race-card', data)
-        self.assertIn('photo.src = race.image', data)
+        self.assertNotIn("/f1-manager/tracks/", data)
         self.assertIn('flagPhoto.src = race.flagImage', data)
         self.assertEqual(data.count('{ team:'), 11)
         self.assertEqual(data.count('isoDate: "'), 7)
@@ -57,3 +57,4 @@ class F1ManagerTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

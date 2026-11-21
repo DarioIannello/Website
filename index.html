@@ -49,6 +49,7 @@
     <link rel="stylesheet" href="/css/modern.css"/>
     <link rel="preload" href="/resources/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
     <link rel="stylesheet" href="/css/christmas.css"/>
+    <link rel="stylesheet" href="/css/paddock.css"/>
     <script src="/js/site-config.js"></script>
     <meta name="twitter:card" content="summary_large_image"/>
     <meta name="twitter:title" content="Katzes Racing League"/>
@@ -80,7 +81,7 @@
 
         <!-- Hauptnavigationslinks -->
         <ul class="nav-links" id="main-navigation">
-          <li data-seasonal><a class="advent-nav-link" href="/weihnachtskalender">Adventskalender <span aria-hidden="true">🎄</span></a></li>
+          <li data-seasonal><a class="advent-nav-link" href="/weihnachtskalender">Adventskalender</a></li>
           <li class="dropdown">
             <button type="button" class="Formel1">KRL F1 Liga</button>
             <ul class="dropdown-content f1ligen">
@@ -162,27 +163,12 @@
 
     <main class="homepage">
      
-      <section class="hero" aria-label="Katzes Racing League">
-        <img
-          sizes="100vw"
-          width="1346"
-          height="660"
-          class="landing_page"
-          src="/resources/pictures/general/landing_page.png"
-          alt="Katzes Racing League - Landing"
-          fetchpriority="high"
-          decoding="async"
-        />
-
-
-          
-        <div class="hero-intro">
-          <span class="eyebrow">Deine Motorsport-Community seit 2016</span>
-          <h1>GEMEINSAM <span>AM LIMIT.</span></h1>
-          <div class="hero-actions">
-            <a href="https://discord.gg/2r9wDfKdSB">Jetzt mitfahren</a>
-            <a class="secondary" href="#ligen">Unsere Ligen entdecken</a>
-          </div>
+      <section class="grid-hero" aria-labelledby="home-title">
+        <h1 id="home-title">Katzes<br/>Racing League</h1>
+        <p>Seit 2016 fahren wir gemeinsam Formel 1 und Langstreckenrennen.</p>
+        <div class="grid-actions">
+          <a href="#ligen">Ligen entdecken</a>
+          <a href="https://discord.gg/2r9wDfKdSB">Zum KRL-Discord</a>
         </div>
       </section>
 
@@ -190,7 +176,7 @@
         <div class="winter-promo-copy">
           <p class="winter-promo-title" id="winter-promo-title">24 Tage.<br/>24 Türchen.<br/><span>Eine Community.</span></p>
           <p>Der schönste Boxenstopp des Jahres. Lichter an, Alltag aus, entdecke den KRL-Adventskalender.</p>
-          <a class="winter-cta" href="/weihnachtskalender">Jetzt den KRL-Adventskalender entdecken <span aria-hidden="true">→</span></a>
+          <a class="winter-cta" href="/weihnachtskalender">Adventskalender öffnen</a>
   
         </div>
         <img class="winter-promo-art" data-seasonal-src="/resources/illustrations/winter-paddock.svg" alt="" aria-hidden="true" width="1200" height="610"/>
@@ -230,7 +216,7 @@
       </section>
 
 
-      <div class="slider-container">
+      <div class="slider-container home-sim-marquee">
         <div class="slider-track" id="slider-track"></div>
       </div>
 
@@ -1183,4 +1169,5 @@
     <script src="/js/christmas.js" defer></script>
   </body>
 </html>
+
 
