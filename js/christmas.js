@@ -48,11 +48,6 @@
   const pause = ribbon?.querySelector(".christmas-motion");
   if (pause) pause.disabled = false;
 
-  // KRL logos remain untouched: no decorative wreaths or extra wrappers.
-  document.querySelectorAll(".hero-intro, .wdl-hero, .lmu-hero, .e-hero, .rdn-hero, .help-hero, .icons-hero").forEach((el) => {
-    el.classList.add("christmas-hero");
-    el.append(art("garland", "christmas-hero-garland"));
-  });
   const footer = document.querySelector(".footer");
   if (footer) {
     const scene = make("div", "christmas-footer-scene");
