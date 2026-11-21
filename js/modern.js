@@ -154,7 +154,14 @@
     const next = carousel.querySelector(".carousel-btn.next");
     let index = images.length - 1;
 
+    const sizedByImage = Boolean(carousel.closest(".f1-results"));
     const render = () => {
+      if (sizedByImage) {
+        images.forEach((image, position) => { image.hidden = position !== index; });
+        viewport.setAttribute("role", "group");
+        viewport.setAttribute("aria-label", images[index].alt || `Grafik ${index + 1} von ${images.length}`);
+        return;
+      }
       const width = viewport.clientWidth;
       if (!width) return;
       images.forEach((img) => { img.style.width = `${width}px`; });
