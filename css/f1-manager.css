@@ -337,13 +337,10 @@ body[data-theme="manager"] {
     linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-bottom) 49%, var(--ground) 50%, #171d28 100%);
 }
 
-.manager-race-scene::before {
-  content: "";
-  position: absolute;
-  inset: 29% -5% 26%;
-  opacity: .72;
-  background: repeating-linear-gradient(90deg, var(--city) 0 18px, #465767 18px 21px, var(--city) 21px 39px, #313e4a 39px 42px);
-  clip-path: polygon(0 67%, 4% 67%, 4% 42%, 10% 42%, 10% 60%, 15% 60%, 15% 27%, 19% 27%, 19% 52%, 26% 52%, 26% 35%, 32% 35%, 32% 61%, 40% 61%, 40% 18%, 45% 18%, 45% 48%, 51% 48%, 51% 39%, 57% 39%, 57% 68%, 64% 68%, 64% 25%, 70% 25%, 70% 52%, 77% 52%, 77% 34%, 83% 34%, 83% 57%, 89% 57%, 89% 40%, 96% 40%, 96% 67%, 100% 67%, 100% 100%, 0 100%);
+.manager-race-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 
@@ -374,11 +371,12 @@ body[data-theme="manager"] {
   text-shadow: 1px 2px 2px rgba(0, 0, 0, .35);
 }
 
-.manager-race-flag {
+.manager-race-flag-image {
   top: .36rem;
   left: 3.8rem;
-  font-size: 1.6rem;
-  line-height: 1;
+  width: 2rem;
+  height: 1.4rem;
+  object-fit: contain;
   filter: drop-shadow(2px 3px 3px rgba(0, 0, 0, .6));
 }
 

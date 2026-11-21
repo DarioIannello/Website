@@ -306,7 +306,7 @@
         track.appendChild(clone);
       }
       track.style.setProperty("--logo-shift", `${step}px`);
-      track.style.setProperty("--logo-duration", `${Math.max(22, Math.round(step / 32))}s`);
+      track.style.setProperty("--logo-duration", `${step / 32}s`);
       track.classList.add("logo-marquee-ready");
     };
 
