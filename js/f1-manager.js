@@ -23,32 +23,32 @@
   // Sonderformate werden zusammen mit dem jeweiligen Rennen gepflegt.
   const events = [
     { date: "10.11.2026", isoDate: "2026-11-10", races: [
-      { location: "Barcelona", country: "Spanien", flagImage: "/resources/pictures/f1-manager/flags/es.webp"},
-      { location: "China", country: "China", flagImage: "/resources/pictures/f1-manager/flags/cn.webp", special: "Sprint" },
+      { location: "Barcelona", country: "Spanien", flagImage: "/resources/pictures/f1-manager/flags/es.svg"},
+      { location: "China", country: "China", flagImage: "/resources/pictures/f1-manager/flags/cn.svg", special: "Sprint" },
     ] },
     { date: "17.11.2026", isoDate: "2026-11-17", races: [
-      { location: "Jeddah", country: "Saudi-Arabien", flagImage: "/resources/pictures/f1-manager/flags/sa.webp" },
-      { location: "Ungarn", country: "Ungarn", flagImage: "/resources/pictures/f1-manager/flags/hu.webp" },
+      { location: "Jeddah", country: "Saudi-Arabien", flagImage: "/resources/pictures/f1-manager/flags/sa.svg" },
+      { location: "Ungarn", country: "Ungarn", flagImage: "/resources/pictures/f1-manager/flags/hu.svg" },
     ] },
     { date: "24.11.2026", isoDate: "2026-11-24", races: [
-      { location: "Bahrain", country: "Bahrain", flagImage: "/resources/pictures/f1-manager/flags/bh.webp", special: "Sprint" },
-      { location: "Bahrain Outdoor", country: "Bahrain", flagImage: "/resources/pictures/f1-manager/flags/bh.webp" },
+      { location: "Bahrain", country: "Bahrain", flagImage: "/resources/pictures/f1-manager/flags/bh.svg", special: "Sprint" },
+      { location: "Bahrain Outdoor", country: "Bahrain", flagImage: "/resources/pictures/f1-manager/flags/bh.svg" },
     ] },
     { date: "01.12.2026", isoDate: "2026-12-01", races: [
-      { location: "Imola", country: "Italien", flagImage: "/resources/pictures/f1-manager/flags/it.webp" },
-      { location: "Monza", country: "Italien", flagImage: "/resources/pictures/f1-manager/flags/it.webp", special: "Sprint" },
+      { location: "Imola", country: "Italien", flagImage: "/resources/pictures/f1-manager/flags/it.svg" },
+      { location: "Monza", country: "Italien", flagImage: "/resources/pictures/f1-manager/flags/it.svg", special: "Sprint" },
     ] },
     { date: "08.12.2026", isoDate: "2026-12-08", races: [
-      { location: "Texas", country: "USA", flagImage: "/resources/pictures/f1-manager/flags/us.webp" },
-      { location: "Mexiko", country: "Mexiko", flagImage: "/resources/pictures/f1-manager/flags/mx.webp" },
+      { location: "Texas", country: "USA", flagImage: "/resources/pictures/f1-manager/flags/us.svg" },
+      { location: "Mexiko", country: "Mexiko", flagImage: "/resources/pictures/f1-manager/flags/mx.svg" },
     ] },
     { date: "15.12.2026", isoDate: "2026-12-15", races: [
-      { location: "Kalinago Circuit", country: "Dominica", flagImage: "/resources/pictures/f1-manager/flags/dm.webp" },
-      { location: "Abu Dhabi", country: "Vereinigte Arabische Emirate", flagImage: "/resources/pictures/f1-manager/flags/ae.webp", special: "Sprint" },
+      { location: "Kalinago Circuit", country: "Dominica", flagImage: "/resources/pictures/f1-manager/flags/dm.svg" },
+      { location: "Abu Dhabi", country: "Vereinigte Arabische Emirate", flagImage: "/resources/pictures/f1-manager/flags/ae.svg", special: "Sprint" },
     ] },
     { date: "22.12.2026", isoDate: "2026-12-22", races: [
-      { location: "Frankreich", country: "Frankreich", flagImage: "/resources/pictures/f1-manager/flags/fr.webp" },
-      { location: "Brasilien", country: "Brasilien", flagImage: "/resources/pictures/f1-manager/flags/br.webp", special: "Doppelte Punkte" },
+      { location: "Frankreich", country: "Frankreich", flagImage: "/resources/pictures/f1-manager/flags/fr.svg" },
+      { location: "Brasilien", country: "Brasilien", flagImage: "/resources/pictures/f1-manager/flags/br.svg", special: "Doppelte Punkte" },
     ] },
   ];
 
