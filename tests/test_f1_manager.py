@@ -27,7 +27,12 @@ class F1ManagerTests(unittest.TestCase):
         self.assertNotIn("manager-calendar-details", source)
         self.assertNotIn("season-2-race-calendar.webp", source)
         self.assertIn(".manager-race-card", styles)
+        self.assertIn(".manager-race-photo", styles)
+        self.assertIn(".manager-race-flag-image", styles)
+        self.assertNotIn(".manager-race-scene::before", styles)
         self.assertIn('element("article", "manager-race-card', data)
+        self.assertIn('photo.src = race.image', data)
+        self.assertIn('flagPhoto.src = race.flagImage', data)
         self.assertEqual(data.count('{ team:'), 11)
         self.assertEqual(data.count('isoDate: "'), 7)
         self.assertEqual(data.count('location: "'), 14)
@@ -35,9 +40,9 @@ class F1ManagerTests(unittest.TestCase):
         self.assertIn('location: "Barcelona"', data)
         self.assertIn('location: "Brasilien"', data)
         self.assertIn('special: "Doppelte Punkte"', data)
-        for logo in re.findall(r'logo: "(/[^"]+)"', data):
-            with self.subTest(logo=logo):
-                self.assertTrue((ROOT / unquote(logo).lstrip("/")).is_file())
+        for asset in re.findall(r'(?:logo|image|flagImage): "(/[^"]+)"', data):
+            with self.subTest(asset=asset):
+                self.assertTrue((ROOT / unquote(asset).lstrip("/")).is_file())
 
     def test_last_season_overview_is_separate_and_linked(self):
         source = (ROOT / "pages/DetailViews/f1-manager.html").read_text(encoding="utf-8")
