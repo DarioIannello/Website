@@ -16,6 +16,16 @@
     paint();
   }
 
+  const homeBanner = document.querySelector(".home-opening-image");
+  const header = document.querySelector("body > header");
+  if (homeBanner && header) {
+    const sizeBanner = () => {
+      homeBanner.style.setProperty("--home-header-height", `${header.getBoundingClientRect().height}px`);
+    };
+    sizeBanner();
+    new ResizeObserver(sizeBanner).observe(header);
+  }
+
   // Keyboard users can jump past the repeated navigation on every page.
   const primaryContent = document.querySelector("main, .regelwerk, .rdn-page, .log");
   if (primaryContent) {
