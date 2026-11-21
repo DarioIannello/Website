@@ -23,32 +23,32 @@
   // Sonderformate werden zusammen mit dem jeweiligen Rennen gepflegt.
   const events = [
     { date: "10.11.2026", isoDate: "2026-11-10", races: [
-      { location: "Barcelona", scene: "desert"},
-      { location: "China", scene: "city", special: "Sprint" },
+      { location: "Barcelona", country: "Spanien", flagImage: "/resources/pictures/f1-manager/flags/es.webp", image: "/resources/pictures/f1-manager/tracks/barcelona.webp", scene: "desert"},
+      { location: "China", country: "China", flagImage: "/resources/pictures/f1-manager/flags/cn.webp", image: "/resources/pictures/f1-manager/tracks/china.webp", scene: "city", special: "Sprint" },
     ] },
     { date: "17.11.2026", isoDate: "2026-11-17", races: [
-      { location: "Jeddah", scene: "night" },
-      { location: "Ungarn", scene: "green" },
+      { location: "Jeddah", country: "Saudi-Arabien", flagImage: "/resources/pictures/f1-manager/flags/sa.webp", image: "/resources/pictures/f1-manager/tracks/jeddah.webp", scene: "night" },
+      { location: "Ungarn", country: "Ungarn", flagImage: "/resources/pictures/f1-manager/flags/hu.webp", image: "/resources/pictures/f1-manager/tracks/ungarn.webp", scene: "green" },
     ] },
     { date: "24.11.2026", isoDate: "2026-11-24", races: [
-      { location: "Bahrain", scene: "night", special: "Sprint" },
-      { location: "Bahrain Outdoor", scene: "night" },
+      { location: "Bahrain", country: "Bahrain", flagImage: "/resources/pictures/f1-manager/flags/bh.webp", image: "/resources/pictures/f1-manager/tracks/bahrain.webp", scene: "night", special: "Sprint" },
+      { location: "Bahrain Outdoor", country: "Bahrain", flagImage: "/resources/pictures/f1-manager/flags/bh.webp", image: "/resources/pictures/f1-manager/tracks/bahrain-outdoor.webp", scene: "night" },
     ] },
     { date: "01.12.2026", isoDate: "2026-12-01", races: [
-      { location: "Imola", scene: "green" },
-      { location: "Monza", scene: "city", special: "Sprint" },
+      { location: "Imola", country: "Italien", flagImage: "/resources/pictures/f1-manager/flags/it.webp", image: "/resources/pictures/f1-manager/tracks/imola.webp", scene: "green" },
+      { location: "Monza", country: "Italien", flagImage: "/resources/pictures/f1-manager/flags/it.webp", image: "/resources/pictures/f1-manager/tracks/monza.webp", scene: "city", special: "Sprint" },
     ] },
     { date: "08.12.2026", isoDate: "2026-12-08", races: [
-      { location: "Texas", scene: "desert" },
-      { location: "Mexiko", scene: "green" },
+      { location: "Texas", country: "USA", flagImage: "/resources/pictures/f1-manager/flags/us.webp", image: "/resources/pictures/f1-manager/tracks/texas.webp", scene: "desert" },
+      { location: "Mexiko", country: "Mexiko", flagImage: "/resources/pictures/f1-manager/flags/mx.webp", image: "/resources/pictures/f1-manager/tracks/mexiko.webp", scene: "green" },
     ] },
     { date: "15.12.2026", isoDate: "2026-12-15", races: [
-      { location: "Kalinago Circuit", scene: "sunset" },
-      { location: "Abu Dhabi", scene: "night", special: "Sprint" },
+      { location: "Kalinago Circuit", country: "Dominica", flagImage: "/resources/pictures/f1-manager/flags/dm.webp", image: "/resources/pictures/f1-manager/tracks/kalinago.webp", scene: "sunset" },
+      { location: "Abu Dhabi", country: "Vereinigte Arabische Emirate", flagImage: "/resources/pictures/f1-manager/flags/ae.webp", image: "/resources/pictures/f1-manager/tracks/abu-dhabi.webp", scene: "night", special: "Sprint" },
     ] },
     { date: "22.12.2026", isoDate: "2026-12-22", races: [
-      { location: "Frankreich", scene: "green" },
-      { location: "Brasilien", scene: "finale", special: "Doppelte Punkte" },
+      { location: "Frankreich", country: "Frankreich", flagImage: "/resources/pictures/f1-manager/flags/fr.webp", image: "/resources/pictures/f1-manager/tracks/frankreich.webp", scene: "green" },
+      { location: "Brasilien", country: "Brasilien", flagImage: "/resources/pictures/f1-manager/flags/br.webp", image: "/resources/pictures/f1-manager/tracks/brasilien.webp", scene: "finale", special: "Doppelte Punkte" },
     ] },
   ];
 
@@ -101,17 +101,23 @@
     const cards = events.flatMap((event, eventIndex) => event.races.map((race, raceIndex) => {
       const card = element("article", "manager-race-card manager-race-card--" + race.scene);
       const scene = element("div", "manager-race-scene");
+      const photo = element("img", "manager-race-photo");
+      photo.src = race.image;
+      photo.alt = "";
+      photo.loading = "lazy";
+      scene.append(photo);
       scene.setAttribute("aria-hidden", "true");
 
       const number = element("span", "manager-race-number", String(eventIndex * 2 + raceIndex + 1));
-      const flag = element("span", "manager-race-flag", race.flag);
-      flag.setAttribute("aria-hidden", "true");
+      const flagPhoto = element("img", "manager-race-flag manager-race-flag-image");
+      flagPhoto.src = race.flagImage;
+      flagPhoto.alt = race.country;
 
       const date = element("time", "manager-race-date", event.date.slice(0, 5).replace(/^0/, ""));
       date.dateTime = event.isoDate;
 
       const name = element("h3", "manager-race-name", race.location);
-      card.append(scene, number, flag, date, name);
+      card.append(scene, number, flagPhoto, date, name);
 
       if (race.special === "Sprint") {
         card.append(element("span", "manager-race-sprint", "SPRINT"));

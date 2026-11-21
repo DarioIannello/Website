@@ -2,6 +2,7 @@
 html.christmas-on {
   --christmas-gold: #efd18f;
   --christmas-red: #bd4755;
+  --christmas-strip-surface: #18352f;
   --christmas-green: #3f846b;
 }
 html.christmas-on body {
@@ -113,3 +114,10 @@ html.christmas-on .winter-promo .winter-promo-title { font-weight: 800; text-wra
 
 /* Hide the winter paddock promotion ribbon on every page; keep festive nav lights. */
 .christmas-ribbon { display: none !important; }
+
+html.christmas-on .homepage .slider-container {
+  background: var(--christmas-strip-surface);
+}
+html.christmas-on .homepage .slider-track {
+  border-color: var(--christmas-gold) !important;
+}
