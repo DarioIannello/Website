@@ -184,12 +184,11 @@ html.christmas-on .christmas-snow { opacity: .45; }
 .features .feature-item .lmu-broadcast-icon { width: 2.5rem; height: 2.5rem; }
 html:has(main.homepage) { scroll-behavior: auto; }
 .home-opening-image {
-  display: block;
   width: 100%;
-  height: calc(100vh - var(--home-header-height, 84px));
-  height: calc(100svh - var(--home-header-height, 84px));
+  height: 100%;
+  size: cover;
   object-fit: cover;
-  object-position: 50% 50%;
+  object-position: center top;
 }
 @media (max-aspect-ratio: 1/1) {
   .home-opening-image { object-position: 15% center; }
