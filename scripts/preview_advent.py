@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Isolated developer-only date simulation; no override is shipped in site JS.
+"""Simulate individual dates with an isolated developer browser clock.
 
 Start scripts/serve.py, then run with --date 2026-12-18 --headed to explore.
+Set ADVENT_UNLOCK_ALL = false to inspect the daily date gates.
 Only localhost URLs are accepted. Progress is isolated from normal browsing.
 """
 import argparse

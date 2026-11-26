@@ -4,6 +4,7 @@
   const grid=document.getElementById("advent-grid"),store=window.KRLHunt,ui=window.KRLAdventUI;
   if(!grid||!store||!ui||!window.KRLAdventPuzzles)return;
   const year=store.year,storageKey=`krl:advent:${year}:opened`;
+  const demo=window.KRL_CONFIG.adventUnlockAll===true;
   const status=document.getElementById("advent-status"),progress=document.getElementById("advent-progress");
   const dialog=document.getElementById("advent-dialog"),title=document.getElementById("advent-dialog-title");
   const content=document.getElementById("advent-question"),date=document.getElementById("advent-dialog-date");
@@ -11,7 +12,7 @@
   try{opened=window.KRLAdvent.readOpened(localStorage.getItem(storageKey));}catch{/* Optional. */}
   document.querySelectorAll("[data-advent-year]").forEach(el=>el.textContent=String(year));
   const note=document.getElementById("advent-unlock-note");
-  if(note)note.textContent="Ab Mitternacht deutscher Zeit öffnet sich täglich ein Türchen. Die Suche läuft bis einschließlich 24. Dezember; deine Funde bleiben danach erhalten.";
+  if(note)note.textContent=demo?"Demo-Modus: Alle Türchen und Fundstücke sind zum Ausprobieren verfügbar.":"Ab Mitternacht deutscher Zeit öffnet sich täglich ein Türchen. Die Suche läuft bis einschließlich 24. Dezember; deine Funde bleiben danach erhalten.";
   function clearContent(){cleanup();cleanup=()=>{};content.replaceChildren();}
   async function showQuestion(day) {
     if(day>store.state().unlocked)return;
@@ -63,7 +64,7 @@
     progress.textContent=`${state.unlocked} von 24 verfügbar · ${[...opened].filter(day=>day<=state.unlocked).length} geöffnet`;
     if(stamp!==state.stamp) {
       stamp=state.stamp;
-      status.textContent=state.unlocked===0?`Am 1. Dezember ${year} geht es los.`:state.unlocked===24?"Alle 24 Türchen sind verfügbar. Deine Funde bleiben in deinem Inventar.":`Heute ist der ${state.day}. Dezember. Türchen 1 bis ${state.unlocked} warten auf dich.`;
+      status.textContent=demo?"Demo-Modus: Alle 24 Türchen sind freigeschaltet.":state.unlocked===0?`Am 1. Dezember ${year} geht es los.`:state.unlocked===24?"Alle 24 Türchen sind verfügbar. Deine Funde bleiben in deinem Inventar.":`Heute ist der ${state.day}. Dezember. Türchen 1 bis ${state.unlocked} warten auf dich.`;
     }
     if(dialog.open&&currentDay>state.unlocked)dialog.close();
   }

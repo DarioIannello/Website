@@ -14,8 +14,25 @@ test('hunt ends precisely at Berlin midnight after December 24',()=>{
  assert.equal(huntActive(calendarState(new Date('2026-12-24T23:00:00Z'),2026),2026),false);
  assert.equal(huntActive(calendarState(new Date('2027-12-03T12:00:00Z'),2026),2026),false);
 });
-test('production has no unlock-all override, even if an extra argument is supplied',()=>{
- assert.equal(calendarState(new Date('2026-11-30T12:00:00Z'),2026,'Europe/Berlin',true).unlocked,0);
+test('demo mode opens all 24 doors before, during and after Advent',()=>{
+ for(const iso of ['2025-12-24T12:00:00Z','2026-11-30T12:00:00Z','2026-12-10T12:00:00Z','2027-01-01T12:00:00Z'])
+  assert.equal(calendarState(new Date(iso),2026,'Europe/Berlin',true).unlocked,24);
+});
+test('disabling demo mode restores daily Berlin release dates',()=>{
+ for(const [iso,expected] of [['2026-11-30T12:00:00Z',0],['2026-12-10T12:00:00Z',10]])
+  assert.equal(calendarState(new Date(iso),2026,'Europe/Berlin',false).unlocked,expected);
+});
+test('demo permits collecting clues outside Advent only when explicitly enabled',()=>{
+ for(const iso of ['2026-11-30T12:00:00Z','2026-12-25T12:00:00Z','2027-12-03T12:00:00Z']){
+  const state=calendarState(new Date(iso),2026);
+  assert.equal(huntActive(state,2026,false),false);
+  assert.equal(huntActive(state,2026,true),true);
+ }
+});
+test('demo requires the boolean true, not a truthy configuration string',()=>{
+ const now=new Date('2026-11-30T12:00:00Z');
+ assert.equal(calendarState(now,2026,'Europe/Berlin','true').unlocked,0);
+ assert.equal(huntActive(calendarState(now,2026),2026,'true'),false);
 });
 test('invalid years fail explicitly',()=>assert.throws(()=>calendarState(new Date(),NaN),RangeError));
 test('opened UI state sanitizes malformed storage',()=>{
@@ -68,9 +85,9 @@ test('item payloads do not contain location or solution fields',()=>{
   for(const key of ['route','anchor','solution','answer','correctOrder'])assert.equal(key in entry,false);
  }
 });
-test('developer simulation is not referenced by product scripts',()=>{
+test('external date simulation and URL date overrides are not referenced by product scripts',()=>{
  for(const file of fs.readdirSync(path.join(__dirname,'../js')).filter(f=>f.endsWith('.js'))){
   const source=fs.readFileSync(path.join(__dirname,'../js',file),'utf8');
-  assert.doesNotMatch(source,/adventUnlockAll|ADVENT_UNLOCK_ALL|preview_advent|__dev|[?&]date=/);
+  assert.doesNotMatch(source,/preview_advent|__dev|[?&]date=/);
  }
 });

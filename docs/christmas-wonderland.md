@@ -11,6 +11,7 @@ In [`js/site-config.js`](../js/site-config.js) stehen die zentralen Werte:
 ```js
 const CHRISTMAS_ENABLED = true;
 const ADVENT_YEAR = 2026;
+const ADVENT_UNLOCK_ALL = false; // true = Demo; false = tägliche Freischaltung
 ```
 
 Die Zeitzone des Adventskalenders ist `Europe/Berlin`. Der Schalter setzt vor
@@ -18,6 +19,11 @@ dem ersten Paint die Klasse `christmas-on`; `false` unterdrückt saisonale Effek
 Werbung und neue Suchobjekte. Die direkte Kalenderroute und bereits gesammelte
 Hinweise bleiben lesbar. Nach einer Änderung ggf. den Asset-Cache des Hosts
 aktualisieren.
+
+`ADVENT_UNLOCK_ALL = true` gibt alle 24 Türchen sofort frei. Bei aktivem
+Weihnachtsmodus sind dann auch alle 19 Fundobjekte außerhalb des Advents
+auffindbar. Für den normalen Adventsbetrieb `false` verwenden und nach Änderungen
+die Seite neu laden. Der Demo-Modus wird im Kalender kenntlich gemacht.
 
 Die aktuelle Darstellung verwendet die vorhandenen KRL-Farben und die darüber
 geladene Gestaltung aus `css/paddock.css`. Originale KRL-Logos erhalten keine
@@ -37,11 +43,11 @@ Der Exporter erzeugt daraus die einzelnen öffentlichen Tagesdateien. Bei leerem
 Link ist „Antwort einreichen“ deaktiviert. Auf der Website werden keine Antworten
 abgegeben oder bewertet.
 
-Der frühere globale Formularlink und die frühere Entsperrungsoption entfallen.
+Der frühere globale Formularlink entfällt.
 Einzelheiten zum Eintragen echter Google-Forms-Links stehen in der neuen
 Dokumentation. `data/advent-questions.js` enthält nur den neutralen Startindex.
 
-Freigeschaltet wird jeweils ab 00:00 Uhr des zugehörigen Berliner Dezembertags
+Bei `ADVENT_UNLOCK_ALL = false` wird jeweils ab 00:00 Uhr des zugehörigen Berliner Dezembertags
 2026. Gesammelte Hinweise und freigegebene Fragen bleiben auch nach Weihnachten
 einsehbar. Neue Funde sind nur bis einschließlich 24.12.2026 möglich. Lokaler
 Speicher hält IDs und die selbst gewählte Strategie-Reihenfolge, keine Antworten.

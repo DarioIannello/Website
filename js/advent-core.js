@@ -5,15 +5,15 @@
   else root.KRLAdvent = api;
 })(globalThis, () => {
   "use strict";
-  function calendarState(now, year, timeZone = "Europe/Berlin") {
+  function calendarState(now, year, timeZone = "Europe/Berlin", unlockAll = false) {
     if (!Number.isInteger(year) || year < 2000 || year > 9999) throw new RangeError("Invalid advent year");
     const parts = new Intl.DateTimeFormat("en-GB", {timeZone, year:"numeric", month:"2-digit", day:"2-digit"}).formatToParts(now);
     const get = name => Number(parts.find(part => part.type === name).value);
     const currentYear=get("year"), month=get("month"), day=get("day");
-    const unlocked = currentYear > year ? 24 : currentYear < year || month < 12 ? 0 : Math.min(day,24);
+    const unlocked = unlockAll === true ? 24 : currentYear > year ? 24 : currentYear < year || month < 12 ? 0 : Math.min(day,24);
     return Object.freeze({unlocked,year:currentYear,month,day,stamp:currentYear+"-"+month+"-"+day});
   }
-  function huntActive(state, year) { return state.year === year && state.month === 12 && state.day <= 24; }
+  function huntActive(state, year, unlockAll = false) { return unlockAll === true || (state.year === year && state.month === 12 && state.day <= 24); }
   function readOpened(raw) {
     try { const a=JSON.parse(raw); return new Set(Array.isArray(a) ? a.filter(d=>Number.isInteger(d)&&d>=1&&d<=24) : []); }
     catch { return new Set(); }
