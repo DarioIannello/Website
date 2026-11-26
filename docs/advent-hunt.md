@@ -71,7 +71,19 @@ in der privaten Dokumentation. Keine zusätzlichen Versteckseiten werden erzeugt
 
 ## Freigabe und Speicherung
 
-Die Freigabe verwendet immer **Europe/Berlin**, unabhängig von der Browserzeitzone.
+In `js/site-config.js` steuert ein Boolean den Demo-Modus:
+
+```js
+const ADVENT_UNLOCK_ALL = false; // false = täglich; true = alles zum Testen freigeben
+```
+
+Mit `true` lassen sich alle 24 Türchen sofort öffnen. Bei aktivem Weihnachtsmodus
+sind auch alle 19 Fundobjekte unabhängig vom Datum auffindbar; sie werden nicht
+automatisch gesammelt. Der Kalender zeigt „Demo-Modus“. Nach dem Ändern der Datei
+die Seite neu laden; vor dem regulären Adventsbetrieb wieder `false` setzen.
+Eine Datumsänderung oder ein erneuter Datenexport ist dafür nicht erforderlich.
+
+Mit `false` verwendet die Freigabe **Europe/Berlin**, unabhängig von der Browserzeitzone.
 Türchen und zugehörige Fundstücke werden ab 00:00 Uhr ihres Dezembertags 2026
 verfügbar. Die Suche endet am 25.12.2026 um 00:00 Uhr. Bereits freigeschaltete
 Fragen und gesammelte Hinweise bleiben lesbar. Die Uhr wird minutenbündig, beim
@@ -99,8 +111,8 @@ sie entschlüsseln keine Nachricht und prüfen keine Antwort.
 
 Das Repository liefert HTML/CSS/JavaScript und statische Dateien aus; es besitzt
 keine Serverfunktion, Serveruhr oder vorhandene Sitzungs-/Benutzerverwaltung.
-Deshalb ist die Datumsprüfung eine Bedienfunktion, kein Geheimnisschutz. Der
-Browser lädt keine zukünftigen Fragen vor und fordert Gegenstandsinhalte nur
+Deshalb ist die Datumsprüfung eine Bedienfunktion, kein Geheimnisschutz. Im
+regulären Datumsmodus lädt der Browser keine zukünftigen Fragen vor und fordert Gegenstandsinhalte nur
 bei aktiver Suche auf der betreffenden Seite oder nach einem gespeicherten Fund
 an. Der Startindex enthält keine Inhalte und keine komplette Fundortliste.
 Jede besuchte Suchseite lädt nur ihre eigene Platzierungsdatei.
@@ -133,7 +145,8 @@ python3 scripts/serve.py --port 3000
 ```
 
 Die Datumssimulation läuft ausschließlich in einem extern gesteuerten,
-isolierten Entwicklungsbrowser:
+isolierten Entwicklungsbrowser. Dafür `ADVENT_UNLOCK_ALL = false` verwenden,
+damit die einzelnen Tagesfreigaben sichtbar werden:
 
 ```sh
 python3 scripts/preview_advent.py --date 2026-12-18 --headed
@@ -142,7 +155,8 @@ python3 scripts/preview_advent.py --date 2026-12-18 --headed
 Ohne `--headed` schreibt das Tool einen Screenshot nach `/tmp/krl-advent-preview.png`.
 Erlaubt sind nur lokale URLs und der Zeitraum 01.–24.12.2026. Es setzt weder
 Produktkonfiguration noch echte Browserdaten. Produktseiten laden dieses Tool
-nicht; es gibt keinen produktiven Datumsschalter oder URL-Parameter zum Entsperren.
+nicht. Der oben beschriebene Demo-Boolean ist ein eigener Konfigurationsschalter;
+einen URL-Parameter zum Entsperren gibt es nicht.
 Python Playwright und Chromium sind reine Entwicklungswerkzeuge.
 
 ```sh

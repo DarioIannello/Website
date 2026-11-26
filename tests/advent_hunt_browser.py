@@ -40,10 +40,15 @@ def run_checks(browser, base, artifacts):
     catalog_text = (ROOT / "data/advent-questions.js").read_text()
     assert "question\":" not in catalog_text and '"route"' not in catalog_text
 
-    def context(iso="2026-12-24T12:00:00+00:00", **kwargs):
+    def context(iso="2026-12-24T12:00:00+00:00", unlock_all=False, **kwargs):
         ctx = browser.new_context(viewport={"width": 375, "height": 900}, has_touch=True,
                                   reduced_motion="reduce", timezone_id="America/Los_Angeles", **kwargs)
         ctx.clock.install(time=datetime.fromisoformat(iso))
+        if unlock_all:
+            config=(ROOT / "js/site-config.js").read_text()
+            ctx.route("**/js/site-config.js",lambda route:route.fulfill(
+                body=config.replace("const ADVENT_UNLOCK_ALL = false;","const ADVENT_UNLOCK_ALL = true;"),
+                content_type="text/javascript"))
         return ctx
 
     def page_for(ctx):
@@ -81,6 +86,24 @@ def run_checks(browser, base, artifacts):
         assert page.locator("[data-hunt-item]").count() == active_root
         ctx.close();cases.append("date " + iso)
     print("DATES: door gates, content requests, inventory and December 24 expiry", flush=True)
+
+    for iso in ("2026-11-30T12:00:00+00:00","2027-01-01T12:00:00+00:00"):
+        ctx=context(iso,unlock_all=True);page=page_for(ctx)
+        page.goto(base + "/weihnachtskalender",wait_until="networkidle")
+        assert page.locator('.advent-door[aria-disabled="false"]').count()==24
+        assert page.locator(".inventory-card").count()==19
+        assert "Demo-Modus" in page.locator("#advent-status").inner_text()
+        page.locator('[data-day="24"]').click();page.locator(".advent-question-text").wait_for()
+        assert page.locator("#advent-dialog-title").inner_text()=="Das große Weihnachtsfinale"
+        route,definitions=next(iter(placements.items()));item_id=definitions[0]["id"]
+        page.goto(base + route,wait_until="networkidle")
+        assert page.locator("[data-hunt-item]").count()==len(definitions)
+        page.locator(f'[data-hunt-item="{item_id}"] button').click()
+        page.locator("#hunt-detail-dialog").wait_for(state="visible")
+        page.goto(base + "/weihnachtskalender",wait_until="networkidle")
+        assert page.locator(".inventory-card.is-known").count()==1
+        ctx.close()
+    cases.append("config demo toggle opens doors and permits persistent finds outside Advent")
 
     ctx=context();page=page_for(ctx)
     page.goto(base + "/weihnachtskalender", wait_until="networkidle")
@@ -274,7 +297,7 @@ def main():
         browser=p.chromium.launch(**options)
         report=run_checks(browser,args.base_url,args.artifacts)
         browser.close()
-        check_browser_restart(p,launch,args.base_url)
+        check_browser_restart(p,options,args.base_url)
         report["cases"].append("real browser shutdown and profile-based return visit")
         (args.artifacts / "hunt-report.json").write_text(json.dumps(report,indent=2))
     print(json.dumps({"cases":len(report["cases"]),"objects":report["objects_collected"],"layouts":report["layout_checks"],"errors":0}))

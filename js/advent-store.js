@@ -10,9 +10,9 @@
   const read=key=>{try{return localStorage.getItem(key);}catch{return null;}};
   const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
   let found=core.readFound(read(inventoryKey),catalog.items), timer, previous="";
-  const state=()=>core.calendarState(new Date(),year,zone);
+  const state=()=>core.calendarState(new Date(),year,zone,config.adventUnlockAll);
   const available=()=>catalog.items.filter(i=>i.day<=state().unlocked);
-  const active=()=>config.christmasEnabled&&core.huntActive(state(),year);
+  const active=()=>config.christmasEnabled&&core.huntActive(state(),year,config.adventUnlockAll);
   const emit=reason=>events.dispatchEvent(new CustomEvent("change",{detail:{reason}}));
   const isFound=id=>items.has(id)&&items.get(id).day<=state().unlocked&&found.has(id);
   function json(path) {

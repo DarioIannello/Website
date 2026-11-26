@@ -5,13 +5,14 @@ const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../js/site-config.js'), 'utf8');
 
-function configure(enabled, withDocument = true) {
+function configure(enabled, withDocument = true, unlockAll = false) {
   const classes = new Set();
   const context = { document: withDocument ? { documentElement: {
     classList: { add: name => classes.add(name) },
   } } : undefined };
   vm.runInNewContext(source.replace('const CHRISTMAS_ENABLED = true;',
-    'const CHRISTMAS_ENABLED = ' + enabled + ';'), context);
+    'const CHRISTMAS_ENABLED = ' + enabled + ';').replace('const ADVENT_UNLOCK_ALL = false;',
+    'const ADVENT_UNLOCK_ALL = ' + unlockAll + ';'), context);
   return { classes, config: context.KRL_CONFIG };
 }
 test('enabled: the central config marks the page seasonal before paint', () => {
@@ -20,8 +21,11 @@ test('enabled: the central config marks the page seasonal before paint', () => {
   assert.equal(config.christmasEnabled, true);
   assert.equal(config.adventYear, 2026);
   assert.equal(config.adventTimeZone, 'Europe/Berlin');
-  assert.equal('adventUnlockAll' in config, false);
+  assert.equal(config.adventUnlockAll, false);
   assert.equal('adventAnswerFormUrl' in config, false);
+});
+test('the central demo boolean can explicitly unlock the Advent calendar', () => {
+  assert.equal(configure(true, true, true).config.adventUnlockAll, true);
 });
 test('disabled: only the non-seasonal JS capability class remains', () => {
   const { classes, config } = configure(false);
