@@ -1,0 +1,12 @@
+{
+  "id": "d05",
+  "day": 5,
+  "unlockDate": "2026-12-05",
+  "title": "Der Dauerbrenner",
+  "question": "Welcher Fahrer ist statistisch gesehen der zuverlässigste Fahrer?",
+  "type": "question",
+  "hints": [],
+  "formUrl": "",
+  "itemIds": [],
+  "design": "telemetry"
+}

@@ -39,7 +39,10 @@
   }
 }
   </script>
-</head>
+    <!-- KRL hunt styles -->
+    <link rel="stylesheet" href="/css/advent-hunt.css" />
+    <!-- /KRL hunt styles -->
+  </head>
 <body>
     <header>
       <nav class="navbar" aria-label="Hauptnavigation">
@@ -160,10 +163,18 @@
         <noscript><p>Bitte aktiviere JavaScript, um die Türchen zu öffnen.</p></noscript>
         <p class="advent-footnote" id="advent-unlock-note">Bereits verfügbare Türchen bleiben offen – auch nach Weihnachten.</p>
       </section>
+      <section class="hunt-inventory" id="weihnachtsinventar" aria-labelledby="inventory-title">
+        <div class="inventory-heading"><div><span class="eyebrow">Deine persönliche Sammlung</span><h2 id="inventory-title" tabindex="-1">Dein Weihnachtsinventar</h2></div>
+          <label class="inventory-filter">Gegenstände anzeigen<select id="inventory-filter"><option value="all">Alle verfügbaren</option><option value="found">Gefundene</option><option value="missing">Noch nicht gefundene</option></select></label>
+        </div>
+        <div id="inventory-status" aria-live="polite"></div>
+        <p class="hunt-small">19 Fundstücke warten auf der KRL-Webseite. Deine Funde merkt sich dieser Browser, auch nach Weihnachten. Antworten werden hier weder gespeichert noch bewertet.</p>
+        <div id="inventory-groups"></div>
+      </section>
       <section class="advent-explainer" aria-label="Gut zu wissen">
-        <article><h2>24 Türchen, 24 Fragen</h2><p>Hinter jedem Türchen wartet eine Frage aus unserer KRL-Community.</p></article>
+        <article><h2>24 Türchen, 24 Fragen</h2><p>Motorsport, KRL-Geschichte und versteckte Hinweise: Entdecke jeden Tag eine andere Akte.</p></article>
         <article><h2>Dein Dezember, dein Tempo</h2><p>Du hast einen Tag verpasst? Kein Problem. Alle freigeschalteten Türchen kannst du jederzeit wieder ansehen. Dieser Browser merkt sich deine geöffneten Türen.</p></article>
-        <article><h2>Antworten separat abgeben</h2><p>Die Fragen stehen hier. Deine Antwort kannst du über ein externes Formular abgeben, sobald es verlinkt ist. Auf der KRL-Webseite werden keine Antworten gespeichert.</p></article>
+        <article><h2>Antworten separat abgeben</h2><p>Jedes Türchen hat sein eigenes Google-Formular. Sobald es hinterlegt ist, öffnet „Antwort einreichen“ das Formular in einem neuen Tab.</p></article>
       </section>
       <dialog id="advent-dialog" class="advent-dialog" aria-labelledby="advent-dialog-title" aria-describedby="advent-dialog-date">
         <button type="button" class="advent-close" aria-label="Türchen schließen">×</button>
@@ -218,9 +229,15 @@
     </footer>
     <script src="/js/modern.js" defer></script>
     <script src="/js/christmas.js" defer></script>
+    <!-- KRL hunt scripts -->
     <script src="/js/advent-core.js" defer></script>
     <script src="/data/advent-questions.js" defer></script>
+    <script src="/js/advent-store.js" defer></script>
+    <script src="/js/advent-ui.js" defer></script>
+    <script src="/js/advent-hunt.js" defer></script>
+    <script src="/js/advent-puzzles.js" defer></script>
     <script src="/js/advent-calendar.js" defer></script>
-</body>
+    <!-- /KRL hunt scripts -->
+  </body>
 </html>
 

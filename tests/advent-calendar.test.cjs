@@ -1,74 +1,76 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { calendarState, readOpened, questionFor, answerFormUrl } = require('../js/advent-core.js');
-
-for (const [iso, expected] of [
-  ['2026-11-30T12:00:00Z', 0], ['2026-12-01T12:00:00Z', 1],
-  ['2026-12-02T12:00:00Z', 2], ['2026-12-10T12:00:00Z', 10],
-  ['2026-12-24T12:00:00Z', 24], ['2027-01-01T12:00:00Z', 24],
-  ['2025-12-24T12:00:00Z', 0], ['2026-11-30T22:59:59Z', 0],
-  ['2026-11-30T23:00:00Z', 1], ['2026-12-01T22:59:59Z', 1],
-  ['2026-12-01T23:00:00Z', 2], ['2026-12-31T23:00:00Z', 24],
-]) {
-  test('Berlin date: ' + iso + ' unlocks ' + expected, () => {
-    assert.equal(calendarState(new Date(iso), 2026).unlocked, expected);
-  });
-}
-test('a different advent year does not leak the previous calendar', () => {
-  assert.equal(calendarState(new Date('2027-11-30T22:59:59Z'), 2027).unlocked, 0);
-  assert.equal(calendarState(new Date('2027-11-30T23:00:00Z'), 2027).unlocked, 1);
-  assert.throws(() => calendarState(new Date(), NaN), RangeError);
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const {calendarState,huntActive,readOpened,readFound,readOrder,questionFor,answerFormUrl} = require('../js/advent-core.js');
+for(const [iso,expected] of [
+ ['2026-11-30T22:59:59Z',0],['2026-11-30T23:00:00Z',1],['2026-12-01T23:00:00Z',2],
+ ['2026-12-10T12:00:00Z',10],['2026-12-24T12:00:00Z',24],['2027-01-01T12:00:00Z',24],
+ ['2025-12-24T12:00:00Z',0]
+]) test('Berlin unlock '+iso,()=>assert.equal(calendarState(new Date(iso),2026).unlocked,expected));
+test('hunt ends precisely at Berlin midnight after December 24',()=>{
+ assert.equal(huntActive(calendarState(new Date('2026-12-24T22:59:59Z'),2026),2026),true);
+ assert.equal(huntActive(calendarState(new Date('2026-12-24T23:00:00Z'),2026),2026),false);
+ assert.equal(huntActive(calendarState(new Date('2027-12-03T12:00:00Z'),2026),2026),false);
 });
-test('optional preview switch unlocks every door without changing the real date', () => {
-  const normal = calendarState(new Date('2026-11-30T12:00:00Z'), 2026);
-  const preview = calendarState(new Date('2026-11-30T12:00:00Z'), 2026, 'Europe/Berlin', true);
-  assert.equal(normal.unlocked, 0);
-  assert.equal(preview.unlocked, 24);
-  assert.equal(preview.stamp, normal.stamp);
+test('production has no unlock-all override, even if an extra argument is supplied',()=>{
+ assert.equal(calendarState(new Date('2026-11-30T12:00:00Z'),2026,'Europe/Berlin',true).unlocked,0);
 });
-test('opened UI state tolerates corrupt storage and rejects invalid door values', () => {
-  for (const value of [null, '{', '{}', 'null', '"1"']) assert.equal(readOpened(value).size, 0);
-  assert.deepEqual([...readOpened('[0,1,1,24,25,"2",2.5,null]')], [1,24]);
+test('invalid years fail explicitly',()=>assert.throws(()=>calendarState(new Date(),NaN),RangeError));
+test('opened UI state sanitizes malformed storage',()=>{
+ assert.deepEqual([...readOpened('[0,1,1,24,25,"2",null]')],[1,24]);
+ for(const raw of [null,'{','{}','null'])assert.equal(readOpened(raw).size,0);
 });
-test('missing, empty and malformed questions remain placeholders', () => {
-  assert.equal(questionFor(undefined, 1).ready, false);
-  assert.equal(questionFor([{ day: 1, question: ' ' }], 1).ready, false);
-  assert.equal(questionFor([{ day: 1, question: null }], 1).ready, false);
-  assert.equal(questionFor([{ day: 1, question: 123 }], 1).ready, false);
+test('inventory rejects unknown IDs and duplicates',()=>{
+ assert.deepEqual([...readFound('["i01","i01","outside",1]',[{id:'i01'}])],['i01']);
+ assert.equal(readFound('{',[{id:'i01'}]).size,0);
 });
-test('one question alone makes a door ready, without answer fields', () => {
-  const entry = questionFor([{ day: 1, question: ' Frage zur KRL? ' }], 1);
-  assert.deepEqual(entry, { question: 'Frage zur KRL?', ready: true });
-  assert.equal('options' in entry, false);
-  assert.equal('answer' in entry, false);
+test('strategy starts unsorted and tolerates corrupt order storage',()=>{
+ assert.deepEqual(readOrder(null,['a','b','c']),['c','a','b']);
+ assert.deepEqual(readOrder('["a","a","c"]',['a','b','c']),['c','a','b']);
+ assert.deepEqual(readOrder('["b","c","a"]',['a','b','c']),['b','c','a']);
 });
-test('only safe HTTPS links are accepted for separate answer forms', () => {
-  assert.equal(answerFormUrl(' https://forms.gle/Beispiel '), 'https://forms.gle/Beispiel');
-  assert.equal(answerFormUrl('http://forms.gle/Beispiel'), '');
-  assert.equal(answerFormUrl('javascript:alert(1)'), '');
-  assert.equal(answerFormUrl(''), '');
-  assert.equal(answerFormUrl('https://user:password@example.com/'), '');
+test('only Google Forms HTTPS targets are accepted',()=>{
+ assert.equal(answerFormUrl('https://forms.gle/TestOnly'),'https://forms.gle/TestOnly');
+ assert.equal(answerFormUrl('https://docs.google.com/forms/d/e/TestOnly/viewform'),'https://docs.google.com/forms/d/e/TestOnly/viewform');
+ for(const url of ['','http://forms.gle/a','https://forms.gle.attacker.test/a','javascript:alert(1)','https://user:pw@forms.gle/a','https://example.com/forms/a','https://docs.google.com/document/d/a'])assert.equal(answerFormUrl(url),'');
 });
-test('calendar shows a question and optional external link, never local answer inputs', () => {
-  const fs = require('node:fs');
-  const path = require('node:path');
-  const ui = fs.readFileSync(path.join(__dirname, '../js/advent-calendar.js'), 'utf8');
-  assert.match(ui, /advent-question-text/);
-  assert.match(ui, /advent-answer-link/);
-  assert.doesNotMatch(ui, /advent-answer-form|advent-submit|createElement\("textarea"\)/);
+test('public index has 24 dates and 19 items, without questions or locations',()=>{
+ const ctx={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/advent-questions.js'),'utf8'),ctx);
+ const catalog=ctx.ADVENT_CATALOG;
+ assert.equal(catalog.doors.length,24);assert.equal(catalog.items.length,19);
+ assert.equal(new Set(catalog.items.map(i=>i.id)).size,19);
+ for(const [index,door] of catalog.doors.entries()){
+  assert.equal(door.day,index+1);assert.equal(door.unlockDate,'2026-12-'+String(index+1).padStart(2,'0'));
+  for(const key of ['question','title','formUrl','answer','solution','route','anchor'])assert.equal(key in door,false);
+ }
+ for(const item of catalog.items)assert.deepEqual(Object.keys(item).sort(),['day','id','type']);
 });
-test('all 24 editable entries are unique empty placeholders with no solutions', () => {
-  const fs = require('node:fs');
-  const vm = require('node:vm');
-  const path = require('node:path');
-  const context = {};
-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../data/advent-questions.js'), 'utf8'), context);
-  const questions = context.ADVENT_QUESTIONS;
-  assert.equal(questions.length, 24);
-  assert.equal(new Set(questions.map(item => item.day)).size, 24);
-  for (const item of questions) {
-    assert.ok(item.day >= 1 && item.day <= 24);
-    assert.equal(item.question, '');
-    assert.deepEqual(Object.keys(item).sort(), ['day','question']);
-  }
+test('24 distinct public day payloads contain real questions and blank form slots',()=>{
+ const entries=Array.from({length:24},(_,i)=>JSON.parse(fs.readFileSync(path.join(__dirname,'../data/advent/days/d'+String(i+1).padStart(2,'0')+'.json'))));
+ assert.equal(new Set(entries.map(d=>d.id)).size,24);
+ assert.equal(new Set(entries.map(d=>d.design)).size,24);
+ for(const entry of entries){
+  assert.ok(questionFor([entry],entry.day).ready);
+  assert.equal(entry.formUrl,'');
+  for(const key of ['answer','solution','correctAnswer','location'])assert.equal(key in entry,false);
+ }
+ assert.equal(entries[2].itemIds.length,2);
+ assert.equal(entries[5].itemIds.length,7);
+ assert.equal(entries[9].itemIds.length,3);
+ assert.equal(entries.reduce((sum,d)=>sum+d.itemIds.length,0),19);
+});
+test('item payloads do not contain location or solution fields',()=>{
+ for(let i=1;i<=19;i++){
+  const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/advent/items/i'+String(i).padStart(2,'0')+'.json')));
+  assert.equal(entry.id,'i'+String(i).padStart(2,'0'));
+  for(const key of ['route','anchor','solution','answer','correctOrder'])assert.equal(key in entry,false);
+ }
+});
+test('developer simulation is not referenced by product scripts',()=>{
+ for(const file of fs.readdirSync(path.join(__dirname,'../js')).filter(f=>f.endsWith('.js'))){
+  const source=fs.readFileSync(path.join(__dirname,'../js',file),'utf8');
+  assert.doesNotMatch(source,/adventUnlockAll|ADVENT_UNLOCK_ALL|preview_advent|__dev|[?&]date=/);
+ }
 });

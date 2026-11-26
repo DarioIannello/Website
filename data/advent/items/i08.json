@@ -1,0 +1,12 @@
+{
+  "id": "i08",
+  "day": 6,
+  "type": "ornament",
+  "content": {
+    "name": "Schoki",
+    "text": "Ein Name aus der Geschichte der KRL-Ligaleitung."
+  },
+  "illustration": "ornament",
+  "color": "#b88c70",
+  "pattern": "snow"
+}

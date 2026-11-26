@@ -1,0 +1,12 @@
+{
+  "id": "i06",
+  "day": 6,
+  "type": "ornament",
+  "content": {
+    "name": "Sunny",
+    "text": "Ein Name aus der Geschichte der KRL-Ligaleitung."
+  },
+  "illustration": "ornament",
+  "color": "#7da790",
+  "pattern": "star"
+}

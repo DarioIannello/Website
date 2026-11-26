@@ -1,0 +1,16 @@
+{
+  "id": "d15",
+  "day": 15,
+  "unlockDate": "2026-12-15",
+  "title": "Die Stimme der KRL",
+  "question": "Ohne mich würde es die KRL nicht geben.\n\nÜber 100 Rennen habe ich kommentiert.\n\nWer bin ich?",
+  "type": "hunt",
+  "hints": [
+    "Auf der KRL-Webseite haben sich Hinweise zu diesem Rätsel versteckt. Erkunde die verschiedenen Bereiche und sammle die Gegenstände."
+  ],
+  "formUrl": "",
+  "itemIds": [
+    "i15"
+  ],
+  "design": "microphone"
+}

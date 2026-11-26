@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-26",
+  "base_revision": "4afab5e268ebcc8459f9b84ee16cd1cacd1bf99b",
+  "python_unit_tests": { "passed": 31, "failed": 0 },
+  "node_unit_tests": { "passed": 26, "failed": 0 },
+  "javascript_syntax": "passed",
+  "site_layouts": { "routes": 17, "widths": [320, 375, 430, 768, 1024, 1440, 1920], "season_modes": 2, "checks": 238, "failures": 0 },
+  "hunt_browser": { "scenarios": 19, "real_objects_collected": 19, "layout_checks": 124, "javascript_errors": 0, "local_http_failures": 0 },
+  "browser_restart_with_persistent_profile": "passed",
+  "axe_core": { "version": "4.11.0", "scoped_scenarios": 15, "confirmed_violations": 0, "scope": "new inventory and opened door/item dialogs, desktop and mobile", "manual_review": "Some color-contrast checks were incomplete; screenshots were reviewed. This is not a complete WCAG certification." },
+  "private_reference_and_rulebook_checks": "passed; results and references retained outside the published checkout",
+  "development_date_preview": "2026-12-18 screenshot created with external Playwright clock",
+  "export_privacy_idempotence_and_incremental_release": "passed",
+  "github_actions_execution": "not claimed; these are local checks"
+}

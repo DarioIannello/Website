@@ -1,0 +1,16 @@
+{
+  "id": "d20",
+  "day": 20,
+  "unlockDate": "2026-12-20",
+  "title": "Der verschlüsselte Boxenfunk",
+  "question": "Ein verschlüsseltes Boxenfunk-Snippet ist aufgetaucht.\n\nDer Schlüsselwort-Hinweis lautet:\n\n„Die Königsklasse fährt in Monza auf Höchstgeschwindigkeit – unser Codewort ist der legendäre Kurs.“\n\nWelcher Begriff wurde verschlüsselt?",
+  "type": "vigenere",
+  "hints": [
+    "Auf der KRL-Webseite haben sich Hinweise zu diesem Rätsel versteckt. Erkunde die verschiedenen Bereiche und sammle die Gegenstände."
+  ],
+  "formUrl": "",
+  "itemIds": [
+    "i17"
+  ],
+  "design": "radio"
+}

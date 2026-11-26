@@ -1,0 +1,14 @@
+{
+  "id": "d08",
+  "day": 8,
+  "unlockDate": "2026-12-08",
+  "title": "Das Geheimnis der Helmnummer",
+  "question": "Ein Wichtel trägt eine Zahl auf seinem Helm. Sie ist genau so groß wie das Geschenk, das der Schnellste im kurzen Rennen unterm Baum findet.\n\nUnd wenn der Wichtel im großen Rennen genau auf dem Platz seiner Helmzahl ankommt, bekommt er genau so viele Geschenke, wie auf seinem Helm stehen.\n\nWelche Zahl trägt er?",
+  "type": "question",
+  "hints": [
+    "Die Wertung im F1-Regelwerk kann dir beim Vergleichen helfen."
+  ],
+  "formUrl": "",
+  "itemIds": [],
+  "design": "helmet"
+}

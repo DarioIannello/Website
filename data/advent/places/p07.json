@@ -1,0 +1,9 @@
+[
+  {
+    "id": "i01",
+    "day": 3,
+    "type": "gift",
+    "anchor": ".krl-history",
+    "position": "before"
+  }
+]

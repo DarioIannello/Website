@@ -1,0 +1,283 @@
+"""Real-browser checks; artifacts and reconstructed locations stay outside site.
+
+python3 tests/advent_hunt_browser.py --base-url http://127.0.0.1:3000
+Requires the existing development installation of Python Playwright/Chromium.
+"""
+import argparse
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import tempfile
+
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+WIDTHS = (320, 375, 430, 768, 1024, 1440, 1920)
+
+
+def placement_routes():
+    routes = {"/": "index.html"}
+    for line in (ROOT / "_redirects").read_text().splitlines():
+        if line.strip() and not line.startswith("#"):
+            route, target, _ = line.split()
+            routes[route] = target.lstrip("/")
+    result = {}
+    for route, path in routes.items():
+        match = re.search(r'data-advent-place="(p\d{2})"', (ROOT / path).read_text())
+        if match:
+            result[route] = json.loads((ROOT / "data/advent/places" / (match.group(1) + ".json")).read_text())
+    return result
+
+
+def run_checks(browser, base, artifacts):
+    base = base.rstrip("/")
+    artifacts.mkdir(parents=True, exist_ok=True)
+    errors, http_failures, cases = [], [], []
+    placements = placement_routes()
+    catalog_text = (ROOT / "data/advent-questions.js").read_text()
+    assert "question\":" not in catalog_text and '"route"' not in catalog_text
+
+    def context(iso="2026-12-24T12:00:00+00:00", **kwargs):
+        ctx = browser.new_context(viewport={"width": 375, "height": 900}, has_touch=True,
+                                  reduced_motion="reduce", timezone_id="America/Los_Angeles", **kwargs)
+        ctx.clock.install(time=datetime.fromisoformat(iso))
+        return ctx
+
+    def page_for(ctx):
+        page = ctx.new_page()
+        page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("response", lambda r: http_failures.append((r.status, r.url)) if r.status >= 400 and r.url.startswith(base) else None)
+        return page
+
+    def close_item(page):
+        page.locator(".hunt-close").click()
+
+    # Date gate: no future content requests, inventory entries or object payloads.
+    for iso, unlocked, available, active_root in [
+        ("2026-11-30T22:59:59+00:00", 0, 0, 0),
+        ("2026-11-30T23:00:00+00:00", 1, 0, 0),
+        ("2026-12-03T12:00:00+00:00", 3, 2, 0),
+        ("2026-12-06T12:00:00+00:00", 6, 9, 1),
+        ("2026-12-10T12:00:00+00:00", 10, 13, 1),
+        ("2026-12-18T12:00:00+00:00", 18, 16, 2),
+        ("2026-12-24T12:00:00+00:00", 24, 19, 2),
+        ("2026-12-24T23:00:00+00:00", 24, 19, 0),
+        ("2027-01-01T12:00:00+00:00", 24, 19, 0),
+    ]:
+        ctx=context(iso);page=page_for(ctx);requests=[]
+        page.on("request", lambda r: requests.append(r.url))
+        page.goto(base + "/weihnachtskalender?date=2026-12-24", wait_until="networkidle")
+        assert page.locator(".advent-door").count() == 24
+        assert page.locator('.advent-door[aria-disabled="false"]').count() == unlocked
+        assert page.locator(".inventory-card").count() == available
+        assert not any("/data/advent/days/" in url or "/data/advent/items/" in url for url in requests)
+        if unlocked < 24:
+            page.locator(f'.advent-door[data-day="{unlocked+1}"]').click(force=True)
+            assert not page.locator("#advent-dialog").is_visible()
+        page.goto(base + "/", wait_until="networkidle")
+        assert page.locator("[data-hunt-item]").count() == active_root
+        ctx.close();cases.append("date " + iso)
+    print("DATES: door gates, content requests, inventory and December 24 expiry", flush=True)
+
+    ctx=context();page=page_for(ctx)
+    page.goto(base + "/weihnachtskalender", wait_until="networkidle")
+    for day in (6,10,18,20):
+        page.locator(f'[data-day="{day}"]').click()
+        page.locator(".advent-question-text").wait_for()
+        assert not page.locator(".puzzle-mini-item.is-known").count()
+        if day==10: assert page.locator(".strategy-sheet:disabled").count()==3
+        if day in (18,20): assert page.locator(".hunt-cipher").count()==0
+        page.keyboard.press("Escape")
+        assert page.evaluate("document.activeElement.dataset.day")==str(day)
+    cases.append("unknown contents and names remain concealed")
+
+    # Find every object through real clicks on its existing page, on a phone viewport.
+    discovered=set();layout_checks=0
+    for route,definitions in placements.items():
+        page.goto(base + route, wait_until="networkidle")
+        assert page.locator("[data-hunt-item]").count()==len(definitions)
+        for width in (320,768,1440):
+            page.set_viewport_size({"width":width,"height":900})
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1"), (route,width)
+            for entry in definitions:
+                button=page.locator(f'[data-hunt-item="{entry["id"]}"] button')
+                button.scroll_into_view_if_needed()
+                box=button.bounding_box()
+                assert box and box["width"]>=44 and box["height"]>=44 and box["x"]>=-1 and box["x"]+box["width"]<=width+1
+            layout_checks+=1
+        page.set_viewport_size({"width":375,"height":900})
+        for entry in definitions:
+            selector=f'[data-hunt-item="{entry["id"]}"] button'
+            button=page.locator(selector);button.click()
+            page.locator("#hunt-detail-dialog").wait_for(state="visible")
+            discovered.add(entry["id"])
+            count=page.evaluate("JSON.parse(localStorage.getItem('krl:advent:2026:inventory')).length")
+            assert count==len(discovered)
+            assert page.locator(".hunt-toast").is_visible()
+            close_item(page)
+            assert page.locator(selector).evaluate("el=>el===document.activeElement")
+            button.click();page.locator("#hunt-detail-dialog").wait_for(state="visible")
+            assert page.evaluate("JSON.parse(localStorage.getItem('krl:advent:2026:inventory')).length")==len(discovered)
+            close_item(page)
+    assert len(discovered)==19
+    cases.append("all 19 actual objects, mobile hit areas, deduplication and focus return")
+    print("COLLECTION: all 19 actual placements reached and collected once", flush=True)
+
+    page.goto(base + "/weihnachtskalender",wait_until="networkidle")
+    assert page.locator(".inventory-card.is-known").count()==19
+    page.locator("#inventory-filter").select_option("missing")
+    assert page.locator(".inventory-card").count()==0
+    page.locator("#inventory-filter").select_option("found")
+    page.wait_for_function("document.querySelectorAll('.inventory-card.is-known').length===19")
+    for width in WIDTHS:
+        page.set_viewport_size({"width":width,"height":1000})
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
+        layout_checks+=1
+
+    # All 24 questions map to their date and each has its own disabled form slot.
+    for day in range(1,25):
+        page.locator(f'[data-day="{day}"]').click()
+        page.locator(".advent-question-text").wait_for()
+        entry=json.loads((ROOT / f"data/advent/days/d{day:02}.json").read_text())
+        assert page.locator(".advent-question-text").inner_text().strip()==entry["question"].strip()
+        assert page.locator("#advent-dialog-title").inner_text()==entry["title"]
+        assert page.get_by_role("button",name="Antwort einreichen",exact=True).is_disabled()
+        assert page.locator("#advent-form-status").inner_text()=="Die Antwortabgabe ist noch nicht verfügbar."
+        for width in (320,768,1440):
+            page.set_viewport_size({"width":width,"height":1000})
+            assert page.locator("#advent-dialog").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),(day,width)
+            layout_checks+=1
+        if day in (1,3,6,10,18,20,24):
+            page.screenshot(path=str(artifacts / f"door-{day:02}.png"))
+        page.keyboard.press("Escape")
+    cases.append("all 24 question/date/style/form assignments and dialog widths")
+    print("QUESTIONS: all 24 contents, individual designs and disabled submission controls", flush=True)
+
+    page.locator('[data-day="10"]').click();page.locator(".strategy-sheet[draggable=true]").first.wait_for()
+    initial=page.evaluate("KRLHunt.order()")
+    # The initial arrangement must not simply follow the index's authoring order.
+    assert initial!=page.evaluate("ADVENT_CATALOG.doors.find(d=>d.day===10).itemIds")
+    first=page.locator(".strategy-sheet").first;moving=first.get_attribute("data-fragment")
+    first.focus();page.keyboard.press("ArrowLeft")
+    page.wait_for_function("id => KRLHunt.order()[2]===id",arg=moving)
+    first=page.locator(".strategy-sheet").first;moving=first.get_attribute("data-fragment");first.click()
+    page.locator(".strategy-place").nth(1).click()
+    page.wait_for_function("id => KRLHunt.order()[1]===id",arg=moving)
+    first=page.locator(".strategy-sheet").first;moving=first.get_attribute("data-fragment")
+    first.drag_to(page.locator(".strategy-slot").nth(2))
+    page.wait_for_function("id => KRLHunt.order()[2]===id",arg=moving)
+    order=page.evaluate("KRLHunt.order()")
+    page.keyboard.press("Escape");page.reload(wait_until="networkidle")
+    assert page.evaluate("KRLHunt.order()")==order
+    cases.append("strategy drag, click/touch, keyboard and persistent unsolved layout")
+
+    for day in (18,20):
+        page.locator(f'[data-day="{day}"]').click();page.locator(".puzzle-monitor .hunt-cipher").wait_for()
+        cipher_text=page.locator(".puzzle-monitor .hunt-cipher").inner_text()
+        page.locator(".cipher-help summary").click()
+        if day==18:
+            before=page.locator(".alphabet-row").nth(1).inner_text()
+            page.locator(".cipher-controls button").first.click()
+            assert page.locator(".alphabet-row").nth(1).inner_text()!=before
+        else:assert page.locator(".vigenere-table td").count()==26*26
+        assert page.locator(".puzzle-monitor .hunt-cipher").inner_text()==cipher_text
+        page.set_viewport_size({"width":320,"height":900})
+        assert page.locator("#advent-dialog").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
+        page.keyboard.press("Escape")
+    cases.append("cipher helpers never replace the encrypted packet")
+    state=ctx.storage_state();ctx.close()
+
+    # Saved finds remain inspectable after Christmas; physical objects expire.
+    ctx=context("2027-01-01T12:00:00+00:00",storage_state=state);page=page_for(ctx)
+    page.goto(base + "/weihnachtskalender",wait_until="networkidle")
+    assert page.locator(".inventory-card.is-known").count()==19
+    page.locator(".inventory-card.is-known").first.click();page.locator("#hunt-detail-dialog").wait_for(state="visible");close_item(page)
+    page.goto(base + "/",wait_until="networkidle");assert page.locator("[data-hunt-item]").count()==0
+    ctx.close();cases.append("post-Christmas inventory readback and ended collection")
+
+    ctx=context("2026-11-30T22:59:59+00:00");page=page_for(ctx)
+    page.goto(base + "/weihnachtskalender",wait_until="networkidle")
+    ctx.clock.run_for(1500)
+    assert page.locator('.advent-door[aria-disabled="false"]').count()==1
+    ctx.close()
+    ctx=context("2026-12-24T22:59:59+00:00");page=page_for(ctx)
+    page.goto(base + "/",wait_until="networkidle");assert page.locator("[data-hunt-item]").count()==2
+    ctx.clock.run_for(1500);assert page.locator("[data-hunt-item]").count()==0
+    ctx.close();cases.append("live midnight unlock and live search expiry")
+
+    # The external form is a test-only intercepted URL, never shipped as config.
+    ctx=context();entry=json.loads((ROOT / "data/advent/days/d01.json").read_text());entry["formUrl"]="https://forms.gle/TestOnly"
+    ctx.route("**/data/advent/days/d01.json",lambda route:route.fulfill(body=json.dumps(entry),content_type="application/json"))
+    ctx.route("https://forms.gle/TestOnly",lambda route:route.fulfill(body="<title>Local test form</title>",content_type="text/html"))
+    page=page_for(ctx);page.goto(base + "/weihnachtskalender",wait_until="networkidle");page.locator('[data-day="1"]').click()
+    link=page.get_by_role("link",name="Antwort einreichen",exact=True);link.wait_for()
+    assert link.get_attribute("target")=="_blank" and "noopener" in link.get_attribute("rel")
+    with page.expect_popup() as popup:link.click()
+    assert popup.value.url=="https://forms.gle/TestOnly"
+    ctx.close();cases.append("individual Google Form opens a separate tab with no app submission")
+
+    ctx=context();ctx.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled')}})")
+    page=page_for(ctx);page.goto(base + "/freitagsliga",wait_until="networkidle")
+    page.locator(".hunt-find").click();page.locator("#hunt-detail-dialog").wait_for(state="visible")
+    assert "kein dauerhaftes Speichern" in page.locator(".hunt-toast").inner_text()
+    ctx.close();cases.append("unavailable persistent storage is handled honestly")
+
+    # Native storage events keep another open page's inventory current.
+    ctx=context();watcher=page_for(ctx);collector=page_for(ctx)
+    watcher.goto(base + "/weihnachtskalender",wait_until="networkidle")
+    route,definitions=next(iter(placements.items()));item_id=definitions[0]["id"]
+    collector.goto(base + route,wait_until="networkidle")
+    collector.locator(f'[data-hunt-item="{item_id}"] button').click()
+    watcher.locator(f'[data-inventory-item="{item_id}"].is-known').wait_for()
+    assert watcher.locator(".inventory-card.is-known").count()==1
+    ctx.close();cases.append("native cross-tab storage synchronization")
+    assert not errors,errors
+    assert not http_failures,http_failures
+    print("INVENTORY / INTERACTION: persistence, all puzzle inputs, expiry and form links verified",flush=True)
+    report={"cases":cases,"objects_collected":len(discovered),"layout_checks":layout_checks,"javascript_errors":errors,"http_failures":http_failures}
+    (artifacts / "hunt-report.json").write_text(json.dumps(report,indent=2))
+    return report
+
+
+def check_browser_restart(playwright, launch, base):
+    """Use a real on-disk Chromium profile, without exporting storage_state."""
+    route,definitions=next(iter(placement_routes().items()));item_id=definitions[0]["id"]
+    with tempfile.TemporaryDirectory(prefix="krl-hunt-profile-") as profile:
+        for visit in range(2):
+            ctx=playwright.chromium.launch_persistent_context(profile,**launch)
+            ctx.clock.install(time=datetime.fromisoformat("2026-12-24T12:00:00+00:00"))
+            page=ctx.new_page()
+            if visit==0:
+                page.goto(base.rstrip("/") + route,wait_until="networkidle")
+                page.locator(f'[data-hunt-item="{item_id}"] button').click()
+                page.locator("#hunt-detail-dialog").wait_for(state="visible")
+            else:
+                page.goto(base.rstrip("/") + "/weihnachtskalender",wait_until="networkidle")
+                page.locator(f'[data-inventory-item="{item_id}"].is-known').wait_for()
+                assert page.locator(".inventory-card.is-known").count()==1
+            ctx.close()
+    print("PERSISTENCE: actual Chromium process closed and relaunched with the same profile",flush=True)
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--base-url",default="http://127.0.0.1:3000")
+    parser.add_argument("--artifacts",type=Path,default=Path("/tmp/krl-hunt-audit"))
+    args=parser.parse_args()
+    with sync_playwright() as p:
+        options={"headless":True}
+        if shutil.which("chromium"):options["executable_path"]=shutil.which("chromium")
+        if os.environ.get("HTTPS_PROXY"):options["proxy"]={"server":os.environ["HTTPS_PROXY"],"bypass":"localhost,127.0.0.1"}
+        browser=p.chromium.launch(**options)
+        report=run_checks(browser,args.base_url,args.artifacts)
+        browser.close()
+        check_browser_restart(p,launch,args.base_url)
+        report["cases"].append("real browser shutdown and profile-based return visit")
+        (args.artifacts / "hunt-report.json").write_text(json.dumps(report,indent=2))
+    print(json.dumps({"cases":len(report["cases"]),"objects":report["objects_collected"],"layouts":report["layout_checks"],"errors":0}))
+
+
+if __name__=="__main__":main()
