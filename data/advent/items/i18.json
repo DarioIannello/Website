@@ -1,0 +1,10 @@
+{
+  "id": "i18",
+  "day": 21,
+  "type": "historic-cup",
+  "content": {
+    "label": "F1 2021",
+    "text": "Eine historische Siegerkarte. Die Strecke bleibt ungenannt – recherchiere den ersten Triumph selbst."
+  },
+  "illustration": "historic-cup"
+}

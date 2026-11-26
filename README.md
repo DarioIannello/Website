@@ -5,7 +5,7 @@ npm-/pip-Abhängigkeiten für die Website oder ihre Unit-Tests erforderlich.
 Python 3.12 und Node 24 werden für Entwicklung und Prüfungen verwendet.
 
 ```sh
-python3 scripts/serve.py --port 8000
+python3 scripts/serve.py --port 3000
 ```
 
 Der Entwicklungsserver unterstützt die vorhandenen öffentlichen Routen aus
@@ -16,12 +16,18 @@ ausgeliefert.
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'
 node tests/christmas-theme.test.cjs
+node tests/christmas-animation.test.cjs
 node tests/advent-calendar.test.cjs
 ```
 
 Christmas Edition und Adventsjahr: [`js/site-config.js`](js/site-config.js).
-Die 24 leeren Fragenplätze stehen in
-[`data/advent-questions.js`](data/advent-questions.js).
+Der Adventskalender enthält 24 Fragen und eine Schnitzeljagd mit 19 Fundstücken.
+[`data/advent-questions.js`](data/advent-questions.js) enthält nur den öffentlichen
+Index; Fragen und Hinweise werden nach der Datumsprüfung einzeln geladen.
+Die zentrale Redaktionsdatei für Inhalte, Fundorte und **24 eigene Formularlinks**
+wird privat außerhalb dieses veröffentlichten Checkouts aufbewahrt. Die
+[Advent-Dokumentation](docs/advent-hunt.md) erklärt Export, Pflege, Datumssimulation,
+Tests und die Grenzen der statischen Freigabe.
 
 Die [Bedienungs- und Entwicklungsdokumentation](docs/christmas-wonderland.md)
 erklärt Gestaltung, Datumsfreigabe, Browserprüfungen und die notwendigen

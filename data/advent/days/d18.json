@@ -1,0 +1,16 @@
+{
+  "id": "d18",
+  "day": 18,
+  "unlockDate": "2026-12-18",
+  "title": "Die beschädigte Telemetrie",
+  "question": "Eine beschädigte Telemetrie-Datei aus der Langstrecke zeigt nur eine Folge von Signalen.\n\nHinweis: „Jedes Zeichen wurde um drei Sekunden im Alphabet zurückgesetzt.“\n\nWelcher Begriff verbirgt sich hinter der Telemetrie-Datei?",
+  "type": "caesar",
+  "hints": [
+    "Auf der KRL-Webseite haben sich Hinweise zu diesem Rätsel versteckt. Erkunde die verschiedenen Bereiche und sammle die Gegenstände."
+  ],
+  "formUrl": "",
+  "itemIds": [
+    "i16"
+  ],
+  "design": "usb"
+}

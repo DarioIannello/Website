@@ -1,0 +1,12 @@
+{
+  "id": "i09",
+  "day": 6,
+  "type": "ornament",
+  "content": {
+    "name": "Norman",
+    "text": "Ein Name aus der Geschichte der KRL-Ligaleitung."
+  },
+  "illustration": "ornament",
+  "color": "#adbfc6",
+  "pattern": "star"
+}

@@ -1,0 +1,12 @@
+{
+  "id": "d19",
+  "day": 19,
+  "unlockDate": "2026-12-19",
+  "title": "Das verlassene Cockpit",
+  "question": "Ein Stammfahrer verschwindet.\n\nDas erste leere Wochenende verzeiht man ihm, das zweite auch, beim dritten schaut man schon schief.\n\nAb welcher Abwesenheit darf sein Cockpit ganz offiziell jemand anderem gehören?",
+  "type": "question",
+  "hints": [],
+  "formUrl": "",
+  "itemIds": [],
+  "design": "cockpit"
+}

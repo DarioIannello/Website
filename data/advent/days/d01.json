@@ -1,0 +1,12 @@
+{
+  "id": "d01",
+  "day": 1,
+  "unlockDate": "2026-12-01",
+  "title": "Ein Team, drei Siege",
+  "question": "In welchem Rennen gewann in allen drei Ligen zum einzigen Mal in der KRL-Geschichte das gleiche Team?",
+  "type": "question",
+  "hints": [],
+  "formUrl": "",
+  "itemIds": [],
+  "design": "triple-cup"
+}

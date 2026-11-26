@@ -1,0 +1,12 @@
+{
+  "id": "d16",
+  "day": 16,
+  "unlockDate": "2026-12-16",
+  "title": "Ein rekordverdächtiger Name",
+  "question": "Wie heißt der Konstrukteur, der dem Studio 397 (den Entwicklern von Le Mans Ultimate) durch einen Rekord seinen Namen verliehen hat?",
+  "type": "question",
+  "hints": [],
+  "formUrl": "",
+  "itemIds": [],
+  "design": "record-car"
+}

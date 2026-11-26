@@ -1,0 +1,12 @@
+{
+  "id": "d12",
+  "day": 12,
+  "unlockDate": "2026-12-12",
+  "title": "Das technische Herzstück",
+  "question": "Ich nehme weniger und gebe mehr.\nBin ich defekt, wird der Speicher leer.\n\nMan liebt mich und man hasst mich,\nund doch bin ich unglaublich wichtig.\n\nWelches Bauteil bin ich?",
+  "type": "question",
+  "hints": [],
+  "formUrl": "",
+  "itemIds": [],
+  "design": "energy"
+}

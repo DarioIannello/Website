@@ -1,0 +1,19 @@
+{
+  "id": "d10",
+  "day": 10,
+  "unlockDate": "2026-12-10",
+  "title": "Der geheime Strategieplan",
+  "question": "Der Strategieplan für den nächsten Stint wurde in drei Spalten zerhackt, damit die Konkurrenz nichts lesen kann.\n\nKannst du den ursprünglichen Begriff rekonstruieren?",
+  "type": "strategy",
+  "hints": [
+    "Auf der KRL-Webseite haben sich Hinweise zu diesem Rätsel versteckt. Erkunde die verschiedenen Bereiche und sammle die Gegenstände.",
+    "Drei Spalten gehören nebeneinander. Lies anschließend Zeile für Zeile. Die Reihenfolge bestimmst du selbst."
+  ],
+  "formUrl": "",
+  "itemIds": [
+    "i11",
+    "i12",
+    "i13"
+  ],
+  "design": "strategy"
+}

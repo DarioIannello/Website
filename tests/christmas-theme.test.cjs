@@ -20,8 +20,8 @@ test('enabled: the central config marks the page seasonal before paint', () => {
   assert.equal(config.christmasEnabled, true);
   assert.equal(config.adventYear, 2026);
   assert.equal(config.adventTimeZone, 'Europe/Berlin');
-  assert.equal(config.adventUnlockAll, true);
-  assert.equal(config.adventAnswerFormUrl, '');
+  assert.equal('adventUnlockAll' in config, false);
+  assert.equal('adventAnswerFormUrl' in config, false);
 });
 test('disabled: only the non-seasonal JS capability class remains', () => {
   const { classes, config } = configure(false);

@@ -1,0 +1,12 @@
+{
+  "id": "d02",
+  "day": 2,
+  "unlockDate": "2026-12-02",
+  "title": "Die Rekordsieger",
+  "question": "Was ist das Team mit den meisten Siegen in der KRL?",
+  "type": "question",
+  "hints": [],
+  "formUrl": "",
+  "itemIds": [],
+  "design": "records"
+}

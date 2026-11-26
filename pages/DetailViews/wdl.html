@@ -32,8 +32,11 @@
   <meta name="twitter:description" content="Der Wettkampf der Ligen: teilnehmende Ligen, Teams und der aktuelle Wettbewerb der KRL." />
   <meta property="og:locale" content="de_DE" />
   <meta property="og:image:alt" content="Katzes Racing League – Simracing und Community" />
-</head>
-  <body>
+    <!-- KRL hunt styles -->
+    <link rel="stylesheet" href="/css/advent-hunt.css" />
+    <!-- /KRL hunt styles -->
+  </head>
+  <body data-advent-place="p15">
     <header>
       <nav class="navbar" aria-label="Hauptnavigation">
         <!-- Logo der Liga -->
@@ -357,15 +360,15 @@
 
       <script>
         const imagePaths = [
-          "/F1Logos/17.png",
-          "/F1Logos/18.png",
-          "/F1Logos/19.png",
-          "/F1Logos/20.png",
-          "/F1Logos/21.png",
-          "/F1Logos/22.png",
-          "/F1Logos/23.png",
-          "/F1Logos/24.png",
-          "/F1Logos/25.png",
+          "/pages/DetailViews/F1Logos/17.png",
+          "/pages/DetailViews/F1Logos/18.png",
+          "/pages/DetailViews/F1Logos/19.png",
+          "/pages/DetailViews/F1Logos/20.png",
+          "/pages/DetailViews/F1Logos/21.png",
+          "/pages/DetailViews/F1Logos/22.png",
+          "/pages/DetailViews/F1Logos/23.png",
+          "/pages/DetailViews/F1Logos/24.png",
+          "/pages/DetailViews/F1Logos/25.png",
         ];
         const track = document.getElementById("slider-track");
         const allImages = imagePaths.concat(imagePaths); // Duplizieren für Endlosschleife
@@ -632,6 +635,13 @@
     </footer>
     <script src="/js/modern.js" defer></script>
     <script src="/js/christmas.js" defer></script>
+    <!-- KRL hunt scripts -->
+    <script src="/js/advent-core.js" defer></script>
+    <script src="/data/advent-questions.js" defer></script>
+    <script src="/js/advent-store.js" defer></script>
+    <script src="/js/advent-ui.js" defer></script>
+    <script src="/js/advent-hunt.js" defer></script>
+    <!-- /KRL hunt scripts -->
   </body>
 </html>
 

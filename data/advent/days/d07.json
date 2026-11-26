@@ -1,0 +1,16 @@
+{
+  "id": "d07",
+  "day": 7,
+  "unlockDate": "2026-12-07",
+  "title": "Ein ungewöhnlicher Premierensieg",
+  "question": "Ein KRL-Mitglied gewann sein erstes Ligarennen, obwohl es zum Bremsen nicht wie gewöhnlich das Bremspedal benutzte.\n\nWer war dieser Fahrer?",
+  "type": "hunt",
+  "hints": [
+    "Auf der KRL-Webseite haben sich Hinweise zu diesem Rätsel versteckt. Erkunde die verschiedenen Bereiche und sammle die Gegenstände."
+  ],
+  "formUrl": "",
+  "itemIds": [
+    "i10"
+  ],
+  "design": "pedal"
+}
