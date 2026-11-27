@@ -3,10 +3,10 @@
   "day": 14,
   "unlockDate": "2026-12-14",
   "title": "Eine Reise um die Welt",
-  "question": "Wie viele verschiedene Strecken wurden in der KRL-Geschichte (F1) bisher gefahren?",
+  "question": "Wie viele verschiedene Strecken wurden in der KRL Geschichte (F1) bisher gefahren?",
   "type": "question",
   "hints": [],
-  "formUrl": "",
+  "formUrl": "https://forms.gle/T5QzPaGiCgqgUUTC8",
   "itemIds": [],
   "design": "world"
 }

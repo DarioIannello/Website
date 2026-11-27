@@ -36,7 +36,7 @@
             button.classList.add("is-found");
             if(result.fresh){
               const group=store.catalog.items.filter(i=>i.day===meta.day),count=group.filter(i=>store.isFound(i.id)).length;
-              let message=meta.day===6&&count===7?"Du hast alle sieben Weihnachtskugeln gefunden!":`${ui.names[meta.type]} gefunden! Deinem Weihnachtsinventar hinzugefügt.`;
+              let message=meta.day===6&&count===7?"7/7 Weihnachtskugeln":`${ui.names[meta.type]} gefunden`;
               if(!result.persisted)message+=" Dieser Browser erlaubt kein dauerhaftes Speichern; der Fund bleibt für diesen Seitenbesuch erhalten.";
               ui.notify(message,meta.type);
             }

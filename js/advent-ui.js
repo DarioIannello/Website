@@ -34,12 +34,13 @@
   function progress(found,total,label) {
     const wrap=node("div","hunt-progress");const value=node("progress");
     value.max=Math.max(total,1);value.value=found;value.setAttribute("aria-label",label);
-    wrap.append(value,node("span","",label));return wrap;
+    const compact=node("span","",`${found}/${total}`);compact.setAttribute("aria-hidden","true");
+    wrap.append(value,compact);return wrap;
   }
   const dialog=node("dialog","hunt-detail-dialog");dialog.id="hunt-detail-dialog";
   dialog.setAttribute("aria-labelledby","hunt-detail-title");
   const close=node("button","hunt-close","×");close.type="button";close.setAttribute("aria-label","Hinweis schließen");
-  const heading=node("h2","","Gefundener Hinweis");heading.id="hunt-detail-title";heading.tabIndex=-1;
+  const heading=node("h2","hunt-sr-only","Hinweis");heading.id="hunt-detail-title";heading.tabIndex=-1;
   const body=node("div","hunt-detail-body");
   dialog.append(close,heading,body);document.body.append(dialog);
   let invoker,toastTimer;
@@ -60,13 +61,12 @@
     toastTimer=setTimeout(()=>{toast.hidden=true;},6000);
   }
   function describeItem(entry,target) {
-    target.append(art(entry.type,entry));
     const content=entry.content||{};
-    if(content.name)target.append(node("p","hunt-item-name",content.name));
+    if(!content.outline&&!content.letters)target.append(art(entry.type,entry));
     if(content.outline&&["map01","map02"].includes(content.outline)) {
       const figure=node("figure","hunt-outline");const image=art(content.outline);
       image.removeAttribute("aria-hidden");image.setAttribute("role","img");image.setAttribute("aria-label","Unbeschrifteter Streckenumriss");
-      figure.append(image,node("figcaption","","Gefundener Streckenumriss – ohne Namen und Länderflagge."));target.append(figure);
+      figure.append(image);target.append(figure);
     }
     if(Array.isArray(content.letters)){
       const letters=node("div","hunt-letter-column");letters.setAttribute("aria-label","Buchstaben des Fragments");
@@ -79,11 +79,9 @@
   async function openItem(id,from) {
     if(!store.isFound(id))return;
     try {
-      const entry=await store.loadItem(id);invoker=from;heading.textContent=names[entry.type]||"Gefundener Hinweis";dialog.dataset.kind=entry.type;
+      const entry=await store.loadItem(id);invoker=from;heading.textContent=entry.content?.name||names[entry.type]||"Hinweis";dialog.dataset.kind=entry.type;
       body.replaceChildren();describeItem(entry,body);
-      const group=store.catalog.items.filter(i=>i.day===entry.day), count=group.filter(i=>store.isFound(i.id)).length;
-      body.append(node("p","hunt-small",`Türchen ${entry.day} · ${count} von ${group.length} Gegenständen gesammelt`));
-      const link=node("a","hunt-text-link","Dein Weihnachtsinventar ansehen →");link.href="/weihnachtskalender#weihnachtsinventar";body.append(link);
+      const link=node("a","hunt-text-link","Zum Inventar");link.href="/weihnachtskalender#weihnachtsinventar";body.append(link);
       if(!dialog.open)dialog.showModal();if(!toast.hidden)dialog.append(toast);heading.focus();
     } catch(error){notify(error.message);}
   }

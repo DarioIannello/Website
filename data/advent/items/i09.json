@@ -3,8 +3,7 @@
   "day": 6,
   "type": "ornament",
   "content": {
-    "name": "Norman",
-    "text": "Ein Name aus der Geschichte der KRL-Ligaleitung."
+    "name": "Norman"
   },
   "illustration": "ornament",
   "color": "#adbfc6",

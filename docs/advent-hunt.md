@@ -37,7 +37,7 @@ die private Datei wird nur zum Bearbeiten und erneuten Exportieren benötigt.
 1. Die private Übergabe sicher außerhalb des veröffentlichten Repositorys entpacken.
 2. In `advent-content.json` unter `doors` den gewünschten Tag suchen und dessen
    `formUrl` auf den echten, kopierten Google-Forms-HTTPS-Link setzen. Alle 24
-   Felder sind unabhängig; zunächst sind sie leer. Zum Beispiel das Feld unter
+   Felder sind unabhängig und enthalten die 24 freigegebenen Formularlinks. Zum Beispiel das Feld unter
    `"id": "d01"` für den 1. Dezember bearbeiten.
 3. Aus dem Repository exportieren:
 
@@ -51,8 +51,7 @@ die private Datei wird nur zum Bearbeiten und erneuten Exportieren benötigt.
 Der Exporter verweigert eine Eingabedatei innerhalb des Checkouts. Er erzeugt
 die 24 Tagesdateien und aktualisiert die Integration reproduzierbar. Die Website
 akzeptiert HTTPS-Ziele unter `forms.gle` und `docs.google.com/forms/`. Ohne gültigen
-Link ist **„Antwort einreichen“** deaktiviert und darunter steht
-**„Die Antwortabgabe ist noch nicht verfügbar.“** Ein gültiger Link öffnet ein
+Link ist **„Antwort einreichen“** deaktiviert. Ein gültiger Link öffnet ein
 neues Tab mit `noopener noreferrer`. Auf der KRL-Seite gibt es keine Antwortfelder,
 Antwortübermittlung, Bewertung oder Lösungsanzeige. Datenschutzhinweise und
 Teilnahmebedingungen für die Abgabe sind im tatsächlichen Formular zu pflegen.
@@ -68,6 +67,28 @@ Danach den Export erneut ausführen und die Stelle auf Desktop und Mobilgerät
 prüfen. Der Exporter aktualisiert auch die markierten Script-/Style-Blöcke und
 die seitenspezifischen Kennungen. Die komplette Zuordnung steht ausschließlich
 in der privaten Dokumentation. Keine zusätzlichen Versteckseiten werden erzeugt.
+
+## Finale Inhalte und Themenwochen
+
+Die 24 Fragen wurden am 27.11.2026 wortgetreu aus dem finalen Auftrag übernommen.
+Jedes Türchen besitzt seinen eigenen freigegebenen Google-Forms-Link; die Abgabe
+ist unabhängig davon möglich, ob bereits Gegenstände gefunden wurden. Fragen und
+Links werden gemeinsam in der privaten Redaktionsdatei gepflegt, anschließend
+exportiert. Tests vergleichen beide Felder unabhängig mit SHA-256-Prüfsummen des
+freigegebenen Auftrags (`tests/fixtures/advent-final-2026.json`).
+
+Die vier Abschnitte enthalten jeweils sechs Türchen: Woche des Kaminfeuers
+(1–6), Woche der Eiskristalle (7–12), Woche des Weihnachtsbaums (13–18) und Woche
+des Weihnachtsmanns (19–24). Fundorte, IDs und Local-Storage-Schlüssel bleiben
+unverändert. Fortschritt erscheint kompakt; technische Beschriftungen bleiben
+für assistive Technik erhalten. Die finalen Fragen enthalten manche ungewöhnlichen
+Leerzeichen, Formulierungen und Anführungszeichen ausdrücklich unverändert.
+
+Türchen 20 verwendet überall `CXHLJZXHES`. Die manuelle Vigenère-Tabelle zählt
+A als 1: Feld = (Zeilenindex + Spaltenindex + 1) modulo 26. Die Standardkonvention
+A = 0 ergibt gegenüber der internen Referenz einen Versatz von einem Buchstaben.
+Der vorgegebene Geheimtext wurde deshalb beibehalten und die Tabelle angepasst.
+Der vorgesehene Begriff wird öffentlich weder berechnet noch angezeigt.
 
 ## Freigabe und Speicherung
 

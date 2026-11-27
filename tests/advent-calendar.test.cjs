@@ -3,6 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const {createHash} = require('node:crypto');
 const {calendarState,huntActive,readOpened,readFound,readOrder,questionFor,answerFormUrl} = require('../js/advent-core.js');
 for(const [iso,expected] of [
  ['2026-11-30T22:59:59Z',0],['2026-11-30T23:00:00Z',1],['2026-12-01T23:00:00Z',2],
@@ -64,13 +65,17 @@ test('public index has 24 dates and 19 items, without questions or locations',()
  }
  for(const item of catalog.items)assert.deepEqual(Object.keys(item).sort(),['day','id','type']);
 });
-test('24 distinct public day payloads contain real questions and blank form slots',()=>{
+test('all 24 final questions and exact Google Forms links match the approved request',()=>{
+ const expected=JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures/advent-final-2026.json')));
+ const hash=text=>createHash('sha256').update(text).digest('hex');
  const entries=Array.from({length:24},(_,i)=>JSON.parse(fs.readFileSync(path.join(__dirname,'../data/advent/days/d'+String(i+1).padStart(2,'0')+'.json'))));
  assert.equal(new Set(entries.map(d=>d.id)).size,24);
  assert.equal(new Set(entries.map(d=>d.design)).size,24);
  for(const entry of entries){
   assert.ok(questionFor([entry],entry.day).ready);
-  assert.equal(entry.formUrl,'');
+  assert.equal(hash(entry.question),expected[entry.day].question,`exact question ${entry.day}`);
+  assert.equal(hash(entry.formUrl),expected[entry.day].formUrl,`exact form ${entry.day}`);
+  assert.equal(answerFormUrl(entry.formUrl),entry.formUrl);
   for(const key of ['answer','solution','correctAnswer','location'])assert.equal(key in entry,false);
  }
  assert.equal(entries[2].itemIds.length,2);

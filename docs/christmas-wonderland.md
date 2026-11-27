@@ -39,8 +39,8 @@ Pflege, Tests und technischer Grenzen.
 
 Die zentrale Redaktionsdatei liegt privat außerhalb des veröffentlichten
 Repositorys. Dort besitzt jedes der 24 Türchen einen eigenen `formUrl`.
-Der Exporter erzeugt daraus die einzelnen öffentlichen Tagesdateien. Bei leerem
-Link ist „Antwort einreichen“ deaktiviert. Auf der Website werden keine Antworten
+Der Exporter erzeugt daraus die einzelnen öffentlichen Tagesdateien. Alle 24 freigegebenen Formularlinks sind hinterlegt.
+Bei ungültigem Link bleibt „Antwort einreichen“ deaktiviert. Auf der Website werden keine Antworten
 abgegeben oder bewertet.
 
 Der frühere globale Formularlink entfällt.

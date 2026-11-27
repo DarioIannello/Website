@@ -3,12 +3,10 @@
   "day": 18,
   "unlockDate": "2026-12-18",
   "title": "Die beschädigte Telemetrie",
-  "question": "Eine beschädigte Telemetrie-Datei aus der Langstrecke zeigt nur eine Folge von Signalen.\n\nHinweis: „Jedes Zeichen wurde um drei Sekunden im Alphabet zurückgesetzt.“\n\nWelcher Begriff verbirgt sich hinter der Telemetrie-Datei?",
+  "question": "Eine beschädigte Telemetrie-Datei aus der Langstrecke zeigt nur eine Folge von Signalen. Hilf uns es zu reparieren: EVMBOZXO Hinweis: „Jedes Zeichen wurde um 3 „Sekunden“ im Alphabet zurückgesetzt.",
   "type": "caesar",
-  "hints": [
-    "Auf der KRL-Webseite haben sich Hinweise zu diesem Rätsel versteckt. Erkunde die verschiedenen Bereiche und sammle die Gegenstände."
-  ],
-  "formUrl": "",
+  "hints": [],
+  "formUrl": "https://forms.gle/JaXy3ufp4oUpswjaA",
   "itemIds": [
     "i16"
   ],
