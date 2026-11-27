@@ -3,14 +3,13 @@
   "day": 10,
   "unlockDate": "2026-12-10",
   "title": "Der geheime Strategieplan",
-  "question": "Der Strategie-Plan für den nächsten Stint wurde in 3 Spalten zerhackt, damit die Konkurrenz nichts lesen kann. Hilf uns es zu entschlüsseln: PWDIIOTNW",
+  "question": "Der Strategie-Plan für den nächsten Stint wurde verschlüsselt, damit die Konkurrenz nichts lesen kann. Hilf uns es zu entschlüsseln: PWDIIOTNW",
   "type": "strategy",
   "hints": [],
   "formUrl": "https://forms.gle/uA5q1BTXqt8aNrv19",
   "itemIds": [
-    "i11",
-    "i12",
-    "i13"
+    "i11"
   ],
-  "design": "strategy"
+  "design": "strategy",
+  "requiresItemId": "i11"
 }

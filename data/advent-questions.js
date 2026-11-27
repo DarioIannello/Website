@@ -93,9 +93,7 @@ globalThis.ADVENT_CATALOG = {
       "unlockDate": "2026-12-10",
       "type": "strategy",
       "itemIds": [
-        "i11",
-        "i12",
-        "i13"
+        "i11"
       ],
       "design": "strategy"
     },
@@ -163,7 +161,7 @@ globalThis.ADVENT_CATALOG = {
       "id": "d18",
       "day": 18,
       "unlockDate": "2026-12-18",
-      "type": "caesar",
+      "type": "telemetry",
       "itemIds": [
         "i16"
       ],
@@ -277,16 +275,6 @@ globalThis.ADVENT_CATALOG = {
     },
     {
       "id": "i11",
-      "day": 10,
-      "type": "paper"
-    },
-    {
-      "id": "i12",
-      "day": 10,
-      "type": "paper"
-    },
-    {
-      "id": "i13",
       "day": 10,
       "type": "paper"
     },

@@ -66,11 +66,11 @@ def run_checks(browser, base, artifacts):
         ("2026-11-30T23:00:00+00:00", 1, 0, 0),
         ("2026-12-03T12:00:00+00:00", 3, 2, 0),
         ("2026-12-06T12:00:00+00:00", 6, 9, 1),
-        ("2026-12-10T12:00:00+00:00", 10, 13, 1),
-        ("2026-12-18T12:00:00+00:00", 18, 16, 2),
-        ("2026-12-24T12:00:00+00:00", 24, 19, 2),
-        ("2026-12-24T23:00:00+00:00", 24, 19, 0),
-        ("2027-01-01T12:00:00+00:00", 24, 19, 0),
+        ("2026-12-10T12:00:00+00:00", 10, 11, 1),
+        ("2026-12-18T12:00:00+00:00", 18, 14, 2),
+        ("2026-12-24T12:00:00+00:00", 24, 17, 2),
+        ("2026-12-24T23:00:00+00:00", 24, 17, 0),
+        ("2027-01-01T12:00:00+00:00", 24, 17, 0),
     ]:
         ctx=context(iso);page=page_for(ctx);requests=[]
         page.on("request", lambda r: requests.append(r.url))
@@ -95,7 +95,7 @@ def run_checks(browser, base, artifacts):
         ctx=context(iso,unlock_all=True);page=page_for(ctx)
         page.goto(base + "/weihnachtskalender",wait_until="networkidle")
         assert page.locator('.advent-door[aria-disabled="false"]').count()==24
-        assert page.locator(".inventory-card").count()==19
+        assert page.locator(".inventory-card").count()==17
         assert "Demo-Modus" in page.locator("#advent-status").inner_text()
         page.locator('[data-day="24"]').click();page.locator(".advent-question-text").wait_for()
         assert page.locator("#advent-dialog-title").inner_text()=="Das große Weihnachtsfinale"
@@ -111,16 +111,48 @@ def run_checks(browser, base, artifacts):
 
     ctx=context();page=page_for(ctx)
     page.goto(base + "/weihnachtskalender", wait_until="networkidle")
-    for day in (6,10,18,20):
+    for day in (6,8,10,18,19,20,24):
         page.locator(f'[data-day="{day}"]').click()
         page.locator(".advent-question-text").wait_for()
-        assert page.get_by_role("link",name="Antwort einreichen",exact=True).is_visible()
+        if day in (10,18,20):
+            assert page.get_by_role("button",name="Antwort einreichen",exact=True).is_disabled()
+            assert page.locator("#advent-key-status").inner_text()=="Finde zuerst den versteckten Schlüssel."
+            assert page.locator(".strategy-sheet,.cipher-help,.alphabet-row").count()==0
+            assert page.locator(".puzzle-monitor").inner_text()==""
+            text=page.locator("#advent-dialog").inner_text()
+            assert not any(word in text for word in ("Monza","MONZA","Sekunden","Caesar","Spalten"))
+        else:
+            assert page.get_by_role("link",name="Antwort einreichen",exact=True).is_visible()
         assert not page.locator(".puzzle-mini-item.is-known").count()
-        if day==10: assert page.locator(".strategy-sheet:disabled").count()==3
+        if day in (8,19,24):assert page.locator("#advent-dialog a[href='/f1/regelwerk'],#advent-dialog .puzzle-hint").count()==0
         if day in (18,20): assert page.locator(".hunt-cipher").count()==0
         page.keyboard.press("Escape")
         assert page.evaluate("document.activeElement.dataset.day")==str(day)
     cases.append("unknown contents and names remain concealed")
+
+    # Finding the key in another tab unlocks the open door without reloading.
+    for day in (10,18,20):
+        gate_ctx=context();watcher=page_for(gate_ctx);collector=page_for(gate_ctx)
+        entry=json.loads((ROOT / f"data/advent/days/d{day:02}.json").read_text());key=entry["requiresItemId"]
+        route=next(route for route,definitions in placements.items() if any(i["id"]==key for i in definitions))
+        watcher.goto(base + "/weihnachtskalender",wait_until="networkidle")
+        watcher.locator(f'[data-day="{day}"]').click();watcher.locator(".advent-question-text").wait_for()
+        assert watcher.get_by_role("button",name="Antwort einreichen",exact=True).is_disabled()
+        collector.goto(base + route,wait_until="networkidle")
+        collector.locator(f'[data-hunt-item="{key}"] button').click()
+        watcher.get_by_role("link",name="Antwort einreichen",exact=True).wait_for()
+        watcher.locator(".puzzle-monitor .hunt-clue-text").wait_for()
+        clue=json.loads((ROOT / f"data/advent/items/{key}.json").read_text())["content"]["text"]
+        assert watcher.locator(".puzzle-monitor .hunt-clue-text").inner_text()==clue
+        if day==10:assert watcher.locator(".strategy-sheet").count()==3
+        watcher.keyboard.press("Escape");watcher.reload(wait_until="networkidle")
+        watcher.locator(f'[data-day="{day}"]').click()
+        watcher.get_by_role("link",name="Antwort einreichen",exact=True).wait_for()
+        collector.evaluate("localStorage.setItem('krl:advent:2026:inventory','[]')")
+        watcher.get_by_role("button",name="Antwort einreichen",exact=True).wait_for()
+        assert watcher.get_by_role("button",name="Antwort einreichen",exact=True).is_disabled()
+        assert watcher.locator(".puzzle-monitor").inner_text()==""
+        gate_ctx.close();cases.append(f"door {day}: live key requirement, cross-tab updates, persistence and revocation")
 
     # Find every object through real clicks on its existing page, on a phone viewport.
     discovered=set();layout_checks=0
@@ -152,16 +184,16 @@ def run_checks(browser, base, artifacts):
             button.click();page.locator("#hunt-detail-dialog").wait_for(state="visible")
             assert page.evaluate("JSON.parse(localStorage.getItem('krl:advent:2026:inventory')).length")==len(discovered)
             close_item(page)
-    assert len(discovered)==19
-    cases.append("all 19 actual objects, mobile hit areas, deduplication and focus return")
-    print("COLLECTION: all 19 actual placements reached and collected once", flush=True)
+    assert len(discovered)==17
+    cases.append("all 17 actual objects, mobile hit areas, deduplication and focus return")
+    print("COLLECTION: all 17 actual placements reached and collected once", flush=True)
 
     page.goto(base + "/weihnachtskalender",wait_until="networkidle")
-    assert page.locator(".inventory-card.is-known").count()==19
+    assert page.locator(".inventory-card.is-known").count()==17
     page.locator("#inventory-filter").select_option("missing")
     assert page.locator(".inventory-card").count()==0
     page.locator("#inventory-filter").select_option("found")
-    page.wait_for_function("document.querySelectorAll('.inventory-card.is-known').length===19")
+    page.wait_for_function("document.querySelectorAll('.inventory-card.is-known').length===17")
     for width in WIDTHS:
         page.set_viewport_size({"width":width,"height":1000})
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
@@ -191,7 +223,7 @@ def run_checks(browser, base, artifacts):
     page.locator('[data-day="10"]').click();page.locator(".strategy-sheet[draggable=true]").first.wait_for()
     initial=page.evaluate("KRLHunt.order()")
     # The initial arrangement must not simply follow the index's authoring order.
-    assert initial!=page.evaluate("ADVENT_CATALOG.doors.find(d=>d.day===10).itemIds")
+    assert initial==["col3","col1","col2"]
     first=page.locator(".strategy-sheet").first;moving=first.get_attribute("data-fragment")
     first.focus();page.keyboard.press("ArrowLeft")
     page.wait_for_function("id => KRLHunt.order()[2]===id",arg=moving)
@@ -207,28 +239,26 @@ def run_checks(browser, base, artifacts):
     cases.append("strategy drag, click/touch, keyboard and persistent unsolved layout")
 
     for day in (18,20):
-        page.locator(f'[data-day="{day}"]').click();page.locator(".puzzle-monitor .hunt-cipher").wait_for()
-        cipher_text=page.locator(".puzzle-monitor .hunt-cipher").inner_text()
-        page.locator(".cipher-help summary").click()
-        if day==18:
-            before=page.locator(".alphabet-row").nth(1).inner_text()
-            page.locator(".cipher-controls button").first.click()
-            assert page.locator(".alphabet-row").nth(1).inner_text()!=before
+        page.locator(f'[data-day="{day}"]').click();page.locator(".puzzle-monitor .hunt-clue-text").wait_for()
+        clue=page.locator(".puzzle-monitor .hunt-clue-text").inner_text()
+        item=json.loads((ROOT / f"data/advent/items/{'i16' if day==18 else 'i17'}.json").read_text())
+        assert clue==item["content"]["text"]
+        assert page.locator(".alphabet-row,.cipher-controls").count()==0
+        if day==18:assert page.locator(".cipher-help").count()==0
         else:
+            page.locator(".cipher-help summary").click()
             assert page.locator(".vigenere-table td").count()==26*26
             assert page.locator(".vigenere-table td").first.inner_text()=="B"
-            assert cipher_text=="CXHLJZXHES"
-        assert page.locator(".puzzle-monitor .hunt-cipher").inner_text()==cipher_text
         page.set_viewport_size({"width":320,"height":900})
         assert page.locator("#advent-dialog").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
         page.keyboard.press("Escape")
-    cases.append("cipher helpers never replace the encrypted packet")
+    cases.append("found key clues and A=1 table; no Caesar widgets or automatic decoding")
     state=ctx.storage_state();ctx.close()
 
     # Saved finds remain inspectable after Christmas; physical objects expire.
     ctx=context("2027-01-01T12:00:00+00:00",storage_state=state);page=page_for(ctx)
     page.goto(base + "/weihnachtskalender",wait_until="networkidle")
-    assert page.locator(".inventory-card.is-known").count()==19
+    assert page.locator(".inventory-card.is-known").count()==17
     page.locator(".inventory-card.is-known").first.click();page.locator("#hunt-detail-dialog").wait_for(state="visible");close_item(page)
     page.goto(base + "/",wait_until="networkidle");assert page.locator("[data-hunt-item]").count()==0
     ctx.close();cases.append("post-Christmas inventory readback and ended collection")
@@ -244,7 +274,7 @@ def run_checks(browser, base, artifacts):
     ctx.close();cases.append("live midnight unlock and live search expiry")
 
     # Real configured targets, intercepted before reaching Google; no answers sent.
-    ctx=context();ctx.route("https://forms.gle/**",lambda route:route.fulfill(body="<title>Intercepted form</title>",content_type="text/html"))
+    ctx=context(storage_state=state);ctx.route("https://forms.gle/**",lambda route:route.fulfill(body="<title>Intercepted form</title>",content_type="text/html"))
     page=page_for(ctx);page.goto(base + "/weihnachtskalender",wait_until="networkidle")
     for day in range(1,25):
         entry=json.loads((ROOT / f"data/advent/days/d{day:02}.json").read_text())
@@ -272,6 +302,16 @@ def run_checks(browser, base, artifacts):
     watcher.locator(f'[data-inventory-item="{item_id}"].is-known').wait_for()
     assert watcher.locator(".inventory-card.is-known").count()==1
     ctx.close();cases.append("native cross-tab storage synchronization")
+    # A pre-change inventory of 19 IDs retains every surviving find; old column
+    # order migrates under the existing strategy key, without extra inventory IDs.
+    legacy_ctx=context();legacy_ids=[f"i{i:02}" for i in range(1,20)]
+    legacy_ctx.add_init_script("localStorage.setItem('krl:advent:2026:inventory'," + json.dumps(json.dumps(legacy_ids)) + ");localStorage.setItem('krl:advent:2026:strategy','[\"i12\",\"i13\",\"i11\"]')")
+    legacy_page=page_for(legacy_ctx);legacy_page.goto(base + "/weihnachtskalender",wait_until="networkidle")
+    legacy_page.wait_for_function("document.querySelectorAll('.inventory-card.is-known').length===17")
+    assert legacy_page.evaluate("KRLHunt.order()")==["col2","col3","col1"]
+    assert legacy_page.locator('[data-inventory-item="i12"],[data-inventory-item="i13"]').count()==0
+    assert legacy_page.locator("#inventory-status .hunt-small").inner_text()=="17 insgesamt"
+    legacy_ctx.close();cases.append("legacy 19-item progress preserved as 17 finds and manual column order migrated")
     assert not errors,errors
     assert not http_failures,http_failures
     print("INVENTORY / INTERACTION: persistence, all puzzle inputs, expiry and form links verified",flush=True)

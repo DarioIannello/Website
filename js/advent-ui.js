@@ -3,7 +3,7 @@
   "use strict";
   const store=window.KRLHunt;
   if(!store)return;
-  const names={gift:"Weihnachtsgeschenk",ornament:"Weihnachtskugel",pedal:"Bremspedal",paper:"Strategiefragment",letter:"Weihnachtsbrief",microphone:"Goldenes Mikrofon",usb:"Telemetriepaket",radio:"Funkgerät","historic-cup":"Historischer Siegerpokal",finale:"Goldenes Weihnachtsgeschenk"};
+  const names={gift:"Weihnachtsgeschenk",ornament:"Weihnachtskugel",pedal:"Bremspedal",paper:"Vertrauliches Strategieblatt",letter:"Weihnachtsbrief",microphone:"Goldenes Mikrofon",usb:"Telemetriepaket",radio:"Funkgerät","historic-cup":"Historischer Siegerpokal",finale:"Goldenes Weihnachtsgeschenk"};
   function node(tag,className="",text="") {
     const el=document.createElement(tag);if(className)el.className=className;if(text)el.textContent=text;return el;
   }

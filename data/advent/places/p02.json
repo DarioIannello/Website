@@ -1,9 +1,0 @@
-[
-  {
-    "id": "i18",
-    "day": 21,
-    "type": "historic-cup",
-    "anchor": ".log > h2",
-    "position": "after"
-  }
-]

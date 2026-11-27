@@ -3,11 +3,7 @@
   "day": 10,
   "type": "paper",
   "content": {
-    "letters": [
-      "P",
-      "W",
-      "D"
-    ]
+    "text": "Teile die Nachricht in drei gleich lange Spalten auf und lies die Buchstaben anschließend zeilenweise."
   },
   "illustration": "paper"
 }

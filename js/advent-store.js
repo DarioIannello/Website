@@ -46,12 +46,20 @@
     return {entry,fresh,persisted};
   }
   function order() {
-    const ids=catalog.doors.find(d=>d.day===10).itemIds;
-    return core.readOrder(read(orderKey),ids);
+    // These are workbench columns, not collectible inventory items.
+    const ids=["col1","col2","col3"], legacy=["i11","i12","i13"];
+    let raw=read(orderKey);
+    try {
+      const saved=JSON.parse(raw);
+      if(Array.isArray(saved)&&saved.length===3&&new Set(saved).size===3&&saved.every(id=>legacy.includes(id)))
+        raw=JSON.stringify(saved.map(id=>ids[legacy.indexOf(id)]));
+    } catch { /* Existing invalid order uses the unsorted default. */ }
+    return core.readOrder(raw,ids);
   }
   let memoryOrder=order();
   function move(id,position) {
-    if(!isFound(id)||!Number.isInteger(position)||position<0||position>2)return;
+    const key=catalog.doors.find(d=>d.day===10).itemIds[0];
+    if(!isFound(key)||!Number.isInteger(position)||position<0||position>=memoryOrder.length)return;
     const from=memoryOrder.indexOf(id);
     if(from<0)return;
     [memoryOrder[from],memoryOrder[position]]=[memoryOrder[position],memoryOrder[from]];

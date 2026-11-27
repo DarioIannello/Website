@@ -1,7 +1,7 @@
 # Adventskalender und Schnitzeljagd 2026
 
 Der vorhandene Kalender `/weihnachtskalender` enthält 24 individuelle Fragen und
-Rätsel. 19 Fundstücke sind in vorhandene Seiten eingebunden. Die Darstellung
+Rätsel. 17 Fundstücke sind in vorhandene Seiten eingebunden. Die Darstellung
 verwendet die bestehende KRL-Typografie und Farbpalette. Die Website braucht
 weiterhin keinen Build und keine zusätzlichen Produktabhängigkeiten.
 
@@ -24,7 +24,7 @@ weiterhin keinen Build und keine zusätzlichen Produktabhängigkeiten.
 | Export aus privater Redaktion | `scripts/build_advent.py` |
 
 Die **zentrale private Datei `advent-content.json`** enthält `year`, 24 `doors`
-und 19 `items`. Jedes Türchen hat ID, Tag, Titel, Freischaltungsdatum, Frage,
+und 17 `items`. Jedes Türchen hat ID, Tag, Titel, Freischaltungsdatum, Frage,
 Rätseltyp, Hinweise, `formUrl`, Gegenstands-IDs und Gestaltungstyp. Jeder Gegenstand
 hat ID, Tag, Datum, Typ, Route, CSS-Anker, Einfügeposition, Inhalt, Illustration
 und optionale Gestaltung/Animation. Interne Antworten stehen separat in der
@@ -70,17 +70,24 @@ in der privaten Dokumentation. Keine zusätzlichen Versteckseiten werden erzeugt
 
 ## Finale Inhalte und Themenwochen
 
+Die nachträgliche Umstellung auf gefundene Schlüssel und 17 Gegenstände ist in
+[`advent-hidden-keys.md`](advent-hidden-keys.md) dokumentiert. Die aktuelle
+Redaktionsdatei setzt `requiresItemId` bei Türchen 10, 18 und 20; der Exporter
+prüft, dass der Schlüssel dem jeweiligen Türchen zugeordnet ist.
+
 Die 24 Fragen wurden am 27.11.2026 wortgetreu aus dem finalen Auftrag übernommen.
 Jedes Türchen besitzt seinen eigenen freigegebenen Google-Forms-Link; die Abgabe
-ist unabhängig davon möglich, ob bereits Gegenstände gefunden wurden. Fragen und
+setzt bei Türchen 10, 18 und 20 den Fund des jeweiligen Schlüssels voraus; bei
+den übrigen Türchen bleibt sie vom Sammelfortschritt unabhängig. Fragen und
 Links werden gemeinsam in der privaten Redaktionsdatei gepflegt, anschließend
 exportiert. Tests vergleichen beide Felder unabhängig mit SHA-256-Prüfsummen des
 freigegebenen Auftrags (`tests/fixtures/advent-final-2026.json`).
 
 Die vier Abschnitte enthalten jeweils sechs Türchen: Woche des Kaminfeuers
 (1–6), Woche der Eiskristalle (7–12), Woche des Weihnachtsbaums (13–18) und Woche
-des Weihnachtsmanns (19–24). Fundorte, IDs und Local-Storage-Schlüssel bleiben
-unverändert. Fortschritt erscheint kompakt; technische Beschriftungen bleiben
+des Weihnachtsmanns (19–24). Die fortbestehenden IDs und Local-Storage-Schlüssel bleiben
+unverändert. Zwei alte Strategiefragmente entfallen; der historische Pokal erhält
+einen neuen, intern dokumentierten Fundort. Fortschritt erscheint kompakt; technische Beschriftungen bleiben
 für assistive Technik erhalten. Die finalen Fragen enthalten manche ungewöhnlichen
 Leerzeichen, Formulierungen und Anführungszeichen ausdrücklich unverändert.
 
@@ -99,7 +106,7 @@ const ADVENT_UNLOCK_ALL = false; // false = täglich; true = alles zum Testen fr
 ```
 
 Mit `true` lassen sich alle 24 Türchen sofort öffnen. Bei aktivem Weihnachtsmodus
-sind auch alle 19 Fundobjekte unabhängig vom Datum auffindbar; sie werden nicht
+sind auch alle 17 Fundobjekte unabhängig vom Datum auffindbar; sie werden nicht
 automatisch gesammelt. Der Kalender zeigt „Demo-Modus“. Nach dem Ändern der Datei
 die Seite neu laden; vor dem regulären Adventsbetrieb wieder `false` setzen.
 Eine Datumsänderung oder ein erneuter Datenexport ist dafür nicht erforderlich.
@@ -113,7 +120,7 @@ Reload. Ein abgeschalteter Weihnachtsmodus unterdrückt neue Fundobjekte, lässt
 den Kalender und das vorhandene Inventar aber lesbar.
 
 `localStorage` enthält ausschließlich IDs geöffneter Türchen, IDs gefundener
-Gegenstände und die selbst gewählte Reihenfolge der Strategieblätter unter
+Gegenstände und die selbst gewählte Reihenfolge der Strategiespalten unter
 `krl:advent:2026:opened`, `:inventory` und `:strategy`. Wiederholte Funde zählen
 einmal. Andere offene Tabs erhalten Speicherereignisse. Browserneustarts behalten
 den Fortschritt bei; Löschen von Websitedaten, private Sitzungen oder ein anderer
@@ -123,10 +130,12 @@ hin. Eine Benutzerverwaltung oder geräteübergreifende Synchronisierung existie
 auf dieser Website nicht.
 
 Unbekannte Gegenstände enthalten im Inventar keine Namen, Inhalte oder Fundorte.
-Zukünftige Gegenstände erscheinen noch nicht. Die Strategieblätter starten
+Zukünftige Gegenstände erscheinen noch nicht. Die Strategiespalten starten
 unsortiert; Drag-and-drop, Auswahl/Zielplatz und Pfeiltasten verändern nur die
-Reihenfolge. Caesar-Alphabete und Vigenère-Tabelle unterstützen manuelles Lösen;
-sie entschlüsseln keine Nachricht und prüfen keine Antwort.
+Reihenfolge. Die Arbeitsfläche erscheint erst nach dem Strategieblatt-Fund.
+Die Vigenère-Tabelle erscheint erst nach dem Funkgerät-Fund; eine Caesar-Hilfe
+wird nicht mehr angeboten. Es gibt keine automatische Entschlüsselung oder
+Antwortprüfung.
 
 ## Statische Architektur und technische Grenzen
 
@@ -190,7 +199,7 @@ python3 tests/advent_hunt_browser.py --base-url http://127.0.0.1:3000 --artifact
 python3 tests/browser_audit.py --base-url http://127.0.0.1:3000 --artifacts /tmp/krl-site-audit
 ```
 
-Browserprüfungen sammeln alle 19 Gegenstände über echte Klicks, kontrollieren
+Browserprüfungen sammeln alle 17 Gegenstände über echte Klicks, kontrollieren
 alle 24 Fragen/Formularplätze, Berliner Datumsgrenzen, fehlende vorzeitige
 Inhaltsabrufe, Duplikate, Fokus, Handybreiten, manuelle Rätselhilfen, einen
 abgefangenen Testformular-Link, fehlenden Speicher und mehrere Tabs. Der
