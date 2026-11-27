@@ -3,12 +3,13 @@
   "day": 18,
   "unlockDate": "2026-12-18",
   "title": "Die beschädigte Telemetrie",
-  "question": "Eine beschädigte Telemetrie-Datei aus der Langstrecke zeigt nur eine Folge von Signalen. Hilf uns es zu reparieren: EVMBOZXO Hinweis: „Jedes Zeichen wurde um 3 „Sekunden“ im Alphabet zurückgesetzt.",
-  "type": "caesar",
+  "question": "Eine beschädigte Telemetrie-Datei aus der Langstrecke zeigt nur eine Folge von Signalen. Hilf uns es zu reparieren: EVMBOZXO",
+  "type": "telemetry",
   "hints": [],
   "formUrl": "https://forms.gle/JaXy3ufp4oUpswjaA",
   "itemIds": [
     "i16"
   ],
-  "design": "usb"
+  "design": "usb",
+  "requiresItemId": "i16"
 }

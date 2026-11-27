@@ -67,3 +67,36 @@ class AdventExportTest(unittest.TestCase):
         inside.write_bytes(self.source.read_bytes())
         with self.assertRaisesRegex(ValueError, "outside"):
             self.export.build(inside)
+
+    def test_reduced_inventory_removes_obsolete_payloads_routes_and_page_hooks(self):
+        other = self.root / "pages/other.html"
+        other.write_bytes((self.root / "index.html").read_bytes())
+        with (self.root / "_redirects").open("a") as f:
+            f.write("/other /pages/other.html 200\n")
+        data = json.loads(self.source.read_text())
+        data["items"][-1]["route"] = "/other"
+        self.source.write_text(json.dumps(data))
+        self.build()
+        self.assertIn("data-advent-place", other.read_text())
+        data["items"] = data["items"][:-2]
+        for door in data["doors"]:
+            if door["day"] in (18, 19):
+                door["itemIds"] = []
+        self.source.write_text(json.dumps(data))
+        self.build()
+        self.assertEqual(len(list((self.root / "data/advent/items").glob("*.json"))), 17)
+        self.assertEqual(len(list((self.root / "data/advent/places").glob("*.json"))), 1)
+        self.assertNotIn("data-advent-place", other.read_text())
+        self.assertNotIn("/js/advent-hunt.js", other.read_text())
+
+    def test_required_key_is_exported_and_must_belong_to_its_door(self):
+        data = json.loads(self.source.read_text())
+        data["doors"][9]["requiresItemId"] = "i10"
+        self.source.write_text(json.dumps(data))
+        self.build()
+        payload = json.loads((self.root / "data/advent/days/d10.json").read_text())
+        self.assertEqual(payload["requiresItemId"], "i10")
+        data["doors"][9]["requiresItemId"] = "i01"
+        self.source.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "Required key"):
+            self.build()

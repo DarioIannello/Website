@@ -54,11 +54,11 @@ test('only Google Forms HTTPS targets are accepted',()=>{
  assert.equal(answerFormUrl('https://docs.google.com/forms/d/e/TestOnly/viewform'),'https://docs.google.com/forms/d/e/TestOnly/viewform');
  for(const url of ['','http://forms.gle/a','https://forms.gle.attacker.test/a','javascript:alert(1)','https://user:pw@forms.gle/a','https://example.com/forms/a','https://docs.google.com/document/d/a'])assert.equal(answerFormUrl(url),'');
 });
-test('public index has 24 dates and 19 items, without questions or locations',()=>{
+test('public index has 24 dates and 17 items, without questions or locations',()=>{
  const ctx={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/advent-questions.js'),'utf8'),ctx);
  const catalog=ctx.ADVENT_CATALOG;
- assert.equal(catalog.doors.length,24);assert.equal(catalog.items.length,19);
- assert.equal(new Set(catalog.items.map(i=>i.id)).size,19);
+ assert.equal(catalog.doors.length,24);assert.equal(catalog.items.length,17);
+ assert.equal(new Set(catalog.items.map(i=>i.id)).size,17);
  for(const [index,door] of catalog.doors.entries()){
   assert.equal(door.day,index+1);assert.equal(door.unlockDate,'2026-12-'+String(index+1).padStart(2,'0'));
   for(const key of ['question','title','formUrl','answer','solution','route','anchor'])assert.equal(key in door,false);
@@ -80,13 +80,17 @@ test('all 24 final questions and exact Google Forms links match the approved req
  }
  assert.equal(entries[2].itemIds.length,2);
  assert.equal(entries[5].itemIds.length,7);
- assert.equal(entries[9].itemIds.length,3);
- assert.equal(entries.reduce((sum,d)=>sum+d.itemIds.length,0),19);
+ assert.equal(entries[9].itemIds.length,1);
+ assert.equal(entries.reduce((sum,d)=>sum+d.itemIds.length,0),17);
+ for(const entry of entries)assert.equal(entry.requiresItemId,[10,18,20].includes(entry.day)?entry.itemIds[0]:undefined);
 });
 test('item payloads do not contain location or solution fields',()=>{
- for(let i=1;i<=19;i++){
-  const entry=JSON.parse(fs.readFileSync(path.join(__dirname,'../data/advent/items/i'+String(i).padStart(2,'0')+'.json')));
-  assert.equal(entry.id,'i'+String(i).padStart(2,'0'));
+ const folder=path.join(__dirname,'../data/advent/items');
+ const files=fs.readdirSync(folder).filter(f=>f.endsWith('.json'));
+ assert.equal(files.length,17);assert.ok(!files.includes('i12.json')&&!files.includes('i13.json'));
+ for(const file of files){
+  const entry=JSON.parse(fs.readFileSync(path.join(folder,file)));
+  assert.equal(entry.id,file.replace('.json',''));
   for(const key of ['route','anchor','solution','answer','correctOrder'])assert.equal(key in entry,false);
  }
 });

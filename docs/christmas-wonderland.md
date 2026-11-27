@@ -21,7 +21,7 @@ Hinweise bleiben lesbar. Nach einer Änderung ggf. den Asset-Cache des Hosts
 aktualisieren.
 
 `ADVENT_UNLOCK_ALL = true` gibt alle 24 Türchen sofort frei. Bei aktivem
-Weihnachtsmodus sind dann auch alle 19 Fundobjekte außerhalb des Advents
+Weihnachtsmodus sind dann auch alle 17 Fundobjekte außerhalb des Advents
 auffindbar. Für den normalen Adventsbetrieb `false` verwenden und nach Änderungen
 die Seite neu laden. Der Demo-Modus wird im Kalender kenntlich gemacht.
 
@@ -34,7 +34,7 @@ Bewegungssteuerung pausiert vorhandene Effekte.
 ## Adventskalender 2026
 
 Die [Dokumentation der Advent-Schnitzeljagd](advent-hunt.md) beschreibt die
-**24 echten Fragen, 19 Fundstücke und das persönliche Inventar** einschließlich
+**24 echten Fragen, 17 Fundstücke und das persönliche Inventar** einschließlich
 Pflege, Tests und technischer Grenzen.
 
 Die zentrale Redaktionsdatei liegt privat außerhalb des veröffentlichten

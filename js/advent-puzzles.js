@@ -15,10 +15,8 @@
     async function render() {
       const current=++version,group=groupItems(entry.day),found=foundItems(entry.day);
       box.replaceChildren(ui.progress(found.length,group.length,entry.day===6?`${found.length} von 7 Weihnachtskugeln gefunden`:`${found.length} von ${group.length} Hinweisen gefunden`));
-      if(entry.day===10)return;
       const cards=node("div","puzzle-mini-items");box.append(cards);
-      const ordered=entry.day===10?store.order().map(id=>group.find(item=>item.id===id)):group;
-      for(const meta of ordered) {
+      for(const meta of group) {
         const known=store.isFound(meta.id),card=node(known?"button":"div",`puzzle-mini-item${known?" is-known":" is-unknown"}`);
         if(known) {
           const payload=await readItem(meta.id);
@@ -35,71 +33,59 @@
     render();return()=>{alive=false;unsubscribe();};
   }
 
-  function strategy(parent) {
+  function strategy(entry,parent) {
     const box=node("section","strategy-workbench");
-    box.setAttribute("aria-label","Strategiefragmente anordnen");
-    box.append(node("p","hunt-small","Blatt auswählen und ablegen. Ziehen oder Pfeiltasten funktionieren auch."));
+    box.setAttribute("aria-label","Spalten anordnen");
     const board=node("div","strategy-board");const status=node("p","hunt-sr-only");status.setAttribute("role","status");
-    box.append(board,status);parent.append(box);
-    let selected=null,alive=true;
+    parent.append(box);
+    let selected=null;
     function move(id,index) {
-      if(!store.isFound(id))return;
+      if(!store.isFound(entry.requiresItemId))return;
       store.move(id,index);selected=id;
-      render().then(()=>board.querySelector(`[data-fragment="${id}"]`)?.focus());
+      render();board.querySelector(`[data-fragment="${id}"]`)?.focus();
       status.textContent=`Platz ${index+1}`;
     }
-    async function render() {
+    function render() {
+      box.replaceChildren();box.hidden=!store.isFound(entry.requiresItemId);if(box.hidden)return;
+      const ciphertext=entry.question.match(/[A-Z]{9}$/)?.[0];if(!ciphertext)return;
+      box.append(node("p","hunt-small","Spalte auswählen und ablegen. Ziehen oder Pfeiltasten funktionieren auch."),board,status);
       const order=store.order();board.replaceChildren();
       for(let index=0;index<order.length;index++) {
-        const id=order[index],known=store.isFound(id),slot=node("div","strategy-slot");
+        const id=order[index],slot=node("div","strategy-slot");
         slot.dataset.position=String(index);slot.append(node("span","hunt-small",`Platz ${index+1}`));
-        const sheet=node("button",`strategy-sheet${known?"":" is-missing"}`);sheet.type="button";sheet.dataset.fragment=id;
+        const sheet=node("button","strategy-sheet");sheet.type="button";sheet.dataset.fragment=id;
         sheet.setAttribute("aria-pressed",String(selected===id));
-        if(known) {
-          const payload=await readItem(id);if(!alive)return;
-          sheet.setAttribute("aria-label",`Blatt auf Platz ${index+1} auswählen`);sheet.draggable=true;
-          if(!payload){sheet.disabled=true;sheet.append(node("small","","Hinweis gerade nicht ladbar. Türchen erneut öffnen."));}
-          else payload.content.letters.forEach(letter=>sheet.append(node("span","",letter)));
-          sheet.addEventListener("dragstart",event=>{event.dataTransfer.setData("text/plain",id);event.dataTransfer.effectAllowed="move";});
-          sheet.addEventListener("click",()=>{selected=id;board.querySelectorAll(".strategy-sheet").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.fragment===id)));status.textContent="Blatt ausgewählt. Wähle einen Zielplatz oder nutze die Pfeiltasten.";});
-          sheet.addEventListener("keydown",event=>{
-            if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;
-            event.preventDefault();move(id,(index+(event.key==="ArrowLeft"?2:1))%3);
-          });
-        } else {sheet.disabled=true;sheet.append(node("span","","?"),node("small","","Noch nicht gefunden"));}
+        sheet.setAttribute("aria-label",`Spalte auf Platz ${index+1} auswählen`);sheet.draggable=true;
+        const start=(Number(id.slice(3))-1)*3;
+        [...ciphertext.slice(start,start+3)].forEach(letter=>sheet.append(node("span","",letter)));
+        sheet.addEventListener("dragstart",event=>{event.dataTransfer.setData("text/plain",id);event.dataTransfer.effectAllowed="move";});
+        sheet.addEventListener("click",()=>{selected=id;board.querySelectorAll(".strategy-sheet").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.fragment===id)));status.textContent="Spalte ausgewählt. Wähle einen Zielplatz oder nutze die Pfeiltasten.";});
+        sheet.addEventListener("keydown",event=>{
+          if(event.key!=="ArrowLeft"&&event.key!=="ArrowRight")return;
+          event.preventDefault();move(id,(index+(event.key==="ArrowLeft"?order.length-1:1))%order.length);
+        });
         const place=node("button","strategy-place",`Hier ablegen · ${index+1}`);place.type="button";
-        place.addEventListener("click",()=>{if(selected)move(selected,index);else status.textContent="Wähle zuerst ein gefundenes Blatt aus.";});
+        place.addEventListener("click",()=>{if(selected)move(selected,index);else status.textContent="Wähle zuerst eine Spalte aus.";});
         slot.addEventListener("dragover",event=>event.preventDefault());
-        slot.addEventListener("drop",event=>{event.preventDefault();const id=event.dataTransfer.getData("text/plain");if(order.includes(id)&&store.isFound(id))move(id,index);});
+        slot.addEventListener("drop",event=>{event.preventDefault();const id=event.dataTransfer.getData("text/plain");if(order.includes(id))move(id,index);});
         slot.append(sheet,place);board.append(slot);
       }
     }
-    const unsubscribe=store.subscribe(event=>{if(event.detail.reason==="found"||event.detail.reason==="storage")render();});
-    render();return()=>{alive=false;unsubscribe();};
+    const unsubscribe=store.subscribe(event=>{if(event.detail.reason!=="order")render();});
+    render();return unsubscribe;
   }
 
-  function cipher(entry,parent) {
-    const box=node("section","puzzle-monitor");parent.append(box);let alive=true;
+  function keyClue(entry,parent) {
+    const box=node("section","puzzle-monitor");box.dataset.keyDay=String(entry.day);parent.append(box);let alive=true,version=0;
     async function render() {
-      box.replaceChildren();box.setAttribute("aria-label",entry.day===18?"Telemetrie":"Boxenfunk");
-      const meta=groupItems(entry.day)[0];
-      box.hidden=!store.isFound(meta.id);if(box.hidden)return;
-      const payload=await readItem(meta.id);if(!alive)return;
+      const current=++version;
+      box.replaceChildren();box.setAttribute("aria-label",entry.day===10?"Strategiehinweis":entry.day===18?"Telemetrie":"Boxenfunk");
+      box.hidden=!store.isFound(entry.requiresItemId);if(box.hidden)return;
+      const payload=await readItem(entry.requiresItemId);if(!alive||current!==version||!store.isFound(entry.requiresItemId))return;
       if(!payload){box.append(node("p","hunt-small","Der gesammelte Hinweis ist gerade nicht ladbar. Öffne das Türchen später erneut."));return;}
-      box.append(node("code","hunt-cipher",payload.content.cipher));
-      const help=node("details","cipher-help");help.append(node("summary","",entry.day===18?"Caesar-Hilfe öffnen":"Vigenère-Tabelle öffnen"));
-      if(entry.day===18) {
-        help.append(node("p","hunt-small","Verschiebe die zweite Alphabetreihe und vergleiche die Buchstaben."));
-        const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";let shift=0;
-        const line=node("code","alphabet-row",alphabet),rotated=node("code","alphabet-row",alphabet),value=node("span","hunt-small","Verschiebung: 0");
-        for(const [row,name] of [[line,"Ausgangsalphabet"],[rotated,"Verschobenes Alphabet"]]){row.tabIndex=0;row.setAttribute("role","region");row.setAttribute("aria-label",`${name}, horizontal scrollbar`);}
-        const controls=node("div","cipher-controls");
-        for(const [text,step] of [["← Alphabet verschieben",-1],["Alphabet verschieben →",1]]) {
-          const button=node("button","hunt-button",text);button.type="button";
-          button.addEventListener("click",()=>{shift=(shift+step+26)%26;rotated.textContent=alphabet.slice(shift)+alphabet.slice(0,shift);value.textContent=`Verschiebung: ${shift}`;});controls.append(button);
-        }
-        help.append(line,rotated,controls,value);
-      } else {
+      box.append(node("p","hunt-clue-text",payload.content.text));
+      if(entry.type==="vigenere") {
+        const help=node("details","cipher-help");help.append(node("summary","","Vigenère-Tabelle öffnen"));
         help.append(node("p","hunt-small","A zählt als 1. Wähle die Zeile des Schlüsselbuchstabens, suche das verschlüsselte Zeichen und lies oben den Buchstaben ab."));
         const wrapper=node("div","vigenere-scroll");wrapper.tabIndex=0;wrapper.setAttribute("role","region");wrapper.setAttribute("aria-label","Vigenère-Tabelle, horizontal scrollbar");
         const table=node("table","vigenere-table");const caption=node("caption","hunt-sr-only","Vigenère-Tabelle mit A = 1");table.append(caption);
@@ -108,11 +94,28 @@
         const tbody=node("tbody");
         [...abc].forEach((c,i)=>{const row=node("tr"),th=node("th","",c);th.scope="row";row.append(th);[...abc].forEach((_,j)=>row.append(node("td","",abc[(i+j+1)%26])));tbody.append(row);});
         table.append(tbody);wrapper.append(table);help.append(wrapper);
+        box.append(help);
       }
-      box.append(help);
     }
     const unsubscribe=store.subscribe(event=>{if(event.detail.reason!=="order")render();});render();
     return()=>{alive=false;unsubscribe();};
+  }
+
+  function answer(entry,parent) {
+    const footer=node("div","puzzle-answer");parent.append(footer);
+    function render() {
+      footer.replaceChildren();
+      const locked=entry.requiresItemId&&!store.isFound(entry.requiresItemId),url=window.KRLAdvent.answerFormUrl(entry.formUrl);
+      if(url&&!locked) {
+        const link=node("a","advent-answer-link","Antwort einreichen");link.href=url;link.target="_blank";link.rel="noopener noreferrer";footer.append(link);
+      } else {
+        const button=node("button","advent-answer-link","Antwort einreichen");button.type="button";button.disabled=true;footer.append(button);
+        if(locked) {
+          const hint=node("p","hunt-small","Finde zuerst den versteckten Schlüssel.");hint.id="advent-key-status";button.setAttribute("aria-describedby",hint.id);footer.append(hint);
+        }
+      }
+    }
+    const unsubscribe=store.subscribe(event=>{if(event.detail.reason!=="order")render();});render();return unsubscribe;
   }
 
   function mount(entry,parent) {
@@ -126,19 +129,13 @@
       const hint=node("details","puzzle-hint");hint.append(node("summary","","Hinweis anzeigen"));
       entry.hints.forEach(text=>hint.append(node("p","hunt-small",text)));parent.append(hint);
     }
-    if([8,13,19,24].includes(entry.day)) {
+    if(entry.day===13) {
       const rules=node("a","hunt-text-link","F1-Regelwerk");rules.href="/f1/regelwerk";parent.append(rules);
     }
     if(entry.itemIds.length)cleanups.push(collection(entry,parent));
-    if(entry.type==="strategy")cleanups.push(strategy(parent));
-    if(entry.type==="caesar"||entry.type==="vigenere")cleanups.push(cipher(entry,parent));
-    const footer=node("div","puzzle-answer");const url=window.KRLAdvent.answerFormUrl(entry.formUrl);
-    if(url) {
-      const link=node("a","advent-answer-link","Antwort einreichen");link.href=url;link.target="_blank";link.rel="noopener noreferrer";footer.append(link);
-    } else {
-      const button=node("button","advent-answer-link","Antwort einreichen");button.type="button";button.disabled=true;footer.append(button);
-    }
-    parent.append(footer);return()=>cleanups.forEach(fn=>fn());
+    if(entry.requiresItemId)cleanups.push(keyClue(entry,parent));
+    if(entry.type==="strategy")cleanups.push(strategy(entry,parent));
+    cleanups.push(answer(entry,parent));return()=>cleanups.forEach(fn=>fn());
   }
 
   function inventory() {
@@ -157,8 +154,7 @@
         heading.append(node("h3","",`Türchen ${day} · ${all.filter(i=>store.isFound(i.id)).length}/${all.length}`));
         const open=node("button","hunt-text-button","Rätsel ansehen");open.type="button";open.addEventListener("click",()=>window.dispatchEvent(new CustomEvent("advent:open",{detail:{day,invoker:open}})));heading.append(open);section.append(heading);
         const list=node("div","inventory-cards");section.append(list);groups.append(section);
-        const ordered=day===10?store.order().map(id=>selected.find(i=>i.id===id)).filter(Boolean):selected;
-        for(const meta of ordered) {
+        for(const meta of selected) {
           const known=store.isFound(meta.id),card=node(known?"button":"div",`inventory-card${known?" is-known":" is-unknown"}`);card.dataset.inventoryItem=meta.id;
           if(known) {
             const payload=await readItem(meta.id);if(current!==version)return;

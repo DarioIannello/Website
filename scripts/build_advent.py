@@ -27,8 +27,8 @@ def build(source, release=None):
     year, doors, items = data["year"], data["doors"], data["items"]
     if len(doors) != 24 or sorted(d["day"] for d in doors) != list(range(1, 25)):
         raise ValueError("Exactly 24 unique days required")
-    if len(items) != 19 or len({i["id"] for i in items}) != 19:
-        raise ValueError("Exactly 19 unique items required")
+    if not items or len({i["id"] for i in items}) != len(items):
+        raise ValueError("Unique item IDs required")
     routes = {"/": "index.html"}
     for line in (ROOT / "_redirects").read_text().splitlines():
         if line.strip() and not line.lstrip().startswith("#"):
@@ -43,6 +43,8 @@ def build(source, release=None):
         for item_id in entry["itemIds"]:
             if by_id[item_id]["day"] != entry["day"]:
                 raise ValueError("Item/day mismatch")
+        if entry.get("requiresItemId") and entry["requiresItemId"] not in entry["itemIds"]:
+            raise ValueError("Required key must belong to the same door")
     for item in items:
         if not re.fullmatch(r"i\d{2}", item["id"]) or item["route"] not in routes:
             raise ValueError("Use neutral IDs and existing routes")
@@ -55,6 +57,10 @@ def build(source, release=None):
     for kind, entries in (("days", doors), ("items", items)):
         folder = output / kind
         folder.mkdir(parents=True, exist_ok=True)
+        expected = {f'{entry["id"]}.json' for entry in entries}
+        for stale in folder.glob("*.json"):
+            if stale.name not in expected:
+                stale.unlink()
         for entry in entries:
             path = folder / f'{entry["id"]}.json'
             if release and date.fromisoformat(entry["unlockDate"]) > release:
@@ -62,6 +68,8 @@ def build(source, release=None):
                 continue
             if kind == "days":
                 payload = {key: entry[key] for key in ("id", "day", "unlockDate", "title", "question", "type", "hints", "formUrl", "itemIds", "design")}
+                if entry.get("requiresItemId"):
+                    payload["requiresItemId"] = entry["requiresItemId"]
             else:
                 payload = {key: entry[key] for key in ("id", "day", "type", "content", "illustration")}
                 payload.update({key: entry[key] for key in ("color", "pattern") if key in entry})
@@ -75,10 +83,24 @@ def build(source, release=None):
         + "globalThis.ADVENT_CATALOG = " + json.dumps(catalog, ensure_ascii=False, indent=2) + ";\n", encoding="utf-8")
 
     placements = {}
-    for number, route in enumerate(sorted({item["route"] for item in items}), 1):
-        token = f"p{number:02}"
+    existing = {}
+    reserved = {path.stem for path in (output / "places").glob("p*.json")}
+    for route, file in routes.items():
+        match = re.search(r'data-advent-place="(p\d{2})"', (ROOT / file).read_text(encoding="utf-8"))
+        if match:
+            existing[route] = match.group(1)
+            reserved.add(match.group(1))
+    next_number = max((int(token[1:]) for token in reserved), default=0)
+    for route in sorted({item["route"] for item in items}):
+        token = existing.get(route)
+        if not token:
+            next_number += 1
+            token = f"p{next_number:02}"
         placements[route] = token
         write_json(output / "places" / f"{token}.json", [{key: i[key] for key in ("id", "day", "type", "anchor", "position")} for i in items if i["route"] == route])
+    for stale in (output / "places").glob("*.json"):
+        if stale.stem not in placements.values():
+            stale.unlink()
     pages = [ROOT / "index.html", *sorted((ROOT / "pages").rglob("*.html"))]
     reverse = {file: route for route, file in routes.items()}
     for page in pages:

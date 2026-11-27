@@ -37,7 +37,8 @@
 .hunt-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
 .hunt-detail-body { clear: both; padding-top: .5rem; }
 .hunt-detail-dialog > .hunt-sr-only { margin: -1px !important; }
-.puzzle-monitor[hidden] { display: none; }
+.puzzle-monitor[hidden],.strategy-workbench[hidden] { display: none; }
+.puzzle-monitor[data-key-day='18'] > .hunt-clue-text,.hunt-detail-dialog[data-kind='usb'] .hunt-clue-text { font-family: monospace; font-size: 1rem; padding: 1rem; color: #e0d098; background: #10232b; border-left: 3px dashed #819a89; border-radius: 4px; }
 .advent-grid { display: block; }
 .advent-week { --week-tone: #dba37f; margin-bottom: 2rem; }
 .advent-week--ice { --week-tone: #b6d4e6; }
@@ -96,8 +97,6 @@ button.puzzle-mini-item { cursor: pointer; }
 .strategy-sheet.is-missing { color: var(--muted); background: #263d42; border-style: dashed; cursor: default; }
 .strategy-sheet small { font: .65rem/1.5 sans-serif; padding: .4rem; }
 .strategy-place { width: 100%; font-size: .68rem; padding: .5rem .2rem; }
-.alphabet-row { display: block; padding: .8rem; max-width: 100%; overflow-x: auto; white-space: pre; background: #162e35; color: #e4d9b7; font: .85rem/1.7 monospace; letter-spacing: .16em; }
-.cipher-controls { display: flex; gap: .6rem; flex-wrap: wrap; margin-block: .75rem; }
 .vigenere-scroll { width: 100%; max-width: 100%; overflow: auto; max-height: 350px; margin-top: 1rem; }
 .vigenere-table { border-collapse: collapse; width: max-content; color: var(--paper,#f0eee6); font: .73rem/1.5 monospace; }
 .vigenere-table th,.vigenere-table td { min-width: 24px; height: 24px; padding: .2rem; border: 1px solid #5a716b; text-align: center; }
