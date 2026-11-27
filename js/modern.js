@@ -1,20 +1,6 @@
 /* Shared progressive enhancements. Works on all static HTML pages. */
 (() => {
-  // One passive, frame-coalesced progress listener; no per-page duplicates.
-  const progressBar = document.getElementById("progressBar");
-  if (progressBar) {
-    let queued = false;
-    const paint = () => {
-      queued = false;
-      const extent = document.documentElement.scrollHeight - window.innerHeight;
-      progressBar.style.transform = `scaleX(${extent > 0 ? Math.min(1, window.scrollY / extent) : 0})`;
-    };
-    window.addEventListener("scroll", () => {
-      if (!queued) { queued = true; requestAnimationFrame(paint); }
-    }, { passive: true });
-    window.addEventListener("resize", paint);
-    paint();
-  }
+  // The shared scroll provider owns the progress bar and its frame scheduling.
 
   const homeBanner = document.querySelector(".home-opening-image");
   const header = document.querySelector("body > header");
