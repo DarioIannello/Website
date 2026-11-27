@@ -22,6 +22,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+          cache: npm
+      - name: Install pinned build dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify committed assets and create production artifact
+        run: |
+          npm run check:build
+          npm run build
       - name: Existing tests and site integrity
         run: python3 -m unittest discover -s tests -p 'test_*.py' -v
       - name: Seasonal configuration and calendar rules
@@ -29,6 +36,7 @@ jobs:
           node tests/christmas-theme.test.cjs
           node tests/christmas-animation.test.cjs
           node tests/advent-calendar.test.cjs
+          node tests/scroll-provider.test.cjs
       - name: JavaScript syntax
         run: |
           for source in js/*.js data/advent-questions.js; do

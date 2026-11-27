@@ -1,0 +1,37 @@
+/* Lenis owns vertical smoothing. The document itself remains the scroll root. */
+html { scrollbar-gutter: stable; }
+html.krl-scroll-managed { scroll-behavior: auto !important; }
+html.lenis.lenis-stopped,html.krl-scroll-locked { overflow: hidden; }
+html.lenis.lenis-smooth iframe { pointer-events: auto; }
+dialog,.dropdown-content,.nav-links.open,.vigenere-scroll { overscroll-behavior: contain; }
+
+/* Disable the old fly-in transforms and CSS view timelines only on elements
+   managed here. Marquees, dialog animations and Christmas decorations remain. */
+html.krl-scroll-managed .fly-in { opacity: 1; transform: none; }
+html.krl-scroll-managed [data-scroll-reveal] {
+  animation: none !important;
+  translate: 0 var(--parallax-y,0px);
+  transition: var(--scroll-base-transition,color 0s), opacity .42s ease var(--scroll-delay,0ms), translate .48s cubic-bezier(.2,.6,.3,1) var(--scroll-delay,0ms), scale .5s ease;
+}
+html.krl-motion-on [data-scroll-reveal].scroll-pending { opacity: 0; translate: 0 calc(10px + var(--parallax-y,0px)); }
+html.krl-motion-on [data-scroll-reveal='heading'].scroll-pending { translate: 0 8px; }
+html.krl-motion-on [data-scroll-reveal='media'].scroll-pending { translate: 0 var(--parallax-y,0px); scale: .985; }
+html.krl-motion-on [data-scroll-reveal='copy'].scroll-pending { translate: 0 6px; }
+html.krl-motion-on [data-scroll-parallax] {
+  translate: 0 var(--parallax-y,0px);
+  /* Follow the scroll frame directly; a translate transition would keep
+     chasing a new destination on every frame. Reveal still fades/scales. */
+  transition: opacity .42s ease, scale .5s ease;
+}
+html.krl-scroll-managed:not(.krl-motion-on) [data-scroll-reveal] { opacity: 1; translate: none; scale: none; transition: none; }
+html.krl-scroll-managed:not(.krl-motion-on) [data-scroll-parallax] { translate: none; }
+@media (pointer: coarse),(max-width:1023px) {
+  html.krl-motion-on [data-scroll-parallax] { translate: none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  html.krl-scroll-managed [data-scroll-reveal],html.krl-scroll-managed [data-scroll-parallax] { opacity: 1; translate: none; scale: none; transition: none; }
+}
+@media print {
+  html.krl-scroll-managed,html.lenis.lenis-stopped { overflow: visible !important; }
+  html.krl-scroll-managed [data-scroll-reveal],html.krl-scroll-managed [data-scroll-parallax] { opacity: 1 !important; translate: none !important; scale: none !important; transition: none !important; }
+}

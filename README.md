@@ -1,7 +1,8 @@
 # Katzes Racing League
 
-Statische KRL-Website mit HTML, CSS und JavaScript. Kein Build und keine
-npm-/pip-Abhängigkeiten für die Website oder ihre Unit-Tests erforderlich.
+Statische KRL-Website mit HTML, CSS und JavaScript. Der gemeinsame
+Smooth-Scroll-Provider verwendet die offizielle React-Integration von Lenis.
+Seine fertigen Assets sind eingecheckt: Zum lokalen Ausliefern reicht Python.
 Python 3.12 und Node 24 werden für Entwicklung und Prüfungen verwendet.
 
 ```sh
@@ -13,11 +14,23 @@ Der Entwicklungsserver unterstützt die vorhandenen öffentlichen Routen aus
 Routendatei den Server neu starten; HTML/CSS/JS werden direkt aus dem Checkout
 ausgeliefert.
 
+Nach Änderungen unter `src/scroll/` und nach HTML-Exporten:
+
+```sh
+npm ci --ignore-scripts --no-audit --no-fund
+npm run build
+npm run check:build
+python3 scripts/serve.py --directory dist --port 3001
+```
+
+`npm run build` erzeugt die gemeinsamen JS-/CSS-Dateien, bindet sie einmal in
+alle öffentlichen HTML-Seiten ein und erstellt das statische Deployment unter
+`dist/`. Die [Scroll-Dokumentation](docs/scroll-effects.md) beschreibt Architektur,
+Bedienung, Abhängigkeiten und Browserprüfungen.
+
 ```sh
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -p 'test_*.py'
-node tests/christmas-theme.test.cjs
-node tests/christmas-animation.test.cjs
-node tests/advent-calendar.test.cjs
+npm test
 ```
 
 Christmas Edition und Adventsjahr: [`js/site-config.js`](js/site-config.js).
