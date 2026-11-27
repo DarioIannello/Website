@@ -2,7 +2,7 @@
 (() => {
   const CHRISTMAS_ENABLED = true;
   const ADVENT_YEAR = 2026;
-  const ADVENT_UNLOCK_ALL = true; // true = Demo: alle Türchen und Fundobjekte; false = Freigabe nach Datum
+  const ADVENT_UNLOCK_ALL = false; // true = Demo: alle Türchen und Fundobjekte; false = Freigabe nach Datum
   globalThis.KRL_CONFIG = Object.freeze({
     christmasEnabled: CHRISTMAS_ENABLED,
     adventYear: ADVENT_YEAR,
