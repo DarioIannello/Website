@@ -3,8 +3,7 @@
   "day": 3,
   "type": "gift",
   "content": {
-    "outline": "map02",
-    "text": "Ein zweites Streckenlayout. Vergleiche es mit deinem anderen Fund."
+    "outline": "map02"
   },
   "illustration": "gift"
 }

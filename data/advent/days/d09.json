@@ -3,10 +3,10 @@
   "day": 9,
   "unlockDate": "2026-12-09",
   "title": "Die große Rennstatistik",
-  "question": "Wie viele Rennen wurden in der KRL-Geschichte (F1) bisher gefahren?\n\nEs zählen ausschließlich Saisonrennen.",
+  "question": "Wie viele Rennen wurden in der KRL Geschichte (F1) bisher gefahren? (Nur Saisonrennen)",
   "type": "question",
   "hints": [],
-  "formUrl": "",
+  "formUrl": "https://forms.gle/5zRkML8ahdVph4449",
   "itemIds": [],
   "design": "counter"
 }

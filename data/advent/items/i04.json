@@ -3,8 +3,7 @@
   "day": 6,
   "type": "ornament",
   "content": {
-    "name": "rubeN",
-    "text": "Ein Name aus der Geschichte der KRL-Ligaleitung."
+    "name": "rubeN"
   },
   "illustration": "ornament",
   "color": "#d0af65",

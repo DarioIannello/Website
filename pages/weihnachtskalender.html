@@ -149,32 +149,24 @@
       <section class="advent-hero" aria-labelledby="advent-title">
         <img srcset="/resources/optimized/KRL_Community4-160.webp 160w, /resources/optimized/KRL_Community4-320.webp 320w" sizes="(max-width: 640px) 128px, 240px" decoding="async" class="advent-hero-logo" src="/resources/pictures/general/krllogos/KRL_Community4.png" alt="Katzes Racing League" width="70" height="70" />
         <span class="eyebrow">KRL COMMUNITY · ADVENT <span data-advent-year>2026</span></span>
-        <h1 id="advent-title">24 Tage.<br /><span>Gemeinsam am Start.</span></h1>
-        <p>Eine kleine Auszeit von der Ideallinie. Entdecke jeden Dezembertag ein neues Türchen – mit Vorfreude, Gemeinschaft und einer Portion KRL.</p>
+        <h1 id="advent-title">Adventskalender<br /><span data-advent-year>2026</span></h1>
       </section>
       <img class="advent-landscape" data-seasonal data-seasonal-src="/resources/illustrations/winter-calendar.svg" alt="" aria-hidden="true" width="1200" height="610" />
       <section class="advent-board" aria-labelledby="advent-board-title">
         <div class="advent-toolbar">
-          <h2 id="advent-board-title">DEINE DEZEMBER-BOXENGASSE</h2>
-          <span id="advent-progress">24 Türchen · 1.–24. Dezember</span>
+          <h2 id="advent-board-title" class="hunt-sr-only">Türchen</h2>
+          <span id="advent-progress" role="progressbar" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0">0/24</span>
         </div>
-        <p id="advent-status" class="advent-status" role="status" aria-live="polite" aria-atomic="true">Ab dem 1. Dezember <span data-advent-year>2026</span> geht es los.</p>
-        <div id="advent-grid" class="advent-grid" aria-label="24 Adventskalendertürchen"></div>
+        <p id="advent-status" class="advent-status" role="status" aria-live="polite" aria-atomic="true">Ab 01.12.<span data-advent-year>2026</span></p>
+        <div id="advent-grid" class="advent-grid" role="group" aria-label="24 Adventskalendertürchen"></div>
         <noscript><p>Bitte aktiviere JavaScript, um die Türchen zu öffnen.</p></noscript>
-        <p class="advent-footnote" id="advent-unlock-note">Bereits verfügbare Türchen bleiben offen – auch nach Weihnachten.</p>
       </section>
       <section class="hunt-inventory" id="weihnachtsinventar" aria-labelledby="inventory-title">
-        <div class="inventory-heading"><div><span class="eyebrow">Deine persönliche Sammlung</span><h2 id="inventory-title" tabindex="-1">Dein Weihnachtsinventar</h2></div>
+        <div class="inventory-heading"><div><h2 id="inventory-title" tabindex="-1">Dein Weihnachtsinventar</h2></div>
           <label class="inventory-filter">Gegenstände anzeigen<select id="inventory-filter"><option value="all">Alle verfügbaren</option><option value="found">Gefundene</option><option value="missing">Noch nicht gefundene</option></select></label>
         </div>
         <div id="inventory-status" aria-live="polite"></div>
-        <p class="hunt-small">19 Fundstücke warten auf der KRL-Webseite. Deine Funde merkt sich dieser Browser, auch nach Weihnachten. Antworten werden hier weder gespeichert noch bewertet.</p>
         <div id="inventory-groups"></div>
-      </section>
-      <section class="advent-explainer" aria-label="Gut zu wissen">
-        <article><h2>24 Türchen, 24 Fragen</h2><p>Motorsport, KRL-Geschichte und versteckte Hinweise: Entdecke jeden Tag eine andere Akte.</p></article>
-        <article><h2>Dein Dezember, dein Tempo</h2><p>Du hast einen Tag verpasst? Kein Problem. Alle freigeschalteten Türchen kannst du jederzeit wieder ansehen. Dieser Browser merkt sich deine geöffneten Türen.</p></article>
-        <article><h2>Antworten separat abgeben</h2><p>Jedes Türchen hat sein eigenes Google-Formular. Sobald es hinterlegt ist, öffnet „Antwort einreichen“ das Formular in einem neuen Tab.</p></article>
       </section>
       <dialog id="advent-dialog" class="advent-dialog" aria-labelledby="advent-dialog-title" aria-describedby="advent-dialog-date">
         <button type="button" class="advent-close" aria-label="Türchen schließen">×</button>

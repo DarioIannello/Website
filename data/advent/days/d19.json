@@ -3,10 +3,10 @@
   "day": 19,
   "unlockDate": "2026-12-19",
   "title": "Das verlassene Cockpit",
-  "question": "Ein Stammfahrer verschwindet.\n\nDas erste leere Wochenende verzeiht man ihm, das zweite auch, beim dritten schaut man schon schief.\n\nAb welcher Abwesenheit darf sein Cockpit ganz offiziell jemand anderem gehören?",
+  "question": "Ein Stammfahrer verschwindet. Das erste leere Wochenende verzeiht man ihm, das zweite auch, beim dritten schaut man schon schief. Ab welcher Abwesenheit darf sein Cockpit ganz offiziell jemand anderem gehören?",
   "type": "question",
   "hints": [],
-  "formUrl": "",
+  "formUrl": "https://forms.gle/rn1AdfaTjBtZNsAp9",
   "itemIds": [],
   "design": "cockpit"
 }

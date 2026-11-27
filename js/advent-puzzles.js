@@ -23,15 +23,13 @@
         if(known) {
           const payload=await readItem(meta.id);
           if(!alive||current!==version)return;
-          card.type="button";card.append(art(meta.type,payload),node("span","",payload?.content?.name||label(meta)));
+          card.type="button";card.setAttribute("aria-label",`${payload?.content?.name||label(meta)} ansehen`);card.append(art(meta.type,payload));
           card.addEventListener("click",()=>ui.openItem(meta.id,card));
         } else {
-          card.append(art(meta.type),node("span","","?"));card.setAttribute("aria-label",`${label(meta)} noch nicht gefunden`);
+          card.append(art(meta.type),node("span","","?"));card.setAttribute("role","img");card.setAttribute("aria-label",`${label(meta)} noch nicht gefunden`);
         }
         cards.append(card);
       }
-      if(found.length===group.length)box.append(node("p","hunt-small","Alle Gegenstände dieses Türchens sind gesammelt. Die Rätsellösung bestimmst du selbst."));
-      else box.append(node("p","hunt-small","Erkunde die KRL-Webseite. Fundorte und noch nicht entdeckte Inhalte werden hier nicht verraten."));
     }
     const unsubscribe=store.subscribe(event=>{if(event.detail.reason!=="order")render();});
     render();return()=>{alive=false;unsubscribe();};
@@ -39,15 +37,16 @@
 
   function strategy(parent) {
     const box=node("section","strategy-workbench");
-    box.append(node("h3","","Dein Strategieplan"),node("p","hunt-small","Verschiebe gefundene Blätter per Ziehen oder wähle ein Blatt und danach einen Platz. Alternativ funktionieren die Pfeiltasten nach Auswahl eines Blattes. Es gibt keine automatische Auswertung."));
-    const board=node("div","strategy-board");const status=node("p","hunt-small");status.setAttribute("role","status");
+    box.setAttribute("aria-label","Strategiefragmente anordnen");
+    box.append(node("p","hunt-small","Blatt auswählen und ablegen. Ziehen oder Pfeiltasten funktionieren auch."));
+    const board=node("div","strategy-board");const status=node("p","hunt-sr-only");status.setAttribute("role","status");
     box.append(board,status);parent.append(box);
     let selected=null,alive=true;
     function move(id,index) {
       if(!store.isFound(id))return;
       store.move(id,index);selected=id;
       render().then(()=>board.querySelector(`[data-fragment="${id}"]`)?.focus());
-      status.textContent=`Blatt auf Platz ${index+1} verschoben. Lies die Zeilen selbst.`;
+      status.textContent=`Platz ${index+1}`;
     }
     async function render() {
       const order=store.order();board.replaceChildren();
@@ -82,15 +81,15 @@
   function cipher(entry,parent) {
     const box=node("section","puzzle-monitor");parent.append(box);let alive=true;
     async function render() {
-      box.replaceChildren(node("h3","",entry.day===18?"Beschädigte Telemetrie":"Boxenfunk-Konsole"));
+      box.replaceChildren();box.setAttribute("aria-label",entry.day===18?"Telemetrie":"Boxenfunk");
       const meta=groupItems(entry.day)[0];
-      if(!store.isFound(meta.id)){box.append(node("p","hunt-small",entry.day===18?"Das Datenpaket bleibt verborgen, bis du den USB-Stick gefunden hast.":"Die Nachricht bleibt verborgen, bis du das Funkgerät gefunden hast."));return;}
+      box.hidden=!store.isFound(meta.id);if(box.hidden)return;
       const payload=await readItem(meta.id);if(!alive)return;
       if(!payload){box.append(node("p","hunt-small","Der gesammelte Hinweis ist gerade nicht ladbar. Öffne das Türchen später erneut."));return;}
       box.append(node("code","hunt-cipher",payload.content.cipher));
       const help=node("details","cipher-help");help.append(node("summary","",entry.day===18?"Caesar-Hilfe öffnen":"Vigenère-Tabelle öffnen"));
       if(entry.day===18) {
-        help.append(node("p","hunt-small","Bei einer Caesar-Verschiebung werden die Buchstaben im Alphabet versetzt. Bewege die zweite Reihe und vergleiche Zeichen einzeln. Die Nachricht wird hier nicht automatisch entschlüsselt."));
+        help.append(node("p","hunt-small","Verschiebe die zweite Alphabetreihe und vergleiche die Buchstaben."));
         const alphabet="ABCDEFGHIJKLMNOPQRSTUVWXYZ";let shift=0;
         const line=node("code","alphabet-row",alphabet),rotated=node("code","alphabet-row",alphabet),value=node("span","hunt-small","Verschiebung: 0");
         for(const [row,name] of [[line,"Ausgangsalphabet"],[rotated,"Verschobenes Alphabet"]]){row.tabIndex=0;row.setAttribute("role","region");row.setAttribute("aria-label",`${name}, horizontal scrollbar`);}
@@ -101,13 +100,13 @@
         }
         help.append(line,rotated,controls,value);
       } else {
-        help.append(node("p","hunt-small","Wiederhole dein Schlüsselwort unter der Nachricht. Wähle für jedes Zeichen die Zeile seines Schlüsselbuchstabens, suche dort den Nachrichtenbuchstaben und lies den ursprünglichen Buchstaben im Spaltenkopf. Diese Tabelle wertet keine Antwort aus."));
+        help.append(node("p","hunt-small","A zählt als 1. Wähle die Zeile des Schlüsselbuchstabens, suche das verschlüsselte Zeichen und lies oben den Buchstaben ab."));
         const wrapper=node("div","vigenere-scroll");wrapper.tabIndex=0;wrapper.setAttribute("role","region");wrapper.setAttribute("aria-label","Vigenère-Tabelle, horizontal scrollbar");
-        const table=node("table","vigenere-table");table.append(node("caption","","Manuelle Buchstabentabelle"));
+        const table=node("table","vigenere-table");const caption=node("caption","hunt-sr-only","Vigenère-Tabelle mit A = 1");table.append(caption);
         const abc="ABCDEFGHIJKLMNOPQRSTUVWXYZ",thead=node("thead"),head=node("tr");head.append(node("th","","↘"));
         [...abc].forEach(c=>{const th=node("th","",c);th.scope="col";head.append(th);});thead.append(head);table.append(thead);
         const tbody=node("tbody");
-        [...abc].forEach((c,i)=>{const row=node("tr"),th=node("th","",c);th.scope="row";row.append(th);[...abc].forEach((_,j)=>row.append(node("td","",abc[(i+j)%26])));tbody.append(row);});
+        [...abc].forEach((c,i)=>{const row=node("tr"),th=node("th","",c);th.scope="row";row.append(th);[...abc].forEach((_,j)=>row.append(node("td","",abc[(i+j+1)%26])));tbody.append(row);});
         table.append(tbody);wrapper.append(table);help.append(wrapper);
       }
       box.append(help);
@@ -119,7 +118,7 @@
   function mount(entry,parent) {
     const cleanups=[];
     const cover=node("div",`puzzle-cover puzzle-cover--${entry.design}`);cover.setAttribute("aria-hidden","true");
-    cover.append(art(entry.design),node("span","puzzle-cover-label",entry.day===10?"CONFIDENTIAL · STRATEGIEAKTE":entry.day===5?"TELEMETRIE · FAHRER VERDECKT":entry.day===13?"RENNLEITUNG · NORDPOL":entry.itemIds.length?"KRL · AUF SPURENSUCHE":"KRL · MOTORSPORTAKTE"));
+    cover.append(art(entry.design));
     if(entry.day===8||entry.day===24)cover.append(art("gift"));
     if(entry.day===2)cover.append(art("historic-cup"));
     parent.append(cover,node("p","advent-question-text",entry.question));
@@ -128,7 +127,7 @@
       entry.hints.forEach(text=>hint.append(node("p","hunt-small",text)));parent.append(hint);
     }
     if([8,13,19,24].includes(entry.day)) {
-      const rules=node("a","hunt-text-link","Im F1-Regelwerk recherchieren →");rules.href="/f1/regelwerk";parent.append(rules);
+      const rules=node("a","hunt-text-link","F1-Regelwerk");rules.href="/f1/regelwerk";parent.append(rules);
     }
     if(entry.itemIds.length)cleanups.push(collection(entry,parent));
     if(entry.type==="strategy")cleanups.push(strategy(parent));
@@ -136,10 +135,8 @@
     const footer=node("div","puzzle-answer");const url=window.KRLAdvent.answerFormUrl(entry.formUrl);
     if(url) {
       const link=node("a","advent-answer-link","Antwort einreichen");link.href=url;link.target="_blank";link.rel="noopener noreferrer";footer.append(link);
-      footer.append(node("p","hunt-small","Öffnet das zugehörige Google-Formular in einem neuen Tab. Hier werden keine Antworten übermittelt oder bewertet."));
     } else {
-      const button=node("button","advent-answer-link","Antwort einreichen");button.type="button";button.disabled=true;button.setAttribute("aria-describedby","advent-form-status");
-      const text=node("p","hunt-small","Die Antwortabgabe ist noch nicht verfügbar.");text.id="advent-form-status";footer.append(button,text);
+      const button=node("button","advent-answer-link","Antwort einreichen");button.type="button";button.disabled=true;footer.append(button);
     }
     parent.append(footer);return()=>cleanups.forEach(fn=>fn());
   }
@@ -150,9 +147,9 @@
     let version=0;
     async function render() {
       const current=++version,available=store.available(),count=available.filter(item=>store.isFound(item.id)).length;
-      status.replaceChildren(ui.progress(count,available.length,`${count} von ${available.length} verfügbaren Gegenständen gefunden`),node("span","hunt-small",`Insgesamt ${store.catalog.items.length} Gegenstände im Adventskalender`));
+      status.replaceChildren(ui.progress(count,available.length,`${count} von ${available.length} verfügbaren Gegenständen gefunden`),node("span","hunt-small",`${store.catalog.items.length} insgesamt`));
       groups.replaceChildren();
-      if(!available.length){groups.append(node("p","hunt-small","Dein Inventar wartet auf den Dezember. Zukünftige Gegenstände werden noch nicht angezeigt."));return;}
+      if(!available.length)return;
       for(const day of [...new Set(available.map(item=>item.day))]) {
         const all=available.filter(item=>item.day===day),selected=all.filter(item=>filter.value==="all"||(filter.value==="found"?store.isFound(item.id):!store.isFound(item.id)));
         if(!selected.length)continue;
@@ -165,13 +162,12 @@
           const known=store.isFound(meta.id),card=node(known?"button":"div",`inventory-card${known?" is-known":" is-unknown"}`);card.dataset.inventoryItem=meta.id;
           if(known) {
             const payload=await readItem(meta.id);if(current!==version)return;
-            card.type="button";card.append(art(meta.type,payload),node("strong","",payload?.content?.name||label(meta)),node("span","hunt-small","Gefunden · Hinweis ansehen"));
+            card.type="button";card.setAttribute("aria-label",`${payload?.content?.name||label(meta)} ansehen`);card.append(art(meta.type,payload));
             card.addEventListener("click",()=>ui.openItem(meta.id,card));
-          } else {card.append(art(meta.type),node("strong","","?"),node("span","hunt-small",`${label(meta)} · noch nicht gefunden`));}
+          } else {card.setAttribute("role","img");card.setAttribute("aria-label",`${label(meta)} noch nicht gefunden`);card.append(art(meta.type),node("strong","","?"));}
           list.append(card);
         }
       }
-      if(!groups.children.length)groups.append(node("p","hunt-small","Für diesen Filter gibt es noch keine Gegenstände."));
     }
     filter.addEventListener("change",render);store.subscribe(event=>{if(event.detail.reason!=="order")render();});render();
   }

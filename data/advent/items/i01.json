@@ -3,8 +3,7 @@
   "day": 3,
   "type": "gift",
   "content": {
-    "outline": "map01",
-    "text": "Ein Streckenlayout – ganz ohne Namen. Erkennst du den Kurs?"
+    "outline": "map01"
   },
   "illustration": "gift"
 }

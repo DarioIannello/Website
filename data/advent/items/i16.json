@@ -3,8 +3,7 @@
   "day": 18,
   "type": "usb",
   "content": {
-    "cipher": "EVMBOZXO",
-    "text": "Ein beschädigtes Telemetriepaket. Jedes Zeichen wurde um drei Sekunden im Alphabet zurückgesetzt."
+    "cipher": "EVMBOZXO"
   },
   "illustration": "usb"
 }

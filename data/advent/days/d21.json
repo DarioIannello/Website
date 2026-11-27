@@ -3,12 +3,10 @@
   "day": 21,
   "unlockDate": "2026-12-21",
   "title": "Der erste Triumph",
-  "question": "Auch der Gründer der KRL musste sich seinen Platz ganz oben auf dem Podium erkämpfen.\n\nAuf welcher Rennstrecke und in welchem Jahr gelang ihm dieser Sieg?",
+  "question": "Auch der Gründer der KRL musste sich seinen Platz ganz oben auf dem Podium erkämpfen. Auf welcher Rennstrecke und in welchem Jahr gelang ihm dieser Sieg?",
   "type": "hunt",
-  "hints": [
-    "Auf der KRL-Webseite haben sich Hinweise zu diesem Rätsel versteckt. Erkunde die verschiedenen Bereiche und sammle die Gegenstände."
-  ],
-  "formUrl": "",
+  "hints": [],
+  "formUrl": "https://forms.gle/GpWnTgQrYJSBQRjv8",
   "itemIds": [
     "i18"
   ],

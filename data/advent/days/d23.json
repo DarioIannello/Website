@@ -3,10 +3,10 @@
   "day": 23,
   "unlockDate": "2026-12-23",
   "title": "Unsichtbare Geschwindigkeit",
-  "question": "Ich bin unsichtbar und doch entscheidend,\nmache dich schneller, ohne selbst zu beschleunigen.\n\nAuf den Geraden bin ich dein bester Freund,\nin den Kurven wirst du mich kaum vermissen.\n\nWelche beiden Begriffe werden gesucht?",
+  "question": "Ich bin unsichtbar und doch entscheidend,mache dich schneller, ohne selbst zu beschleunigen.Auf den Geraden bin ich dein bester Freund,in den Kurven wirst du mich kaum vermissen. Was bin ich?",
   "type": "question",
   "hints": [],
-  "formUrl": "",
+  "formUrl": "https://forms.gle/wb5TPDtQrDH7xHHb7",
   "itemIds": [],
   "design": "aero"
 }

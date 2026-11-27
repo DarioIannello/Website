@@ -5,10 +5,8 @@
   "title": "Die ewigen Klassiker",
   "question": "Welche beiden Strecken wurden in der KRL bisher über alle Saisons hinweg in jedem Split immer gefahren?",
   "type": "hunt",
-  "hints": [
-    "Zwei Weihnachtsgeschenke haben sich irgendwo auf der KRL-Webseite versteckt. In ihnen befinden sich Hinweise auf die gesuchten Rennstrecken."
-  ],
-  "formUrl": "",
+  "hints": [],
+  "formUrl": "https://forms.gle/NLNxLv4noFuV6qVe9",
   "itemIds": [
     "i01",
     "i02"

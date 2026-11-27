@@ -3,10 +3,10 @@
   "day": 12,
   "unlockDate": "2026-12-12",
   "title": "Das technische Herzstück",
-  "question": "Ich nehme weniger und gebe mehr.\nBin ich defekt, wird der Speicher leer.\n\nMan liebt mich und man hasst mich,\nund doch bin ich unglaublich wichtig.\n\nWelches Bauteil bin ich?",
+  "question": "Ich nehme weniger und gebe mehr. Bin ich defekt, wird der Speicher leer. Man liebt mich und man hasst mich, und doch bin ich unglaublich wichtig. Welches Bauteil bin ich?",
   "type": "question",
   "hints": [],
-  "formUrl": "",
+  "formUrl": "https://forms.gle/LjVEmZupnmSh1Dih6",
   "itemIds": [],
   "design": "energy"
 }

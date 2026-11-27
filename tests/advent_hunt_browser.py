@@ -40,15 +40,15 @@ def run_checks(browser, base, artifacts):
     catalog_text = (ROOT / "data/advent-questions.js").read_text()
     assert "question\":" not in catalog_text and '"route"' not in catalog_text
 
-    def context(iso="2026-12-24T12:00:00+00:00", unlock_all=False, **kwargs):
+    def context(iso="2026-12-24T12:00:00+00:00", unlock_all=False, live_clock=False, **kwargs):
         ctx = browser.new_context(viewport={"width": 375, "height": 900}, has_touch=True,
                                   reduced_motion="reduce", timezone_id="America/Los_Angeles", **kwargs)
         ctx.clock.install(time=datetime.fromisoformat(iso))
-        if unlock_all:
-            config=(ROOT / "js/site-config.js").read_text()
-            ctx.route("**/js/site-config.js",lambda route:route.fulfill(
-                body=config.replace("const ADVENT_UNLOCK_ALL = false;","const ADVENT_UNLOCK_ALL = true;"),
-                content_type="text/javascript"))
+        if not live_clock:ctx.clock.set_fixed_time(datetime.fromisoformat(iso))
+        config=(ROOT / "js/site-config.js").read_text()
+        ctx.route("**/js/site-config.js",lambda route:route.fulfill(
+            body=re.sub(r"const ADVENT_UNLOCK_ALL = (?:true|false);",f"const ADVENT_UNLOCK_ALL = {str(unlock_all).lower()};",config),
+            content_type="text/javascript"))
         return ctx
 
     def page_for(ctx):
@@ -78,6 +78,10 @@ def run_checks(browser, base, artifacts):
         assert page.locator(".advent-door").count() == 24
         assert page.locator('.advent-door[aria-disabled="false"]').count() == unlocked
         assert page.locator(".inventory-card").count() == available
+        assert page.locator(".advent-answer-link").count()==0
+        assert page.locator(".advent-week-title").all_text_contents()==["🔥 Woche des Kaminfeuers","❄️ Woche der Eiskristalle","🎄 Woche des Weihnachtsbaums","🎅 Woche des Weihnachtsmanns"]
+        for week in range(4):
+            assert page.locator(".advent-week").nth(week).locator(".advent-door").evaluate_all("els=>els.map(e=>+e.dataset.day)")==list(range(week*6+1,week*6+7))
         assert not any("/data/advent/days/" in url or "/data/advent/items/" in url for url in requests)
         if unlocked < 24:
             page.locator(f'.advent-door[data-day="{unlocked+1}"]').click(force=True)
@@ -110,6 +114,7 @@ def run_checks(browser, base, artifacts):
     for day in (6,10,18,20):
         page.locator(f'[data-day="{day}"]').click()
         page.locator(".advent-question-text").wait_for()
+        assert page.get_by_role("link",name="Antwort einreichen",exact=True).is_visible()
         assert not page.locator(".puzzle-mini-item.is-known").count()
         if day==10: assert page.locator(".strategy-sheet:disabled").count()==3
         if day in (18,20): assert page.locator(".hunt-cipher").count()==0
@@ -136,6 +141,8 @@ def run_checks(browser, base, artifacts):
             selector=f'[data-hunt-item="{entry["id"]}"] button'
             button=page.locator(selector);button.click()
             page.locator("#hunt-detail-dialog").wait_for(state="visible")
+            assert page.locator("#hunt-detail-dialog figcaption, #hunt-detail-dialog .hunt-item-name").count()==0
+            assert "Gegenständen gesammelt" not in page.locator("#hunt-detail-dialog").inner_text()
             discovered.add(entry["id"])
             count=page.evaluate("JSON.parse(localStorage.getItem('krl:advent:2026:inventory')).length")
             assert count==len(discovered)
@@ -160,15 +167,17 @@ def run_checks(browser, base, artifacts):
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
         layout_checks+=1
 
-    # All 24 questions map to their date and each has its own disabled form slot.
+    # All 24 questions map to their date and their actual independent form link.
     for day in range(1,25):
         page.locator(f'[data-day="{day}"]').click()
         page.locator(".advent-question-text").wait_for()
         entry=json.loads((ROOT / f"data/advent/days/d{day:02}.json").read_text())
         assert page.locator(".advent-question-text").inner_text().strip()==entry["question"].strip()
         assert page.locator("#advent-dialog-title").inner_text()==entry["title"]
-        assert page.get_by_role("button",name="Antwort einreichen",exact=True).is_disabled()
-        assert page.locator("#advent-form-status").inner_text()=="Die Antwortabgabe ist noch nicht verfügbar."
+        link=page.get_by_role("link",name="Antwort einreichen",exact=True)
+        assert link.get_attribute("href")==entry["formUrl"]
+        assert link.get_attribute("target")=="_blank" and "noopener" in link.get_attribute("rel")
+        assert page.locator("#advent-form-status").count()==0
         for width in (320,768,1440):
             page.set_viewport_size({"width":width,"height":1000})
             assert page.locator("#advent-dialog").evaluate("el=>el.scrollWidth<=el.clientWidth+1"),(day,width)
@@ -177,7 +186,7 @@ def run_checks(browser, base, artifacts):
             page.screenshot(path=str(artifacts / f"door-{day:02}.png"))
         page.keyboard.press("Escape")
     cases.append("all 24 question/date/style/form assignments and dialog widths")
-    print("QUESTIONS: all 24 contents, individual designs and disabled submission controls", flush=True)
+    print("QUESTIONS: all 24 exact contents, individual designs and real form links", flush=True)
 
     page.locator('[data-day="10"]').click();page.locator(".strategy-sheet[draggable=true]").first.wait_for()
     initial=page.evaluate("KRLHunt.order()")
@@ -205,7 +214,10 @@ def run_checks(browser, base, artifacts):
             before=page.locator(".alphabet-row").nth(1).inner_text()
             page.locator(".cipher-controls button").first.click()
             assert page.locator(".alphabet-row").nth(1).inner_text()!=before
-        else:assert page.locator(".vigenere-table td").count()==26*26
+        else:
+            assert page.locator(".vigenere-table td").count()==26*26
+            assert page.locator(".vigenere-table td").first.inner_text()=="B"
+            assert cipher_text=="CXHLJZXHES"
         assert page.locator(".puzzle-monitor .hunt-cipher").inner_text()==cipher_text
         page.set_viewport_size({"width":320,"height":900})
         assert page.locator("#advent-dialog").evaluate("el=>el.scrollWidth<=el.clientWidth+1")
@@ -221,26 +233,29 @@ def run_checks(browser, base, artifacts):
     page.goto(base + "/",wait_until="networkidle");assert page.locator("[data-hunt-item]").count()==0
     ctx.close();cases.append("post-Christmas inventory readback and ended collection")
 
-    ctx=context("2026-11-30T22:59:59+00:00");page=page_for(ctx)
+    ctx=context("2026-11-30T22:59:59+00:00",live_clock=True);page=page_for(ctx)
     page.goto(base + "/weihnachtskalender",wait_until="networkidle")
     ctx.clock.run_for(1500)
     assert page.locator('.advent-door[aria-disabled="false"]').count()==1
     ctx.close()
-    ctx=context("2026-12-24T22:59:59+00:00");page=page_for(ctx)
+    ctx=context("2026-12-24T22:59:59+00:00",live_clock=True);page=page_for(ctx)
     page.goto(base + "/",wait_until="networkidle");assert page.locator("[data-hunt-item]").count()==2
     ctx.clock.run_for(1500);assert page.locator("[data-hunt-item]").count()==0
     ctx.close();cases.append("live midnight unlock and live search expiry")
 
-    # The external form is a test-only intercepted URL, never shipped as config.
-    ctx=context();entry=json.loads((ROOT / "data/advent/days/d01.json").read_text());entry["formUrl"]="https://forms.gle/TestOnly"
-    ctx.route("**/data/advent/days/d01.json",lambda route:route.fulfill(body=json.dumps(entry),content_type="application/json"))
-    ctx.route("https://forms.gle/TestOnly",lambda route:route.fulfill(body="<title>Local test form</title>",content_type="text/html"))
-    page=page_for(ctx);page.goto(base + "/weihnachtskalender",wait_until="networkidle");page.locator('[data-day="1"]').click()
-    link=page.get_by_role("link",name="Antwort einreichen",exact=True);link.wait_for()
-    assert link.get_attribute("target")=="_blank" and "noopener" in link.get_attribute("rel")
-    with page.expect_popup() as popup:link.click()
-    assert popup.value.url=="https://forms.gle/TestOnly"
-    ctx.close();cases.append("individual Google Form opens a separate tab with no app submission")
+    # Real configured targets, intercepted before reaching Google; no answers sent.
+    ctx=context();ctx.route("https://forms.gle/**",lambda route:route.fulfill(body="<title>Intercepted form</title>",content_type="text/html"))
+    page=page_for(ctx);page.goto(base + "/weihnachtskalender",wait_until="networkidle")
+    for day in range(1,25):
+        entry=json.loads((ROOT / f"data/advent/days/d{day:02}.json").read_text())
+        page.locator(f'[data-day="{day}"]').click()
+        link=page.get_by_role("link",name="Antwort einreichen",exact=True);link.wait_for()
+        assert link.get_attribute("target")=="_blank" and "noopener" in link.get_attribute("rel")
+        with page.expect_popup() as popup:link.click()
+        popup.value.wait_for_load_state()
+        assert popup.value.url==entry["formUrl"] and popup.value.evaluate("window.opener===null")
+        popup.value.close();page.keyboard.press("Escape")
+    ctx.close();cases.append("all 24 actual Google Form buttons open the assigned target with no opener or submission")
 
     ctx=context();ctx.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('Storage disabled')}})")
     page=page_for(ctx);page.goto(base + "/freitagsliga",wait_until="networkidle")

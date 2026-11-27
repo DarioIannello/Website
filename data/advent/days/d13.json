@@ -3,13 +3,10 @@
   "day": 13,
   "unlockDate": "2026-12-13",
   "title": "Der unzuverlässige Weihnachtself",
-  "question": "Ein Elf verschläft viermal den Moment, in dem sein Name gerufen wird, und bekommt jedes Mal eine halbe Rute.\n\nEinmal meldet er sich erst am Festtag mittags krank.\n\nDanach erscheint er einfach nicht mehr, ohne Brief, ohne Gruß.\n\nWie oft muss er so stillschweigend fehlen, bis er vom Kamin aus zuschauen muss, wie die anderen Schlitten fahren?",
+  "question": "Ein Elf verschläft viermal den Moment, in dem sein Name gerufen wird, und bekommt jedes Mal eine halbe Rute. Einmal meldet er sich erst am Festtag mittags krank. Danach erscheint er einfach nicht mehr, ohne Brief, ohne Gruß. Wie oft muss er so stillschweigend fehlen, bis er vom Kamin aus zuschauen muss, wie die anderen Schlitten fahren?",
   "type": "hunt",
-  "hints": [
-    "Auf der KRL-Webseite haben sich Hinweise zu diesem Rätsel versteckt. Erkunde die verschiedenen Bereiche und sammle die Gegenstände.",
-    "Die Rennleitung hat einen weihnachtlichen Brief hinterlassen."
-  ],
-  "formUrl": "",
+  "hints": [],
+  "formUrl": "https://forms.gle/hPLfpgG6M3fSinks7",
   "itemIds": [
     "i14"
   ],

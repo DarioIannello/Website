@@ -11,7 +11,7 @@ function configure(enabled, withDocument = true, unlockAll = false) {
     classList: { add: name => classes.add(name) },
   } } : undefined };
   vm.runInNewContext(source.replace('const CHRISTMAS_ENABLED = true;',
-    'const CHRISTMAS_ENABLED = ' + enabled + ';').replace('const ADVENT_UNLOCK_ALL = false;',
+    'const CHRISTMAS_ENABLED = ' + enabled + ';').replace(/const ADVENT_UNLOCK_ALL = (?:true|false);/,
     'const ADVENT_UNLOCK_ALL = ' + unlockAll + ';'), context);
   return { classes, config: context.KRL_CONFIG };
 }
