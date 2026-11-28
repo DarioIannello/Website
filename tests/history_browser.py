@@ -106,7 +106,7 @@ def run(browser,base,artifacts):
         version=page.locator('footer a[href="/changelog"]')
         assert version.count()==1 and version.inner_text().strip()=="Version: 04.00.00",route
     load(page,"/changelog")
-    assert page.locator("main h2").first.inner_text()=="Release 4.0 (28.11.2026)"
+    assert page.locator("main h2").first.inner_text()=="Release 04.00.00 (28.11.2026)"
     assert page.locator('main h2').all_text_contents()[1]=="Release 03.01.00 (18.04.2026)"
     page.screenshot(path=str(artifacts/"changelog-4.0.png"))
     ctx.close()
