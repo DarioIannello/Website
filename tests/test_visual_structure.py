@@ -21,6 +21,42 @@ class TagCounter(HTMLParser):
         self.tags[tag] = self.tags.get(tag, 0) + 1
 
 
+class EnduranceStructure(HTMLParser):
+    """Read contact headings and classes without relying on HTML formatting."""
+
+    def __init__(self):
+        super().__init__()
+        self.class_counts = {}
+        self.contact_names = []
+        self._contact_depth = 0
+        self._heading = None
+
+    def handle_starttag(self, tag, attrs):
+        classes = dict(attrs).get("class", "").split()
+        for name in classes:
+            self.class_counts[name] = self.class_counts.get(name, 0) + 1
+        if tag == "article":
+            if self._contact_depth:
+                self._contact_depth += 1
+            elif "e-contact" in classes:
+                self._contact_depth = 1
+        if tag == "h3" and self._contact_depth:
+            self._heading = []
+
+    def handle_data(self, data):
+        if self._heading is not None:
+            self._heading.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "h3" and self._heading is not None:
+            self.contact_names.append(" ".join("".join(self._heading).split()))
+            self._heading = None
+        if tag == "article" and self._contact_depth:
+            self._contact_depth -= 1
+            if not self._contact_depth:
+                self._heading = None
+
+
 class VisualStructureTests(unittest.TestCase):
     def test_homepage_highlights_follow_league_grid(self):
         home = page("index.html")
@@ -49,10 +85,12 @@ class VisualStructureTests(unittest.TestCase):
 
     def test_endurance_uses_contacts_without_roster(self):
         endurance = page("pages/DetailViews/endurance.html")
-        self.assertNotIn('class="e-roster"', endurance)
-        self.assertIn("<h3>NYSTHO</h3></div>", endurance)
-        self.assertIn("<h3>HAMMDALL</h3></div>", endurance)
-        self.assertEqual(endurance.count("e-title-word"), 3)
+        structure = EnduranceStructure()
+        structure.feed(endurance)
+        self.assertNotIn("e-roster", structure.class_counts)
+        self.assertIn("NYSTHO", structure.contact_names)
+        self.assertIn("HAMMDALL", structure.contact_names)
+        self.assertEqual(structure.class_counts.get("e-title-word", 0), 3)
         self.assertNotIn(
             "Die Termine werden aus dem offiziellen Eventkalender", endurance
         )
