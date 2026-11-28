@@ -216,6 +216,9 @@
   const historyDetail = document.getElementById("historyDetail");
   const history = window.krlHistoryData;
   if (historyRail && historyDetail && Array.isArray(history) && history.length) {
+    const historyTrack = document.createElement("div");
+    historyTrack.className = "history-timeline-track";
+    historyRail.appendChild(historyTrack);
     const tabs = history.map((entry, position) => {
       const button = document.createElement("button");
       button.type = "button";
@@ -226,7 +229,7 @@
       button.setAttribute("aria-selected", "false");
       button.tabIndex = -1;
       button.textContent = entry.year;
-      historyRail.appendChild(button);
+      historyTrack.appendChild(button);
       return button;
     });
 

@@ -12,7 +12,10 @@ class F1ManagerTests(unittest.TestCase):
         pages = [ROOT / "index.html", *(ROOT / "pages").rglob("*.html")]
         for path in pages:
             with self.subTest(page=path.relative_to(ROOT)):
-                self.assertEqual(path.read_text(encoding="utf-8").count('href="/f1-manager"'), 1)
+                source = path.read_text(encoding="utf-8")
+                navigation = re.search(r'<nav\b[^>]*class="navbar"[^>]*>[\s\S]*?</nav>', source)
+                self.assertIsNotNone(navigation)
+                self.assertEqual(navigation.group().count('href="/f1-manager"'), 1)
 
     def test_page_has_lineup_and_calendar_and_data_source(self):
         source = (ROOT / "pages/DetailViews/f1-manager.html").read_text(encoding="utf-8")
