@@ -83,7 +83,7 @@
     if(event.target===dialog&&(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom))dialog.close();
   });
   dialog.addEventListener("close",()=>{version++;clearContent();const target=invoker?.isConnected?invoker:doors[currentDay-1];target?.focus({preventScroll:true});});
-  store.subscribe(event=>{if(event.detail.reason!=="order")update();});
+  store.subscribe(()=>update());
   window.addEventListener("advent:open",event=>open(event.detail?.day,event.detail?.invoker));
   window.addEventListener("pagehide",()=>clearTimeout(opening));
   update();

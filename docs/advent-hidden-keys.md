@@ -1,5 +1,9 @@
 # Versteckte Schlüssel · 27.11.2026
 
+Historischer Stand: Die [Überarbeitung vom 28.11.2026](advent-site-refinements.md)
+entfernt drei weitere Fundstücke sowie die Suchvoraussetzung von Türchen 10.
+Aktuelle Pflegehinweise stehen in [advent-hunt.md](advent-hunt.md).
+
 Die Überarbeitung betrifft ausschließlich die angeforderten Türchen und ihre
 Fundmechanik. Die Fragen von 10, 18 und 20 wurden wortgetreu ersetzt. Alle 24
 Google-Forms-Ziele und die übrigen 21 Fragen entsprechen unverändert dem aktuellen

@@ -5,12 +5,5 @@
     "type": "ornament",
     "anchor": ".counter-container",
     "position": "after"
-  },
-  {
-    "id": "i15",
-    "day": 15,
-    "type": "microphone",
-    "anchor": ".home-socials",
-    "position": "before"
   }
 ]

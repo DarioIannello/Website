@@ -92,6 +92,30 @@ def main():
                             failures.append(["seasonal DOM remains in normal mode", route, width])
                         if page.locator("[data-seasonal]:visible").count():
                             failures.append(["seasonal promotion remains visible", route, width])
+                    if route == "/":
+                        snow = page.locator(".christmas-snow")
+                        if enabled and (snow.count()!=1 or not snow.is_visible() or snow.evaluate("el=>getComputedStyle(el).pointerEvents")!="none"):
+                            failures.append(["homepage snow visibility/interaction", width])
+                        frames=page.locator(".homepage .slider-container").evaluate_all("""els=>els.map(el=>{
+                          const s=getComputedStyle(el);return {color:s.borderBottomColor,width:s.borderBottomWidth,
+                            style:s.borderBottomStyle,margin:s.margin,padding:getComputedStyle(el.firstElementChild).padding};
+                        })""")
+                        if len(frames)!=2 or frames[0]!=frames[1] or frames[0]["width"]!="1px" or frames[0]["style"]!="solid":
+                            failures.append(["matching stationary slideshow frames",enabled,width,frames])
+                    if width in (320,375,430):
+                        page.locator(".menu-toggle").click()
+                        rows=page.locator(".nav-links > li > :is(a,button:not(.submenu-toggle))").evaluate_all("""els=>els.filter(e=>e.getBoundingClientRect().width).map(e=>({
+                          x:e.getBoundingClientRect().x,font:getComputedStyle(e).fontSize,align:getComputedStyle(e).textAlign}))""")
+                        if len({r["font"] for r in rows})!=1 or any(r["align"]!="left" for r in rows) or max(r["x"] for r in rows)-min(r["x"] for r in rows)>1:
+                            failures.append(["mobile top-level navigation alignment",enabled,route,width,rows])
+                        page.get_by_role("button",name="KRL F1 Liga",exact=True).click()
+                        if not page.locator('.nav-links a[href="/freitagsliga"]').is_visible():
+                            failures.append(["F1 mobile submenu",route,width])
+                        page.get_by_role("button",name="Sonstiges",exact=True).click()
+                        if page.locator('.nav-links a[href="/krlhelp"]').is_visible() or not page.locator('.nav-links a[href="/icons"]').is_visible():
+                            failures.append(["guides retained and hidden from navigation",route,width])
+                        page.keyboard.press("Escape")
+                        page.locator(".nav-links").wait_for(state="hidden")
                     if route in ("/", "/weihnachtskalender", "/freitagsliga", "/lmu") and width in (375,1440):
                         name = (route.strip("/") or "home") + f"-{width}-{'winter' if enabled else 'normal'}.png"
                         page.screenshot(path=str(args.artifacts / name), full_page=route == "/weihnachtskalender")

@@ -1,7 +1,7 @@
 /* Scoped additions: existing sporting pages keep their layout and identity. */
 .hunt-slot { width: min(100%,128px); margin: 1rem auto; clear: both; }
-.hunt-slot[data-hunt-item$='3'],.hunt-slot[data-hunt-item$='7'] { margin-inline: auto 1rem; }
 .hunt-slot[data-hunt-item$='4'],.hunt-slot[data-hunt-item$='8'] { margin-inline: 1rem auto; }
+.hunt-slot[data-hunt-item$='3'],.hunt-slot[data-hunt-item$='7'],.hunt-slot[data-hunt-item='i08'] { margin-inline: auto 1rem; }
 .hunt-find { position: relative; display: block; width: 112px; min-height: 88px; max-width: 100%; padding: .4rem; border: 1px solid transparent; border-radius: 14px; background: transparent; color: var(--paper,#f0eee6); cursor: pointer; }
 .hunt-find:hover { border-color: var(--stroke); background: #c8b27e0c; }
 .hunt-find:focus-visible { outline: 3px solid var(--focus-ring,#efd18f); outline-offset: 3px; }
@@ -10,7 +10,7 @@
 .hunt-find.is-found::after { content: 'Gesammelt'; display: block; color: var(--accent,#e0c58d); font-size: .65rem; line-height: 1.4; }
 .hunt-find:disabled { cursor: wait; }
 .hunt-small { color: var(--muted,#bcc8c9); font-size: .83rem; line-height: 1.65; overflow-wrap: anywhere; }
-.hunt-button,.strategy-place,.hunt-text-button { min-height: 44px; border: 1px solid var(--stroke,#63766a); border-radius: 6px; background: var(--surface-raised,#2a3940); color: var(--paper,#f0eee6); padding: .6rem .85rem; font: inherit; font-size: .8rem; cursor: pointer; }
+.hunt-button,.hunt-text-button { min-height: 44px; border: 1px solid var(--stroke,#63766a); border-radius: 6px; background: var(--surface-raised,#2a3940); color: var(--paper,#f0eee6); padding: .6rem .85rem; font: inherit; font-size: .8rem; cursor: pointer; }
 .hunt-text-button { color: var(--accent,#e0c58d); background: transparent; }
 .hunt-text-link { display: inline-block; margin-block: .7rem; color: var(--accent,#e0c58d); text-underline-offset: 4px; font-size: .86rem; }
 .hunt-detail-dialog { width: min(590px,calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border: 1px solid var(--stroke); border-radius: 16px; padding: clamp(1.3rem,4vw,2.2rem); color: var(--paper,#f0eee6); background: var(--surface,#202c33); box-shadow: 0 25px 90px #0007; }
@@ -37,7 +37,7 @@
 .hunt-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
 .hunt-detail-body { clear: both; padding-top: .5rem; }
 .hunt-detail-dialog > .hunt-sr-only { margin: -1px !important; }
-.puzzle-monitor[hidden],.strategy-workbench[hidden] { display: none; }
+.puzzle-monitor[hidden] { display: none; }
 .puzzle-monitor[data-key-day='18'] > .hunt-clue-text,.hunt-detail-dialog[data-kind='usb'] .hunt-clue-text { font-family: monospace; font-size: 1rem; padding: 1rem; color: #e0d098; background: #10232b; border-left: 3px dashed #819a89; border-radius: 4px; }
 .advent-grid { display: block; }
 .advent-week { --week-tone: #dba37f; margin-bottom: 2rem; }
@@ -88,18 +88,13 @@ button.puzzle-mini-item { cursor: pointer; }
 .is-unknown .hunt-art { filter: grayscale(1) brightness(.55); }
 .puzzle-mini-item.is-unknown > span { font-size: 1.1rem; }
 .puzzle-collection { margin-block: 1.5rem; }
-.strategy-workbench,.puzzle-monitor { margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--stroke); border-radius: 10px; min-width: 0; }
-.strategy-workbench h3,.puzzle-monitor h3 { font-size: 1.2rem; margin: .2rem 0 .75rem; line-height: 1.4; }
-.strategy-board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; }
-.strategy-slot { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
-.strategy-sheet { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .6rem; min-height: 170px; border: 1px solid #b2a688; border-radius: 3px; background: #e6dcc2; color: #223a41; font: 700 clamp(1.4rem,4vw,2rem)/1.2 monospace; cursor: grab; }
-.strategy-sheet[aria-pressed='true'] { outline: 3px solid var(--accent,#e0c58d); outline-offset: 2px; }
-.strategy-sheet.is-missing { color: var(--muted); background: #263d42; border-style: dashed; cursor: default; }
-.strategy-sheet small { font: .65rem/1.5 sans-serif; padding: .4rem; }
-.strategy-place { width: 100%; font-size: .68rem; padding: .5rem .2rem; }
-.vigenere-scroll { width: 100%; max-width: 100%; overflow: auto; max-height: 350px; margin-top: 1rem; }
-.vigenere-table { border-collapse: collapse; width: max-content; color: var(--paper,#f0eee6); font: .73rem/1.5 monospace; }
-.vigenere-table th,.vigenere-table td { min-width: 24px; height: 24px; padding: .2rem; border: 1px solid #5a716b; text-align: center; }
+.puzzle-monitor { margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--stroke); border-radius: 10px; min-width: 0; }
+.puzzle-monitor h3 { font-size: 1.2rem; margin: .2rem 0 .75rem; line-height: 1.4; }
+/* All 27 rows/columns fit their actual container. The dialog retains its
+   normal page scroll; the alphabet grid needs no nested scrollbar. */
+.vigenere-scroll { container-type: inline-size; width: 100%; max-width: 100%; margin-top: 1rem; }
+.vigenere-table { border-collapse: collapse; table-layout: fixed; width: 100%; color: var(--paper,#f0eee6); font: .65rem/1.3 monospace; font-size: clamp(.5rem,4cqi,.8rem); }
+.vigenere-table th,.vigenere-table td { min-width: 0; height: calc(100cqi / 27); padding: 0; border: 1px solid #5a716b; text-align: center; }
 .vigenere-table th { background: #29463e; color: #ecdeb8; }
 .vigenere-table caption { text-align: left; margin-bottom: .5rem; font: .8rem/1.5 sans-serif; }
 
@@ -123,8 +118,10 @@ button.inventory-card { cursor: pointer; }
   .puzzle-cover { padding: .75rem; gap: .5rem; min-height: 120px; }
   .puzzle-cover > .hunt-art { height: 100px; }
   .puzzle-cover-label { font-size: .55rem; letter-spacing: .04em; }
-  .strategy-workbench,.puzzle-monitor { padding: .7rem; }
-  .strategy-sheet { min-height: 145px; }
+  .puzzle-monitor { padding: .7rem; }
+  #advent-dialog:has(.cipher-help) { padding-inline: .65rem; }
+  .puzzle-monitor[data-key-day='20'] { padding-inline: .35rem; }
+  .cipher-help { padding-inline: .2rem; }
   .inventory-filter { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .hunt-toast,.puzzle-cover--finale > .hunt-art,.hunt-detail-dialog[open] .hunt-detail-body > .hunt-art { animation: none; } }

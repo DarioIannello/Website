@@ -193,7 +193,7 @@ html:has(main.homepage) { scroll-behavior: auto; }
 @media (max-aspect-ratio: 1/1) {
   .home-opening-image { object-position: 15% center; }
 }
-body:has(main.homepage) :is(.christmas-flight, .christmas-snow) { display: none; }
+body:has(main.homepage) .christmas-flight { display: none; }
 @media (max-width: 48rem) {
   .f1-results .top-carousels { grid-template-columns: minmax(0, 1fr); }
 }
