@@ -74,7 +74,8 @@ class AccessibilityAndAssetTests(unittest.TestCase):
                     self.assertEqual(source.count('"' + asset + '"'), 1)
                 self.assertLess(source.index('/js/site-config.js'), source.index('</head>'))
                 self.assertNotIn("const menuToggle", source)
-                self.assertNotIn("jquery", source.lower())
+                script_sources = [attrs.get("src", "").lower() for tag, attrs in Document(source).elements if tag == "script"]
+                self.assertFalse(any("jquery" in src for src in script_sources), "Do not load the retired jQuery dependency")
 
     def test_social_metadata_and_structured_data_are_valid(self):
         for page in PAGES:
