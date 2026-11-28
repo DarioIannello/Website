@@ -3,102 +3,150 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Katzes Racing League</title>
-    <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/impressum.styles.css" />
-    <link rel="stylesheet" href="../css/navbar.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Concert+One&display=swap"
-      rel="stylesheet"
+    <title>Impressum | Katzes Racing League</title>
+    <meta
+      name="description"
+      content="Impressum und Kontaktinformationen der Katzes Racing League."
     />
+    <link rel="canonical" href="https://katzes-racing-league.de/impressum" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Impressum | Katzes Racing League" />
+    <meta
+      property="og:description"
+      content="Impressum und Kontaktinformationen der Katzes Racing League."
+    />
+    <meta
+      property="og:url"
+      content="https://katzes-racing-league.de/impressum"
+    />
+    <meta
+      property="og:image"
+      content="https://katzes-racing-league.de/resources/pictures/general/krllogos/KRL_Community4.png"
+    />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/impressum.styles.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
     <link
       rel="icon"
       type="image/png"
-      href="../resources/pictures/general/krllogos/KRL_Community4.png"
+      href="/resources/optimized/KRL_Community4-icon-32.png"
     />
+    <link rel="stylesheet" href="/css/modern.css" />
+    <link
+      rel="preload"
+      href="/resources/fonts/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/css/christmas.css" />
+    <link rel="stylesheet" href="/css/paddock.css" />
+    <script src="/js/site-config.js"></script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Impressum | Katzes Racing League" />
+    <meta
+      name="twitter:description"
+      content="Impressum und Kontaktinformationen der Katzes Racing League."
+    />
+    <meta property="og:locale" content="de_DE" />
+    <meta
+      property="og:image:alt"
+      content="Katzes Racing League – Simracing und Community"
+    />
+    <!-- KRL scroll styles -->
+    <link rel="stylesheet" href="/css/scroll-provider.css" />
+    <!-- /KRL scroll styles -->
   </head>
   <body>
     <header>
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <!-- Logo der Liga -->
-        <a href="../index.html">
+        <a href="/index.html">
           <div class="logo">
             <img
-              src="../resources/pictures/general/krllogos/KRL_Community4.png"
+              srcset="
+                /resources/optimized/KRL_Community4-160.webp 160w,
+                /resources/optimized/KRL_Community4-320.webp 320w
+              "
+              sizes="64px"
+              decoding="async"
+              width="656"
+              height="656"
+              src="/resources/pictures/general/krllogos/KRL_Community_XMAS.png"
               alt="Liga Logo"
             />
           </div>
         </a>
 
         <!-- Menü-Button für mobile Ansicht -->
-        <button class="menu-toggle">☰</button>
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Menü öffnen"
+          aria-controls="main-navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
 
         <!-- Hauptnavigationslinks -->
-        <ul class="nav-links">
+        <ul class="nav-links" id="main-navigation">
+          <li data-seasonal>
+            <a class="advent-nav-link" href="/weihnachtskalender"
+              >Adventskalender</a
+            >
+          </li>
           <li class="dropdown">
-            <a class="Formel1">KRL F1 Liga</a>
+            <button type="button" class="Formel1">KRL F1 Liga</button>
             <ul class="dropdown-content f1ligen">
               <li class="text1">
-                <a href="https://katzes-racing-league.de/freitagsliga"
-                  >Freitagsliga</a
-                >
-              </li>
-
-              <li class="text3">
-                <a href="https://katzes-racing-league.de/sonntagsliga"
-                  >Sonntagsliga</a
-                >
+                <a href="/freitagsliga">Freitagsliga</a>
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/race-director-notes"
-                  >RDN</a
-                >
+                <a href="/sonntagsliga">Sonntagsliga</a>
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/regelwerk"
-                  >Regelwerk</a
-                >
+                <a href="/f1/race-director-notes">RDN</a>
+              </li>
+              <li class="text3">
+                <a href="/f1/regelwerk">Regelwerk</a>
               </li>
             </ul>
           </li>
+          <li><a class="manager-nav" href="/f1-manager">F1 Manager</a></li>
           <li class="dropdown">
-            <a class="lmu-nav" href="https://katzes-racing-league.de/lmu"
-              >KRL LMU LIGA</a
+            <a class="lmu-nav" href="/lmu">KRL LMU LIGA</a
+            ><button
+              type="button"
+              class="submenu-toggle"
+              aria-label="Untermenü Le Mans Ultimate öffnen"
             >
+              <span aria-hidden="true">⌄</span>
+            </button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
-                <a
-                  href="https://katzes-racing-league.de/lmu/race-director-notes"
-                  >RDN</a
-                >
+                <a href="/lmu/race-director-notes">RDN</a>
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/lmu/regelwerk"
-                  >Regelwerk</a
-                >
+                <a href="/lmu/regelwerk">Regelwerk</a>
               </li>
             </ul>
           </li>
           <li>
-            <a
-              class="WDL-nav"
-              href="https://katzes-racing-league.de/wettkampf-der-ligen"
+            <a class="WDL-nav" href="/wettkampf-der-ligen"
               >Wettkampf der Ligen</a
             >
           </li>
           <li>
-            <a class="ETeam" href="https://katzes-racing-league.de/endurance"
-              >Endurance</a
-            >
+            <a class="ETeam" href="/endurance">Endurance</a>
           </li>
           <li class="dropdown">
-            <a class="Formel1">Sonstiges</a>
+            <button type="button" class="Formel1">Sonstiges</button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
-                <a href="https://katzes-racing-league.de/icons">Icons</a>
+                <a href="/icons">Icons</a>
               </li>
+              <li hidden><a href="/krlhelp">Hilfe &amp; Guides</a></li>
               <li class="text3">
                 <a href="https://xoose.de/krl/">Merch Shop</a>
               </li>
@@ -111,13 +159,20 @@
         </ul>
       </nav>
     </header>
+    <div class="christmas-ribbon" data-seasonal>
+      <span class="christmas-ribbon-label"
+        >WINTER PADDOCK / <span data-advent-year>2026</span></span
+      >
+      <a href="/weihnachtskalender">Zum Adventskalender</a>
+      <button type="button" class="christmas-motion" disabled>
+        Bewegung pausieren
+      </button>
+    </div>
 
-    <section class="Angaben">
-      <h1>IMPRESSUM</h1>
-      <h2>
-        Angaben gemäß § 5 TMG: <br />
-        IN VERTRETUNG FÜR DIE KATZES RACING LEAGUE COMMUNITY
-      </h2>
+    <main class="Angaben legal-page">
+      <h1>IMPRESSUM<span>.</span></h1>
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>In Vertretung für die Katzes Racing League Community</p>
       <p>
         Paul Schober<br />
         Goethestraße 8<br />
@@ -126,11 +181,11 @@
       <h2>KONTAKT:</h2>
       <p>
         E-Mail:
-        <a href="mailto:[Katzes-Racing-League@web.de]"
-          >[Katzes-Racing-League@web.de]</a
+        <a href="mailto:Katzes-Racing-League@web.de"
+          >Katzes-Racing-League@web.de</a
         >
       </p>
-      <h2>HAFTUNGSAUSSCHLUSS:</h2>
+      <h2>HAFTUNGSAUSSCHLUSS</h2>
       <h3>HAFTUNG FÜR LINKS</h3>
       <p>
         Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren
@@ -157,11 +212,11 @@
         Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine
         Urheberrechtsverletzung aufmerksam werden, bitten wir um einen
         entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden
-        wir derartige Inhalte umgehend entfernen. <br />
-        Diese Website ist inoffiziell und steht in keinster Weise im
-        Zusammenhang mit eingetragenen Formel-1-Unternehmen: F1, FORMULA ONE,
-        FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX und verwandte
-        Marken sind Warenzeichen der Formula One Licensing B.V.
+        wir derartige Inhalte umgehend entfernen. Diese Website ist inoffiziell
+        und steht in keinster Weise im Zusammenhang mit eingetragenen
+        Formel-1-Unternehmen: F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD
+        CHAMPIONSHIP, GRAND PRIX und verwandte Marken sind Warenzeichen der
+        Formula One Licensing B.V.
       </p>
 
       <h3>DATENSCHUTZ</h3>
@@ -171,65 +226,86 @@
         personenbezogene Daten (beispielsweise Name, Anschrift oder
         eMail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf
         freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche
-        Zustimmung nicht an Dritte weitergegeben. <br />
-        Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei
-        der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein
-        lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht
-        möglich. <br />
-        Der Nutzung von im Rahmen der Impressumspflicht veröffentlichten
-        Kontaktdaten durch Dritte zur Übersendung von nicht ausdrücklich
-        angeforderter Werbung und Informationsmaterialien wird hiermit
-        ausdrücklich widersprochen. Die Betreiber der Seiten behalten sich
-        ausdrücklich rechtliche Schritte im Falle der unverlangten Zusendung von
-        Werbeinformationen, etwa durch Spam-Mails, vor.
+        Zustimmung nicht an Dritte weitergegeben. Wir weisen darauf hin, dass
+        die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail)
+        Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor
+        dem Zugriff durch Dritte ist nicht möglich. Der Nutzung von im Rahmen
+        der Impressumspflicht veröffentlichten Kontaktdaten durch Dritte zur
+        Übersendung von nicht ausdrücklich angeforderter Werbung und
+        Informationsmaterialien wird hiermit ausdrücklich widersprochen. Die
+        Betreiber der Seiten behalten sich ausdrücklich rechtliche Schritte im
+        Falle der unverlangten Zusendung von Werbeinformationen, etwa durch
+        Spam-Mails, vor.
       </p>
-    </section>
+    </main>
 
     <footer class="footer">
       <div class="container">
         <span
           >© 2024-2026 Katzes Racing League. All rights reserved. -
-          <a href="https://katzes-racing-league.de/changelog"
-            >Version: 03.01.00</a
-          >
+          <a href="/changelog">Version: 04.00.00</a>
           - </span
-        ><a href="https://katzes-racing-league.de/impressum">Impressum</a>
+        ><a href="/impressum">Impressum</a>
       </div>
       <div>
         <a href="https://discord.gg/2r9wDfKdSB">
           <img
-            src="../resources/pictures/general/socials/discord.png"
-            alt="discord"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/discord.png"
+            alt="Discord"
           />
         </a>
         <a href="https://twitch.tv/katzesracingleague">
           <img
-            src="../resources/pictures/general/socials/twitch.png"
-            alt="twitch"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/twitch.png"
+            alt="Twitch"
           />
         </a>
         <a href="https://youtube.com/@KatzesRacingLeague">
           <img
-            src="../resources/pictures/general/socials/youtube.png"
-            alt="youtube"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/youtube.png"
+            alt="YouTube"
           />
         </a>
         <a href="https://instagram.com/katzesracingleague">
           <img
-            src="../resources/pictures/general/socials/instagram.png"
-            alt="instagram"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/instagram.png"
+            alt="Instagram"
           />
         </a>
         <a href="https://tiktok.com/@katzesracingleaguef1liga">
           <img
-            src="../resources/pictures/general/socials/tiktok.png"
-            alt="tiktok"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/tiktok.png"
+            alt="TikTok"
           />
         </a>
       </div>
     </footer>
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="../js/script.js"></script>
+    <script src="/js/script.js"></script>
+    <script src="/js/modern.js" defer></script>
+    <script src="/js/christmas.js" defer></script>
+    <!-- KRL scroll provider -->
+    <div id="krl-scroll-root" hidden></div>
+    <script src="/js/scroll-provider.js" defer></script>
+    <!-- /KRL scroll provider -->
   </body>
 </html>

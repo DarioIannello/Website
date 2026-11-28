@@ -3,31 +3,86 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Katzes Racing League</title>
+    <title>KRL Sonntagsliga | Katzes Racing League</title>
+    <meta
+      name="description"
+      content="F1-Sonntagsliga der KRL mit Fahrerfeld, Rennkalender, Ergebnissen und Champions."
+    />
+    <link rel="canonical" href="https://katzes-racing-league.de/sonntagsliga" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="KRL Sonntagsliga | Katzes Racing League"
+    />
+    <meta
+      property="og:description"
+      content="F1-Sonntagsliga der KRL mit Fahrerfeld, Rennkalender, Ergebnissen und Champions."
+    />
+    <meta
+      property="og:url"
+      content="https://katzes-racing-league.de/sonntagsliga"
+    />
+    <meta
+      property="og:image"
+      content="https://katzes-racing-league.de/resources/pictures/general/krllogos/KRL_Community4.png"
+    />
     <link rel="stylesheet" href="/css/navbar.css" />
     <link rel="stylesheet" href="/css/sunday.styles.css" />
     <link rel="stylesheet" href="/css/Details/Cockpit.css" />
     <link rel="stylesheet" href="/css/Details/ZeitstrahlLigen.css" />
     <link rel="stylesheet" href="/css/Details/StandingsLigenSeiten.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Concert+One&display=swap"
-      rel="stylesheet"
-    />
     <link
       rel="icon"
       type="image/png"
-      href="/resources/pictures/general/krllogos/KRL_Sonntag.png"
+      href="/resources/optimized/KRL_Sonntag-icon-32.png"
     />
+    <link rel="stylesheet" href="/css/modern.css" />
+    <link
+      rel="preload"
+      href="/resources/fonts/inter-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/css/christmas.css" />
+    <link rel="stylesheet" href="/css/paddock.css" />
+    <script src="/js/site-config.js"></script>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="KRL Sonntagsliga | Katzes Racing League"
+    />
+    <meta
+      name="twitter:description"
+      content="F1-Sonntagsliga der KRL mit Fahrerfeld, Rennkalender, Ergebnissen und Champions."
+    />
+    <meta property="og:locale" content="de_DE" />
+    <meta
+      property="og:image:alt"
+      content="Katzes Racing League – Simracing und Community"
+    />
+    <!-- KRL hunt styles -->
+    <link rel="stylesheet" href="/css/advent-hunt.css" />
+    <!-- /KRL hunt styles -->
+    <!-- KRL scroll styles -->
+    <link rel="stylesheet" href="/css/scroll-provider.css" />
+    <!-- /KRL scroll styles -->
   </head>
-  <body>
+  <body data-advent-place="p14">
     <header>
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <!-- Logo der Liga -->
-        <a href="https://katzes-racing-league.de/">
+        <a href="/">
           <div class="logo">
             <img
+              srcset="
+                /resources/optimized/KRL_Sonntag-160.webp 160w,
+                /resources/optimized/KRL_Sonntag-320.webp 320w
+              "
+              sizes="64px"
+              decoding="async"
+              width="656"
+              height="656"
               src="/resources/pictures/general/krllogos/KRL_Sonntag.png"
               alt="Liga Logo"
             />
@@ -35,72 +90,74 @@
         </a>
 
         <!-- Menü-Button für mobile Ansicht -->
-        <button class="menu-toggle">☰</button>
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-label="Menü öffnen"
+          aria-controls="main-navigation"
+          aria-expanded="false"
+        >
+          ☰
+        </button>
 
         <!-- Hauptnavigationslinks -->
-        <ul class="nav-links">
+        <ul class="nav-links" id="main-navigation">
+          <li data-seasonal>
+            <a class="advent-nav-link" href="/weihnachtskalender"
+              >Adventskalender</a
+            >
+          </li>
           <li class="dropdown">
-            <a class="Formel1">KRL F1 Liga</a>
+            <button type="button" class="Formel1">KRL F1 Liga</button>
             <ul class="dropdown-content f1ligen">
               <li class="text1">
-                <a href="https://katzes-racing-league.de/freitagsliga"
-                  >Freitagsliga</a
-                >
-              </li>
-
-              <li class="text3">
-                <a href="https://katzes-racing-league.de/sonntagsliga"
-                  >Sonntagsliga</a
-                >
+                <a href="/freitagsliga">Freitagsliga</a>
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/race-director-notes"
-                  >RDN</a
-                >
+                <a href="/sonntagsliga">Sonntagsliga</a>
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/regelwerk"
-                  >Regelwerk</a
-                >
+                <a href="/f1/race-director-notes">RDN</a>
+              </li>
+              <li class="text3">
+                <a href="/f1/regelwerk">Regelwerk</a>
               </li>
             </ul>
           </li>
+          <li><a class="manager-nav" href="/f1-manager">F1 Manager</a></li>
           <li class="dropdown">
-            <a class="lmu-nav" href="https://katzes-racing-league.de/lmu"
-              >KRL LMU LIGA</a
+            <a class="lmu-nav" href="/lmu">KRL LMU LIGA</a
+            ><button
+              type="button"
+              class="submenu-toggle"
+              aria-label="Untermenü Le Mans Ultimate öffnen"
             >
+              <span aria-hidden="true">⌄</span>
+            </button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
-                <a
-                  href="https://katzes-racing-league.de/lmu/race-director-notes"
-                  >RDN</a
-                >
+                <a href="/lmu/race-director-notes">RDN</a>
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/lmu/regelwerk"
-                  >Regelwerk</a
-                >
+                <a href="/lmu/regelwerk">Regelwerk</a>
               </li>
             </ul>
           </li>
           <li>
-            <a
-              class="WDL-nav"
-              href="https://katzes-racing-league.de/wettkampf-der-ligen"
+            <a class="WDL-nav" href="/wettkampf-der-ligen"
               >Wettkampf der Ligen</a
             >
           </li>
           <li>
-            <a class="ETeam" href="https://katzes-racing-league.de/endurance"
-              >Endurance</a
-            >
+            <a class="ETeam" href="/endurance">Endurance</a>
           </li>
           <li class="dropdown">
-            <a class="Formel1">Sonstiges</a>
+            <button type="button" class="Formel1">Sonstiges</button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
-                <a href="https://katzes-racing-league.de/icons">Icons</a>
+                <a href="/icons">Icons</a>
               </li>
+              <li hidden><a href="/krlhelp">Hilfe &amp; Guides</a></li>
               <li class="text3">
                 <a href="https://xoose.de/krl/">Merch Shop</a>
               </li>
@@ -113,202 +170,227 @@
         </ul>
       </nav>
 
-      <script>
-        const menuToggle = document.querySelector(".menu-toggle");
-        const navLinks = document.querySelector(".nav-links");
-
-        menuToggle.addEventListener("click", () => {
-          navLinks.classList.toggle("open");
-        });
-
-        // Optional: Klick außerhalb schließt das Menü
-        document.addEventListener("click", (e) => {
-          if (!e.target.closest("nav")) {
-            navLinks.classList.remove("open");
-          }
-        });
-        //Scroolbar
-        window.addEventListener("scroll", () => {
-          const scrollTop = window.scrollY;
-          const docHeight = document.body.scrollHeight - window.innerHeight;
-          const scrollPercent = (scrollTop / docHeight) * 100;
-          document.getElementById("progressBar").style.width =
-            scrollPercent + "%";
-        });
-      </script>
-
-      <div id="progressBar"></div>
+      <div id="progressBar" aria-hidden="true"></div>
     </header>
+    <div class="christmas-ribbon" data-seasonal>
+      <span class="christmas-ribbon-label"
+        >WINTER PADDOCK / <span data-advent-year>2026</span></span
+      >
+      <a href="/weihnachtskalender">Zum Adventskalender</a>
+      <button type="button" class="christmas-motion" disabled>
+        Bewegung pausieren
+      </button>
+    </div>
 
     <main>
       <h1>FAHRERFELD</h1>
-      <section class="f1-driver-grid">
+      <section class="f1-driver-grid" aria-label="Fahrerfeld">
         <!-- Red Bull Racing -->
         <div class="team-card redbull">
           <img
+            loading="lazy"
+            decoding="async"
+            width="1400"
+            height="600"
             class="image-RedBull"
-            src="../../../resources/pictures/general/f1teams/RED BULL_NEW.png"
+            src="/resources/pictures/general/f1teams/RED BULL_NEW.png"
             alt="Red Bull Racing"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>FABI_KP</h2>
+              <h3>FABI_KP</h3>
             </div>
             <div>
-              <h2>MEXX</h2>
+              <h3>MEXX</h3>
             </div>
           </div>
         </div>
         <!-- Mercedes -->
         <div class="team-card mercedes">
           <img
-            src="../../../resources/pictures/general/f1teams/MERCEDES_NEW.png"
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="600"
+            src="/resources/pictures/general/f1teams/MERCEDES_NEW.png"
             alt="Mercedes"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>MIKA11</h2>
+              <h3>MIKA11</h3>
             </div>
             <div>
-              <h2>XDOD</h2>
+              <h3>XDOD</h3>
             </div>
           </div>
         </div>
         <!-- Ferrari -->
         <div class="team-card ferrari">
           <img
-            src="../../../resources/pictures/general/f1teams/FERRARI.png"
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="600"
+            src="/resources/pictures/general/f1teams/FERRARI.png"
             alt="Ferrari"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>DXZXPTI0N</h2>
+              <h3>DXZXPTI0N</h3>
             </div>
             <div>
-              <h2>EMESHA</h2>
+              <h3>EMESHA</h3>
             </div>
           </div>
         </div>
         <!-- McLaren -->
         <div class="team-card mclaren">
           <img
-            src="../../../resources/pictures/general/f1teams/MCLAREN_NEW.png"
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="600"
+            src="/resources/pictures/general/f1teams/MCLAREN_NEW.png"
             alt="McLaren"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>TSR HEIDFELD</h2>
+              <h3>TSR HEIDFELD</h3>
             </div>
             <div>
-              <h2>U_RS03</h2>
+              <h3>U_RS03</h3>
             </div>
           </div>
         </div>
         <!-- Aston Martin -->
         <div class="team-card aston-martin">
           <img
+            loading="lazy"
+            decoding="async"
+            width="800"
+            height="200"
             class="image-astonmartin"
-            src="../../../resources/pictures/general/f1teams/ASTON MARTIN TRANSPARENT.png"
+            src="/resources/pictures/general/f1teams/ASTON MARTIN TRANSPARENT.png"
             alt="Aston Martin"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>MAXS</h2>
+              <h3>MAXS</h3>
             </div>
             <div>
-              <h2>LEMI</h2>
+              <h3>LEMI</h3>
             </div>
           </div>
         </div>
         <!-- Alpine -->
         <div class="team-card alpine">
           <img
-            src="../../../resources/pictures/general/f1teams/ALPINE.png"
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="600"
+            src="/resources/pictures/general/f1teams/ALPINE.png"
             alt="Alpine"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>VLEMBAR</h2>
+              <h3>VLEMBAR</h3>
             </div>
             <div>
-              <h2>NYSTHO</h2>
+              <h3>NYSTHO</h3>
             </div>
           </div>
         </div>
         <!-- Williams -->
         <div class="team-card williams">
           <img
-            src="../../../resources/pictures/general/f1teams/WILLIAMS_NEW.png"
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="600"
+            src="/resources/pictures/general/f1teams/WILLIAMS_NEW.png"
             alt="Williams"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>MARVINSCP10</h2>
+              <h3>MARVINSCP10</h3>
             </div>
             <div>
-              <h2>V3GA</h2>
+              <h3>V3GA</h3>
             </div>
           </div>
         </div>
         <!-- VCARB -->
         <div class="team-card vcrb">
           <img
-            src="../../../resources/pictures/general/f1teams/VCRB.png"
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="600"
+            src="/resources/pictures/general/f1teams/VCRB.png"
             alt="VCARB"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>ALARIC01</h2>
+              <h3>ALARIC01</h3>
             </div>
             <div>
-              <h2>JURACAI</h2>
+              <h3>JURACAI</h3>
             </div>
           </div>
         </div>
         <!-- Audi -->
         <div class="team-card audi">
           <img
+            loading="lazy"
+            decoding="async"
+            width="1400"
+            height="600"
             class="image-Audi"
-            src="../../../resources/pictures/general/f1teams/AUDI.png"
+            src="/resources/pictures/general/f1teams/AUDI.png"
             alt="Audi"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>MACHTKARTON</h2>
+              <h3>MACHTKARTON</h3>
             </div>
             <div>
-              <h2>SUHREX</h2>
+              <h3>SUHREX</h3>
             </div>
           </div>
         </div>
         <!-- Haas -->
         <div class="team-card haas">
           <img
-            src="../../../resources/pictures/general/f1teams/HAAS.png"
+            loading="lazy"
+            decoding="async"
+            width="600"
+            height="600"
+            src="/resources/pictures/general/f1teams/HAAS.png"
             alt="Haas"
             class="team-logo"
           />
           <div class="drivers">
             <div>
-              <h2>MACHTKARTON</h2>
+              <h3>MACHTKARTON</h3>
             </div>
             <div>
-              <h2>TOASTIXX</h2>
+              <h3>TOASTIXX</h3>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="carousel-section">
+      <section class="carousel-section f1-results">
         <div class="top-carousels">
           <div class="carousel-box">
             <h2>Fahrerstände</h2>
@@ -317,36 +399,108 @@
               <div class="carousel-track-container">
                 <div class="carousel-track">
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R1_FWM.png"
                     alt="Fahrer 1"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R2_FWM.png"
                     alt="Fahrer 2"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R3_FWM.png"
                     alt="Fahrer 3"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R4_FWM.png"
                     alt="Fahrer 4"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R5_FWM.png"
                     alt="Fahrer 5"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R6_FWM.png"
                     alt="Fahrer 6"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R7_FWM.png"
                     alt="Fahrer 7"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R8_FWM.png"
                     alt="Fahrer 8"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/Sonntag_Driver_Standings_BRA.png"
+                    alt="Fahrer 9"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/Sonntag_Driver_Standings_Spanien.png"
+                    alt="Fahrer 10"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/Sonntag_Driver_Standings_OE.png"
+                    alt="Fahrer 11"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/Sonntag_Driver_Standings_Bel.png"
+                    alt="Fahrer 12"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/R13_FWM.png"
+                    alt="Fahrer 13"
                   />
                 </div>
               </div>
@@ -361,36 +515,108 @@
               <div class="carousel-track-container">
                 <div class="carousel-track">
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R1_KWM.png"
                     alt="Team 1"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R2_KWM.png"
                     alt="Team 2"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R3_KWM.png"
                     alt="Team 3"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R4_KWM.png"
                     alt="Team 4"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R5_KWM.png"
                     alt="Team 5"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R6_KWM.png"
                     alt="Team 6"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R7_KWM.png"
                     alt="Team 7"
                   />
                   <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
                     src="/resources/pictures/f1leagues/sunday/standings/R8_KWM.png"
                     alt="Team 8"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/Sonntag_Team_Standings_BRA.png"
+                    alt="Team 9"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/Sonntag_Team_Standings_Spanien.png"
+                    alt="Team 10"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/Sonntag_Team_Standings_OE.png"
+                    alt="Team 11"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/Sonntag_Team_Standings_Bel.png"
+                    alt="Team 12"
+                  />
+                  <img
+                    loading="lazy"
+                    decoding="async"
+                    width="1080"
+                    height="1350"
+                    src="/resources/pictures/f1leagues/sunday/standings/R13_KWM.png"
+                    alt="Team 13"
                   />
                 </div>
               </div>
@@ -415,40 +641,108 @@
             <div class="carousel-track-container">
               <div class="carousel-track">
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
                   src="/resources/pictures/f1leagues/sunday/results/R1_Result.png"
                   alt="GP 1"
                 />
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
                   src="/resources/pictures/f1leagues/sunday/results/R2_Result.png"
                   alt="GP 2"
                 />
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
                   src="/resources/pictures/f1leagues/sunday/results/R3_Result.png"
                   alt="GP 3"
                 />
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
                   src="/resources/pictures/f1leagues/sunday/results/R4_Result.png"
                   alt="GP 4"
                 />
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
                   src="/resources/pictures/f1leagues/sunday/results/R5_Result.png"
                   alt="GP 5"
                 />
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
                   src="/resources/pictures/f1leagues/sunday/results/R6_Result.png"
                   alt="GP 6"
                 />
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
                   src="/resources/pictures/f1leagues/sunday/results/R7_Result.png"
                   alt="GP 7"
                 />
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
                   src="/resources/pictures/f1leagues/sunday/results/R8_Result.png"
                   alt="GP 8"
                 />
                 <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
                   src="/resources/pictures/f1leagues/sunday/results/R9_Result.png"
                   alt="GP 9"
+                />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
+                  src="/resources/pictures/f1leagues/sunday/results/Sonntag_Results_Spanien.png"
+                  alt="GP 10"
+                />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
+                  src="/resources/pictures/f1leagues/sunday/results//Sonntag_Results_Aut.png"
+                  alt="GP 11"
+                />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
+                  src="/resources/pictures/f1leagues/sunday/results/Sonntag_Results_Belgien.png"
+                  alt="GP 12"
+                />
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  width="1080"
+                  height="1350"
+                  src="/resources/pictures/f1leagues/sunday/results/Sonntag_Results_zand.png"
+                  alt="GP 12"
                 />
               </div>
             </div>
@@ -457,43 +751,24 @@
         </div>
       </section>
 
-      <script>
-        document.querySelectorAll(".carousel").forEach((carousel) => {
-          const track = carousel.querySelector(".carousel-track");
-          const images = track.querySelectorAll("img");
-          let index = images.length - 1; // Start with the last image
-
-          const prevBtn = carousel.querySelector(".carousel-btn.prev");
-          const nextBtn = carousel.querySelector(".carousel-btn.next");
-
-          function updateCarousel() {
-            // Berechnung nach Bildbreite dynamisch
-            const imgWidth = images[0].clientWidth;
-            track.style.transform = `translateX(-${index * imgWidth}px)`;
-          }
-
-          // Show the last image by default
-          window.addEventListener("load", updateCarousel);
-          setTimeout(updateCarousel, 200);
-
-          prevBtn.addEventListener("click", () => {
-            index = (index - 1 + images.length) % images.length;
-            updateCarousel();
-          });
-
-          nextBtn.addEventListener("click", () => {
-            index = (index + 1) % images.length;
-            updateCarousel();
-          });
-        });
-      </script>
-
-      <h1 class="headlineHistorie">Historie</h1>
-
-      <div class="timeline-container">
-        <div class="timeline-line"></div>
-        <div class="year-marker" id="yearMarker"></div>
-      </div>
+      <section class="krl-history" aria-labelledby="history-title">
+        <div class="history-heading">
+          <h2 id="history-title">HISTORIE</h2>
+          <span>HALL OF CHAMPIONS</span>
+        </div>
+        <div
+          class="history-timeline"
+          id="yearMarker"
+          role="tablist"
+          aria-label="Weltmeister nach Saison"
+        ></div>
+        <div
+          class="history-detail"
+          id="historyDetail"
+          role="tabpanel"
+          aria-live="polite"
+        ></div>
+      </section>
 
       <script>
         const champions = {
@@ -508,48 +783,9 @@
           2024: { fahrer: "EMESHA", team: "ALPINE" },
           2025: { fahrer: "FABI_KP", team: "WILLIAMS" },
         };
-
-        const yearMarker = document.getElementById("yearMarker");
-        let activeDot = null;
-        let currentInfoBox = null;
-
-        Object.entries(champions).forEach(([year, { fahrer, team }]) => {
-          const block = document.createElement("div");
-          block.classList.add("year-block");
-
-          const dot = document.createElement("div");
-          dot.classList.add("dot");
-          dot.id = `dot-${year}`;
-
-          const btn = document.createElement("button");
-          btn.textContent = year;
-          btn.classList.add("year-button");
-
-          function handleClick() {
-            if (activeDot) activeDot.classList.remove("active-dot");
-            dot.classList.add("active-dot");
-            activeDot = dot;
-
-            if (currentInfoBox) currentInfoBox.remove();
-
-            const infoBox = document.createElement("div");
-            infoBox.classList.add("info-box");
-            infoBox.innerHTML = `
-        <p><strong>FAHRER-WELTMEISTER:</strong> ${fahrer}</p>
-        <p><strong>TEAM-WELTMEISTER:</strong> ${team}</p>
-      `;
-
-            block.appendChild(infoBox);
-            currentInfoBox = infoBox;
-          }
-
-          btn.onclick = handleClick;
-          dot.onclick = handleClick;
-
-          block.appendChild(dot);
-          block.appendChild(btn);
-          yearMarker.appendChild(block);
-        });
+        window.krlHistoryData = Object.entries(champions).map(
+          ([year, { fahrer, team }]) => ({ year, fahrer, team }),
+        );
       </script>
     </main>
 
@@ -557,47 +793,76 @@
       <div class="container">
         <span
           >© 2024-2026 Katzes Racing League. All rights reserved. -
-          <a href="https://katzes-racing-league.de/changelog"
-            >Version: 03.01.00</a
-          >
+          <a href="/changelog">Version: 04.00.00</a>
           - </span
-        ><a href="https://katzes-racing-league.de/impressum">Impressum</a>
+        ><a href="/impressum">Impressum</a>
       </div>
       <div>
         <a href="https://discord.gg/2r9wDfKdSB">
           <img
-            src="../../../resources/pictures/general/socials/discord.png"
-            alt="discord"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/discord.png"
+            alt="Discord"
           />
         </a>
         <a href="https://twitch.tv/katzesracingleague">
           <img
-            src="../../../resources/pictures/general/socials/twitch.png"
-            alt="twitch"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/twitch.png"
+            alt="Twitch"
           />
         </a>
         <a href="https://youtube.com/@KatzesRacingLeague">
           <img
-            src="../../../resources/pictures/general/socials/youtube.png"
-            alt="youtube"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/youtube.png"
+            alt="YouTube"
           />
         </a>
         <a href="https://instagram.com/katzesracingleague">
           <img
-            src="../../../resources/pictures/general/socials/instagram.png"
-            alt="instagram"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/instagram.png"
+            alt="Instagram"
           />
         </a>
         <a href="https://tiktok.com/@katzesracingleaguef1liga">
           <img
-            src="../../../resources/pictures/general/socials/tiktok.png"
-            alt="tiktok"
+            loading="lazy"
+            decoding="async"
+            width="426"
+            height="426"
+            src="/resources/pictures/general/socials/tiktok.png"
+            alt="TikTok"
           />
         </a>
       </div>
     </footer>
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="../../../js/script.js"></script>
+    <script src="/js/script.js"></script>
+    <script src="/js/modern.js" defer></script>
+    <script src="/js/christmas.js" defer></script>
+    <!-- KRL hunt scripts -->
+    <script src="/js/advent-core.js" defer></script>
+    <script src="/data/advent-questions.js" defer></script>
+    <script src="/js/advent-store.js" defer></script>
+    <script src="/js/advent-ui.js" defer></script>
+    <script src="/js/advent-hunt.js" defer></script>
+    <!-- /KRL hunt scripts -->
+    <!-- KRL scroll provider -->
+    <div id="krl-scroll-root" hidden></div>
+    <script src="/js/scroll-provider.js" defer></script>
+    <!-- /KRL scroll provider -->
   </body>
 </html>

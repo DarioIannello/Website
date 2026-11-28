@@ -1,0 +1,11 @@
+{
+  "id": "i09",
+  "day": 6,
+  "type": "ornament",
+  "content": {
+    "name": "Norman"
+  },
+  "illustration": "ornament",
+  "color": "#adbfc6",
+  "pattern": "star"
+}

@@ -1,0 +1,11 @@
+{
+  "id": "i07",
+  "day": 6,
+  "type": "ornament",
+  "content": {
+    "name": "MomoMcFly"
+  },
+  "illustration": "ornament",
+  "color": "#ac8bbd",
+  "pattern": "stripe"
+}

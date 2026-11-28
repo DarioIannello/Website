@@ -1,0 +1,11 @@
+{
+  "id": "i03",
+  "day": 6,
+  "type": "ornament",
+  "content": {
+    "name": "Alaric01"
+  },
+  "illustration": "ornament",
+  "color": "#c45d66",
+  "pattern": "star"
+}

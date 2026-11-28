@@ -1,0 +1,16 @@
+[
+  {
+    "id": "i05",
+    "day": 6,
+    "type": "ornament",
+    "anchor": ".icons-stories-intro",
+    "position": "after"
+  },
+  {
+    "id": "i18",
+    "day": 21,
+    "type": "historic-cup",
+    "anchor": ".icon-profile",
+    "position": "after"
+  }
+]

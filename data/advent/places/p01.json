@@ -1,0 +1,9 @@
+[
+  {
+    "id": "i03",
+    "day": 6,
+    "type": "ornament",
+    "anchor": ".counter-container",
+    "position": "after"
+  }
+]

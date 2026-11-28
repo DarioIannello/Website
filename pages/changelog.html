@@ -3,78 +3,93 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Katzes Racing League</title>
-    <link rel="stylesheet" href="../css/changelog.styles.css" />
-    <link rel="stylesheet" href="../css/navbar.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Concert+One&display=swap"
-      rel="stylesheet"
-    />
+    <title>Website-Changelog | Katzes Racing League</title>
+    <meta name="description" content="Neuigkeiten und Änderungen an der Website der Katzes Racing League." />
+    <link rel="canonical" href="https://katzes-racing-league.de/changelog" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Website-Changelog | Katzes Racing League" />
+    <meta property="og:description" content="Neuigkeiten und Änderungen an der Website der Katzes Racing League." />
+    <meta property="og:url" content="https://katzes-racing-league.de/changelog" />
+    <meta property="og:image" content="https://katzes-racing-league.de/resources/pictures/general/krllogos/KRL_Community4.png" />
+    <link rel="stylesheet" href="/css/changelog.styles.css" />
+    <link rel="stylesheet" href="/css/navbar.css" />
     <link
       rel="icon"
       type="image/png"
-      href="../resources/pictures/general/krllogos/KRL_Community4.png"
+      href="/resources/optimized/KRL_Community4-icon-32.png"
     />
+    <link rel="stylesheet" href="/css/modern.css" />
+    <link rel="preload" href="/resources/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/christmas.css" />
+    <link rel="stylesheet" href="/css/paddock.css"/>
+  <script src="/js/site-config.js"></script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Website-Changelog | Katzes Racing League" />
+  <meta name="twitter:description" content="Neuigkeiten und Änderungen an der Website der Katzes Racing League." />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:image:alt" content="Katzes Racing League – Simracing und Community" />
+    <!-- KRL scroll styles -->
+    <link rel="stylesheet" href="/css/scroll-provider.css" />
+    <!-- /KRL scroll styles -->
   </head>
   <body>
     <header>
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <!-- Logo der Liga -->
-        <a href="../index.html">
+        <a href="/index.html">
           <div class="logo">
-            <img
-              src="../resources/pictures/general/krllogos/KRL_Community4.png"
+            <img srcset="/resources/optimized/KRL_Community4-160.webp 160w, /resources/optimized/KRL_Community4-320.webp 320w" sizes="64px" decoding="async" width="656" height="656"
+              src="/resources/pictures/general/krllogos/KRL_Community_XMAS.png"
               alt="Liga Logo"
             />
           </div>
         </a>
 
         <!-- Menü-Button für mobile Ansicht -->
-        <button class="menu-toggle">☰</button>
+        <button type="button" class="menu-toggle" aria-label="Menü öffnen" aria-controls="main-navigation" aria-expanded="false">☰</button>
 
         <!-- Hauptnavigationslinks -->
-        <ul class="nav-links">
+        <ul class="nav-links" id="main-navigation">
+          <li data-seasonal><a class="advent-nav-link" href="/weihnachtskalender">Adventskalender</a></li>
           <li class="dropdown">
-            <a class="Formel1">KRL F1 Liga</a>
+            <button type="button" class="Formel1">KRL F1 Liga</button>
             <ul class="dropdown-content f1ligen">
               <li class="text1">
-                <a href="https://katzes-racing-league.de/freitagsliga"
+                <a href="/freitagsliga"
                   >Freitagsliga</a
                 >
               </li>
-
               <li class="text3">
-                <a href="https://katzes-racing-league.de/sonntagsliga"
+                <a href="/sonntagsliga"
                   >Sonntagsliga</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/race-director-notes"
+                <a href="/f1/race-director-notes"
                   >RDN</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/regelwerk"
+                <a href="/f1/regelwerk"
                   >Regelwerk</a
                 >
               </li>
             </ul>
           </li>
+          <li><a class="manager-nav" href="/f1-manager">F1 Manager</a></li>
           <li class="dropdown">
-            <a class="lmu-nav" href="https://katzes-racing-league.de/lmu"
+            <a class="lmu-nav" href="/lmu"
               >KRL LMU LIGA</a
-            >
+            ><button type="button" class="submenu-toggle" aria-label="Untermenü Le Mans Ultimate öffnen"><span aria-hidden="true">⌄</span></button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
                 <a
-                  href="https://katzes-racing-league.de/lmu/race-director-notes"
+                  href="/lmu/race-director-notes"
                   >RDN</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/lmu/regelwerk"
+                <a href="/lmu/regelwerk"
                   >Regelwerk</a
                 >
               </li>
@@ -83,20 +98,21 @@
           <li>
             <a
               class="WDL-nav"
-              href="https://katzes-racing-league.de/wettkampf-der-ligen"
+              href="/wettkampf-der-ligen"
               >Wettkampf der Ligen</a
             >
           </li>
           <li>
-            <a class="ETeam" href="https://katzes-racing-league.de/endurance"
+            <a class="ETeam" href="/endurance"
               >Endurance</a
             >
           </li>
           <li class="dropdown">
-            <a class="Formel1">Sonstiges</a>
+            <button type="button" class="Formel1">Sonstiges</button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
-                <a href="https://katzes-racing-league.de/icons">Icons</a>
+                <a href="/icons">Icons</a>
+              </li><li hidden><a href="/krlhelp">Hilfe &amp; Guides</a>
               </li>
               <li class="text3">
                 <a href="https://xoose.de/krl/">Merch Shop</a>
@@ -110,17 +126,83 @@
         </ul>
       </nav>
     </header>
+    <div class="christmas-ribbon" data-seasonal>
+      <span class="christmas-ribbon-label">WINTER PADDOCK / <span data-advent-year>2026</span></span>
+      <a href="/weihnachtskalender">Zum Adventskalender</a>
+      <button type="button" class="christmas-motion" disabled>Bewegung pausieren</button>
+    </div>
+
+    <main id="main-content">
+
 
     <section class="log">
       <h1>CHANGELOG</h1>
+      <section id="release-4-0" aria-labelledby="release-4-title">
+        <h2 id="release-4-title">Release 4.0 (28.11.2026)</h2>
+        <ul>
+          <li class="log-heading"><h3>Neue Oberfläche und Startseite</h3></li>
+          <li>Einheitliche Typografie, Karten, Abstände und Überschriften mit angepasster Darstellung für Smartphone, Tablet und Desktop.</li>
+          <li>Überarbeiteter Einstieg mit KRL-Community-Motiv, Ligaübersicht, Kennzahlen, Team- und Ansprechpartnerbereichen sowie direkten Community-Links.</li>
+          <li>Durchlaufende F1- und Simracing-Logo-Slideshows, ergänzt um F1 2026. Beide Bänder besitzen dieselben durchgehenden Trennlinien.</li>
+
+          <li class="log-heading"><h3>Navigation und Bedienung</h3></li>
+          <li>Gemeinsame Navigation mit neuen Einträgen für F1 Manager und den Adventskalender, feststehendem Kopfbereich und Lesefortschritt.</li>
+          <li>Mobiles Menü mit einheitlich ausgerichteten Einträgen, bedienbaren F1-/LMU-Untermenüs, Escape-Funktion und Tastatursteuerung.</li>
+          <li>„Hilfe &amp; Guides“ ist aus dem Menü ausgeblendet; die vorhandenen Inhalte bleiben über ihre direkte Adresse erreichbar.</li>
+
+          <li class="log-heading"><h3>Ligenseiten, Ergebnisse und Historie</h3></li>
+          <li>Neu gestaltete Fahrerfelder für F1 und LMU sowie übersichtlichere Team- und Ligazuordnungen beim Wettkampf der Ligen.</li>
+          <li>Überarbeitete Darstellung der WM-Stände und GP-Ergebnisse mit proportionalen Grafiken, passenden Bildhöhen und Bedienung per Schaltfläche, Tastatur oder Wischgeste.</li>
+          <li>Ergänzte Ergebnis- und Tabellenansichten, Ansprechpartner für den Wettkampf der Ligen und aktualisierte Team- und Profilinformationen.</li>
+          <li>Die bisherigen Punktetafeln bei LMU und WDL sowie das WDL-Übersichtskarussell sind ausgeblendet.</li>
+          <li>Historische Fahrer-, Team- und Ligasieger werden über Saison-Schaltflächen mit einem gemeinsamen Detailbereich angezeigt.</li>
+          <li>Der Historienbalken reicht jetzt über die vollständige Saisonreihe. Verbindungslinie und horizontaler Scrollbereich bleiben auch bei den letzten Jahren vollständig nutzbar.</li>
+
+          <li class="log-heading"><h3>F1 Manager und Endurance</h3></li>
+          <li>Neue <a href="/f1-manager">F1-Manager-Seite</a> mit Formatübersicht, Fahrer-Line-up, Rennkalender und Saisonrückblick samt vergrößerbarer Ergebnisgrafik.</li>
+          <li>Neue <a href="/endurance">Endurance-Präsentation</a> mit LMU-Special-Events, offiziellen Kalenderverweisen und Kontaktkarten für Nystho und Hammdall.</li>
+          <li>Eventdaten mit geplanter Aktualisierung aus dem offiziellen LMU-Kalender. Wochenend-Zeitfenster und noch nicht bestätigte Startzeiten sind ausdrücklich gekennzeichnet.</li>
+
+          <li class="log-heading"><h3>Icons, Regelwerke und Dokumente</h3></li>
+          <li>Alle 19 <a href="/icons">KRL-Icons-Porträts</a> sind mit ihren Geschichten direkt lesbar und übersichtlich angeordnet.</li>
+          <li>Überarbeitete Regelwerkseiten mit direkter Suche, Trefferstatus und zugänglichen Inhaltsverzeichnissen. Die F1-Postambel wurde ergänzt.</li>
+          <li>Neu gestaltete Race-Director-Notes mit eingebetteten PDFs, Downloadmöglichkeiten und Verweisen auf weitere Dokumente.</li>
+          <li>Aktualisiertes Impressum mit Angaben nach § 5 DDG, direktem E-Mail-Kontakt und überarbeiteten Informations- und Datenschutztexten.</li>
+
+          <li class="log-heading"><h3>Christmas Edition</h3></li>
+          <li>Weihnachtliche Gestaltung mit saisonalem Logo, goldenen Akzenten, Lichterketten, Winterillustrationen und dekoriertem Footer.</li>
+          <li>Der bestehende Schneefall ist auch auf der Startseite sichtbar und lässt alle Bedienelemente anklickbar.</li>
+          <li>Zentrale Einstellungen für Weihnachtsmodus, Adventsjahr und Demo-Freigabe. Bewegungsreduktion und Datensparmodus werden berücksichtigt.</li>
+
+          <li class="log-heading"><h3>Adventskalender 2026</h3></li>
+          <li>Neuer <a href="/weihnachtskalender">Adventskalender</a> mit 24 individuellen Fragen und Rätseln, vier Themenwochen und animierten Türchen.</li>
+          <li>Tägliche Freigabe nach Berliner Zeit und ein Demo-Modus zum Testen aller Türchen.</li>
+          <li>Schnitzeljagd mit 14 Fundstücken auf sichtbaren Seiten, persönlichem Inventar, Fundbenachrichtigungen und gespeichertem Fortschritt über Seitenwechsel und Browserneustarts hinweg.</li>
+          <li>Jedes Türchen besitzt einen eigenen Google-Forms-Link. Reine Fragetürchen benötigen keinen Fund; gefundene Schlüssel schalten die zugehörigen Hinweise und Abgaben frei.</li>
+          <li>Bereinigte Sammelbedingungen und Regelwerkhinweise sowie eine vollständige, responsive Vigenère-Tabelle ohne eigenen Scrollbereich.</li>
+          <li>Gesammelte Hinweise bleiben nach Weihnachten im Inventar lesbar. Unbekannte und noch nicht freigeschaltete Funde werden getrennt behandelt.</li>
+
+          <li class="log-heading"><h3>Scrollen und Animationen</h3></li>
+          <li>Gemeinsame Lenis-Integration für weiches Scrollen und natürliches Abbremsen mit dem Mausrad.</li>
+          <li>Dezente Einblendungen, versetzte Kartenanimationen, ausgewählte Parallax-Bewegungen und flüssige Abschnittsnavigation mit passendem Tastaturfokus.</li>
+          <li>Native Touch- und Tastaturbedienung, verschachtelte Scrollbereiche, Dialoge, Menüs, PDF-Ansichten und die Wiederherstellung der Scrollposition bleiben nutzbar.</li>
+
+          <li class="log-heading"><h3>Technik und Qualität</h3></li>
+          <li>Lokal geladene Inter-Schrift, überarbeitete Symbole, responsive WebP-Bilder und bereinigte Ressourcenpfade.</li>
+          <li>Gemeinsame Skripte ersetzen doppelte Menü- und Animationslogik; die ungenutzte jQuery-Einbindung entfällt.</li>
+          <li>Erweiterte Seitenmetadaten und Vorschaubilder, ergänzte Sitemap-Einträge sowie verbesserte Beschriftungen und Fokusführung.</li>
+          <li>Reproduzierbarer Produktions-Build und automatisierte Prüfungen für Dateien, Links, Metadaten, Kalender und JavaScript.</li>
+          <li>Einheitlicher Versionslink „Version: 04.00.00“ in den Footern aller Seiten.</li>
+        </ul>
+      </section>
       <h2>Release 03.01.00 (18.04.2026)</h2>
       <ul>
-        <h3>KRL GOES LMU</h3>
+        <li class="log-heading"><h3>KRL GOES LMU</h3></li>
         <li>
           Neue Seite für die LMU mit eigenem Design, aber im Einklang mit der
           Hauptseite.
         </li>
-        <h3>Verschieben der RDN & Regelwerk</h3>
+        <li class="log-heading"><h3>Verschieben der RDN & Regelwerk</h3></li>
         <li>
           Die RDN und das Regelwerk der LMU sind nun direkt auf der LMU Seite zu
           finden, um eine bessere Übersicht zu gewährleisten. Dasselbe gilt für
@@ -134,21 +216,21 @@
       </ul>
       <h2>Release 03.00.00 (19.06.2025)</h2>
       <ul>
-        <h3>Neue Startseite</h3>
+        <li class="log-heading"><h3>Neue Startseite</h3></li>
         <li>
           Mit überarbeiteten Slidern und einer frischen „Unser Team“-Übersicht.
         </li>
-        <h3>Aktualisierte Liga- und WDL-Seiten</h3>
+        <li class="log-heading"><h3>Aktualisierte Liga- und WDL-Seiten</h3></li>
         <li>
           Neues Design und Overlay – besonders hervorzuheben: das überarbeitete
           Historien-Layout.
         </li>
-        <h3>Überarbeitete Seiten: Impressum, Race Director Notes & Icons</h3>
+        <li class="log-heading"><h3>Überarbeitete Seiten: Impressum, Race Director Notes & Icons</h3></li>
         <li>
           Diese Seiten wurden optisch modernisiert und dem neuen Gesamtdesign
           angepasst.
         </li>
-        <h3>Regelwerk aktualisiert</h3>
+        <li class="log-heading"><h3>Regelwerk aktualisiert</h3></li>
         <li>
           Ab sofort mit integrierter Suchfunktion, um schneller die gewünschten
           Informationen zu finden.
@@ -163,7 +245,7 @@
       </ul>
       <h2>Release 02.01.00 (05.01.2025)</h2>
       <ul>
-        <h3>Allgemeines</h3>
+        <li class="log-heading"><h3>Allgemeines</h3></li>
         <li>
           Die Navigation auf größeren Bildschirmen wurde überarbeitet. Somit
           sind nun alle Dropdownoptionen auf einer Zeile und mittig unter dem
@@ -173,7 +255,7 @@
           Der Footer (Balken am Ende der Seite) ist nun bündig mit dem Ende der
           Seite.
         </li>
-        <h3>Race-Director-Notes</h3>
+        <li class="log-heading"><h3>Race-Director-Notes</h3></li>
         <li>
           Neu sind die Race-Director-Notes des kommenden Rennens auf der
           Webseite direkt eingebunden. Somit ist ein Download der Datei nicht
@@ -183,15 +265,15 @@
           Unter dem Bereich "WEITERE DATEIEN" befinden sich wie gewohnt die RDNs
           der Saison im überarbeiten Design (gleich wie unter "KRL Help")
         </li>
-        <h3>Regelwerk etc.</h3>
+        <li class="log-heading"><h3>Regelwerk etc.</h3></li>
         <li>
           Neu sind ausklappbare Elemente eingebaut, welche die Seite
           übersichtlicher machen.
         </li>
-        <h3>Neue Seiten</h3>
+        <li class="log-heading"><h3>Neue Seiten</h3></li>
         <li>
           Die Seite "Icons" (
-          <a href="https://katzes-racing-league.de/icons"
+          <a href="/icons"
             >https://katzes-racing-league.de/icons</a
           >
           ) wurde hinzugefügt. Diese ist Analog dem Discordchannel
@@ -204,7 +286,7 @@
         </li>
         <li>
           Die Seite "Changelog" (
-          <a href="https://katzes-racing-league.de/changelog"
+          <a href="/changelog"
             >https://katzes-racing-league.de/changelog</a
           >
           ) wurde hinzugefügt. Diese Seite dient dazu, dass die vergangenen
@@ -239,7 +321,7 @@
       </ul>
       <h2>Release 02.00.00 (19.09.2024)</h2>
       <ul>
-        <h3>Allgemeines</h3>
+        <li class="log-heading"><h3>Allgemeines</h3></li>
         <li>
           Die URLs von allen Unterseiten wurden überarbeitet damit diese besser
           aussehen.
@@ -253,18 +335,18 @@
           widerspiegelt.
         </li>
         <li>Neue Schriftart.</li>
-        <h3>Hauptseite</h3>
+        <li class="log-heading"><h3>Hauptseite</h3></li>
         <li>Angepasstes Bild zum Start der Seite.</li>
         <li>Einbau der Icons mit den wichtigsten Informationen der Liga.</li>
         <li>Umbau der Ligenknöpfe sowie eine neue Anordnung der Abschnitte.</li>
-        <h3>KRL F1 Ligen</h3>
+        <li class="log-heading"><h3>KRL F1 Ligen</h3></li>
         <li>Einbau des letzten GP Resultates.</li>
         <li>
           Umbau des Fahrerfeldes, damit auch dieses auf dem Handy zu erkennen
           ist.
         </li>
         <li>Umbau der ehemaligen Weltmeister.</li>
-        <h3>WDL</h3>
+        <li class="log-heading"><h3>WDL</h3></li>
         <li>
           Umbau der Ligen, damit diese zu dem dazugehörigen Team zugeordnet
           werden können.
@@ -273,9 +355,9 @@
           Umbau der Punkteverteilung um die Anzahl der Grafiken zu reduzieren.
         </li>
         <li>Umbau der ehemaligen Weltmeister.</li>
-        <h3>Unser Team</h3>
+        <li class="log-heading"><h3>Unser Team</h3></li>
         <li>Neu mit farbkodierter Abtrennung (Analog zum Discord).</li>
-        <h3>Impressum</h3>
+        <li class="log-heading"><h3>Impressum</h3></li>
         <li>Einbau der direkten „mailto“ Funktion.</li>
         <li>Umgestalten und Anpassen der Texte.</li>
       </ul>
@@ -287,7 +369,7 @@
       <ul>
         <li>
           Einfügen der neuen Seite KRL Help (
-          <a href="https://katzes-racing-league.de/krlhelp"
+          <a href="/krlhelp"
             >https://katzes-racing-league.de/krlhelp</a
           >
           ).
@@ -368,58 +450,66 @@
       </ul>
       <h2>Release 01.00.00 (08.07.2024)</h2>
       <ul>
-        <li><h3>Inizialer Release der Webseite</h3></li>
+        <li><li class="log-heading"><h3>Inizialer Release der Webseite</h3></li></li>
       </ul>
     </section>
 
+
+    </main>
     <footer class="footer">
       <div class="container">
         <span
           >© 2024-2026 Katzes Racing League. All rights reserved. -
-          <a href="https://katzes-racing-league.de/changelog"
-            >Version: 02.01.01</a
+          <a href="/changelog"
+            >Version: 04.00.00</a
           >
           - </span
-        ><a href="https://katzes-racing-league.de/impressum">Impressum</a>
+        ><a href="/impressum">Impressum</a>
       </div>
       <div>
         <a href="https://discord.gg/2r9wDfKdSB">
-          <img
-            src="../resources/pictures/general/socials/discord.png"
-            alt="discord"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/discord.png"
+            alt="Discord"
           />
         </a>
         <a href="https://twitch.tv/katzesracingleague">
-          <img
-            src="../resources/pictures/general/socials/twitch.png"
-            alt="twitch"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/twitch.png"
+            alt="Twitch"
           />
         </a>
         <a href="https://youtube.com/@KatzesRacingLeague">
-          <img
-            src="../resources/pictures/general/socials/youtube.png"
-            alt="youtube"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/youtube.png"
+            alt="YouTube"
           />
         </a>
         <a href="https://instagram.com/katzesracingleague">
-          <img
-            src="../resources/pictures/general/socials/instagram.png"
-            alt="instagram"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/instagram.png"
+            alt="Instagram"
           />
         </a>
         <a href="https://tiktok.com/@katzesracingleaguef1">
-          <img
-            src="../resources/pictures/general/socials/tiktok.png"
-            alt="tiktok"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/tiktok.png"
+            alt="TikTok"
           />
         </a>
         <a href="https://twitter.com/KatzesLeague">
-          <img src="../resources/pictures/general/socials/X.png" alt="x" />
+          <img loading="lazy" decoding="async" width="426" height="426" src="/resources/pictures/general/socials/X.png" alt="x" />
         </a>
       </div>
     </footer>
-
-    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
-    <script src="../js/script.js"></script>
+    <script src="/js/script.js"></script>
+    <script src="/js/modern.js" defer></script>
+    <script src="/js/christmas.js" defer></script>
+    <!-- KRL scroll provider -->
+    <div id="krl-scroll-root" hidden></div>
+    <script src="/js/scroll-provider.js" defer></script>
+    <!-- /KRL scroll provider -->
   </body>
 </html>
+
+

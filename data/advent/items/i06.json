@@ -1,0 +1,11 @@
+{
+  "id": "i06",
+  "day": 6,
+  "type": "ornament",
+  "content": {
+    "name": "Sunny"
+  },
+  "illustration": "ornament",
+  "color": "#7da790",
+  "pattern": "star"
+}

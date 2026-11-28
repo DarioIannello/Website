@@ -150,8 +150,8 @@
   object-fit: cover;
 }
 
-.admin-card h2,
-.admin-card2 h2 {
+.admin-card :is(h2,h3),
+.admin-card2 :is(h2,h3) {
   margin: 10px 0 5px 0;
   font-size: 33px;
   color: #ffffff;
@@ -299,4 +299,155 @@
     width: auto; /* Stellt sicher, dass der Button sich an die Breite anpasst */
     margin: 0 auto; /* Zentriert den Button auf mobilen Geräten */
   }
+}
+
+
+/* EA- und Steam-Profile */
+.homepage .people-section .admin-card .platform-profiles {
+    grid-column: 2;
+    grid-row: 3;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+
+    margin-top: 12px;
+    width: 100%;
+}
+
+/* Einzelne Plattform */
+.homepage .people-section .admin-card .platform-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #b8c8d3;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+/* EA- und Steam-Logo */
+.homepage .people-section .admin-card .platform-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+/* Plattformname / Freundescode */
+.homepage .people-section .admin-card .platform-row span {
+    overflow-wrap: anywhere;
+}
+
+
+/* Spiel-Logos unter den Liga-Namen */
+.LigenContainer > div a {
+    min-height: 300px;
+    justify-content: flex-start;
+}
+
+/* Liga-Namen bleiben oberhalb der Spiel-Logos */
+.LigenContainer .league-name {
+    margin-bottom: auto;
+}
+
+/* Unterer Logo-Bereich */
+.LigenContainer .game-logos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    width: 100%;
+    min-height: 38px;
+    padding-top: 13px;
+    margin-top: 5px;
+
+    border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Kleine Spiel-Logos */
+.LigenContainer .game-logos img {
+    display: block;
+    width: auto;
+    max-width: 85px;
+    height: 25px;
+    object-fit: contain;
+
+    opacity: 0.85;
+    transition: opacity 0.25s ease,
+                transform 0.25s ease;
+}
+
+/* Dezenter Hover */
+.LigenContainer > div:hover .game-logos img {
+    opacity: 1;
+    transform: scale(1.07);
+}
+
+/* Smartphone */
+@media (max-width: 640px) {
+    .LigenContainer > div a {
+        min-height: 235px;
+    }
+
+    .LigenContainer .game-logos img {
+        max-width: 65px;
+        height: 20px;
+    }
+
+    .LigenContainer .game-logos {
+        gap: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .LigenContainer .game-logos img {
+        transition: none;
+    }
+
+    .LigenContainer > div:hover .game-logos img {
+        transform: none;
+    }
+}
+
+
+/* ==========================================
+   F1-SLIDESHOW – LOGOS VERGRÖSSERN
+   ========================================== */
+
+/* Alle F1-Logos einheitlich groß */
+#slider-track img {
+    width: 190px;
+    height: 70px;
+    max-width: none;
+
+    flex: 0 0 190px;
+    object-fit: contain;
+
+    margin: 0;
+}
+
+/* Gleichmäßige Abstände zwischen den Logos */
+#slider-track .logo-marquee-segment {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    padding-right: 35px;
+}
+
+/* Smartphone */
+@media (max-width: 640px) {
+    #slider-track img {
+        width: 150px;
+        height: 55px;
+        flex-basis: 150px;
+    }
+
+    #slider-track .logo-marquee-segment {
+        gap: 25px;
+        padding-right: 25px;
+    }
 }

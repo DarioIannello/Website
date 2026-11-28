@@ -1,0 +1,11 @@
+{
+  "id": "i08",
+  "day": 6,
+  "type": "ornament",
+  "content": {
+    "name": "Schoki"
+  },
+  "illustration": "ornament",
+  "color": "#b88c70",
+  "pattern": "snow"
+}

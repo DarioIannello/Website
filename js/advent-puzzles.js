@@ -1,0 +1,125 @@
+/* Calendar-only collection views and manual puzzle workspaces. No answer keys. */
+(() => {
+  "use strict";
+  const store=window.KRLHunt,ui=window.KRLAdventUI;
+  if(!store||!ui)return;
+  const {node,art}=ui;
+  const readItem=id=>store.loadItem(id).catch(()=>null);
+  const groupItems=day=>store.catalog.items.filter(item=>item.day===day);
+  const foundItems=day=>groupItems(day).filter(item=>store.isFound(item.id));
+  const label=meta=>ui.names[meta.type]||"Hinweis";
+
+  function collection(entry,parent) {
+    const box=node("section","puzzle-collection");box.setAttribute("aria-label","Suchfortschritt");parent.append(box);
+    let alive=true,version=0;
+    async function render() {
+      const current=++version,group=groupItems(entry.day),found=foundItems(entry.day);
+      box.replaceChildren(ui.progress(found.length,group.length,entry.day===6?`${found.length} von 7 Weihnachtskugeln gefunden`:`${found.length} von ${group.length} Hinweisen gefunden`));
+      const cards=node("div","puzzle-mini-items");box.append(cards);
+      for(const meta of group) {
+        const known=store.isFound(meta.id),card=node(known?"button":"div",`puzzle-mini-item${known?" is-known":" is-unknown"}`);
+        if(known) {
+          const payload=await readItem(meta.id);
+          if(!alive||current!==version)return;
+          card.type="button";card.setAttribute("aria-label",`${payload?.content?.name||label(meta)} ansehen`);card.append(art(meta.type,payload));
+          card.addEventListener("click",()=>ui.openItem(meta.id,card));
+        } else {
+          card.append(art(meta.type),node("span","","?"));card.setAttribute("role","img");card.setAttribute("aria-label",`${label(meta)} noch nicht gefunden`);
+        }
+        cards.append(card);
+      }
+    }
+    const unsubscribe=store.subscribe(()=>render());
+    render();return()=>{alive=false;unsubscribe();};
+  }
+
+  function keyClue(entry,parent) {
+    const box=node("section","puzzle-monitor");box.dataset.keyDay=String(entry.day);parent.append(box);let alive=true,version=0;
+    async function render() {
+      const current=++version;
+      box.replaceChildren();box.setAttribute("aria-label",entry.day===18?"Telemetrie":"Boxenfunk");
+      box.hidden=!store.isFound(entry.requiresItemId);if(box.hidden)return;
+      const payload=await readItem(entry.requiresItemId);if(!alive||current!==version||!store.isFound(entry.requiresItemId))return;
+      if(!payload){box.append(node("p","hunt-small","Der gesammelte Hinweis ist gerade nicht ladbar. Öffne das Türchen später erneut."));return;}
+      box.append(node("p","hunt-clue-text",payload.content.text));
+      if(entry.type==="vigenere") {
+        const help=node("details","cipher-help");help.append(node("summary","","Vigenère-Tabelle öffnen"));
+        help.append(node("p","hunt-small","A zählt als 1. Wähle die Zeile des Schlüsselbuchstabens, suche das verschlüsselte Zeichen und lies oben den Buchstaben ab."));
+        const wrapper=node("div","vigenere-scroll");wrapper.setAttribute("role","region");wrapper.setAttribute("aria-label","Vollständige Vigenère-Tabelle");
+        const table=node("table","vigenere-table");const caption=node("caption","hunt-sr-only","Vigenère-Tabelle mit A = 1");table.append(caption);
+        const abc="ABCDEFGHIJKLMNOPQRSTUVWXYZ",thead=node("thead"),head=node("tr");head.append(node("th","","↘"));
+        [...abc].forEach(c=>{const th=node("th","",c);th.scope="col";head.append(th);});thead.append(head);table.append(thead);
+        const tbody=node("tbody");
+        [...abc].forEach((c,i)=>{const row=node("tr"),th=node("th","",c);th.scope="row";row.append(th);[...abc].forEach((_,j)=>row.append(node("td","",abc[(i+j+1)%26])));tbody.append(row);});
+        table.append(tbody);wrapper.append(table);help.append(wrapper);
+        box.append(help);
+      }
+    }
+    const unsubscribe=store.subscribe(()=>render());render();
+    return()=>{alive=false;unsubscribe();};
+  }
+
+  function answer(entry,parent) {
+    const footer=node("div","puzzle-answer");parent.append(footer);
+    function render() {
+      footer.replaceChildren();
+      const locked=entry.requiresItemId&&!store.isFound(entry.requiresItemId),url=window.KRLAdvent.answerFormUrl(entry.formUrl);
+      if(url&&!locked) {
+        const link=node("a","advent-answer-link","Antwort einreichen");link.href=url;link.target="_blank";link.rel="noopener noreferrer";footer.append(link);
+      } else {
+        const button=node("button","advent-answer-link","Antwort einreichen");button.type="button";button.disabled=true;footer.append(button);
+        if(locked) {
+          const hint=node("p","hunt-small","Finde zuerst den versteckten Schlüssel.");hint.id="advent-key-status";button.setAttribute("aria-describedby",hint.id);footer.append(hint);
+        }
+      }
+    }
+    const unsubscribe=store.subscribe(()=>render());render();return unsubscribe;
+  }
+
+  function mount(entry,parent) {
+    const cleanups=[];
+    const cover=node("div",`puzzle-cover puzzle-cover--${entry.design}`);cover.setAttribute("aria-hidden","true");
+    cover.append(art(entry.design));
+    if(entry.day===8||entry.day===24)cover.append(art("gift"));
+    if(entry.day===2)cover.append(art("historic-cup"));
+    parent.append(cover,node("p","advent-question-text",entry.question));
+    if(entry.hints?.length) {
+      const hint=node("details","puzzle-hint");hint.append(node("summary","","Hinweis anzeigen"));
+      entry.hints.forEach(text=>hint.append(node("p","hunt-small",text)));parent.append(hint);
+    }
+    if(entry.itemIds.length)cleanups.push(collection(entry,parent));
+    if(entry.requiresItemId)cleanups.push(keyClue(entry,parent));
+    cleanups.push(answer(entry,parent));return()=>cleanups.forEach(fn=>fn());
+  }
+
+  function inventory() {
+    const root=document.getElementById("weihnachtsinventar");if(!root)return;
+    const status=document.getElementById("inventory-status"),filter=document.getElementById("inventory-filter"),groups=document.getElementById("inventory-groups");
+    let version=0;
+    async function render() {
+      const current=++version,available=store.available(),count=available.filter(item=>store.isFound(item.id)).length;
+      status.replaceChildren(ui.progress(count,available.length,`${count} von ${available.length} verfügbaren Gegenständen gefunden`),node("span","hunt-small",`${store.catalog.items.length} insgesamt`));
+      groups.replaceChildren();
+      if(!available.length)return;
+      for(const day of [...new Set(available.map(item=>item.day))]) {
+        const all=available.filter(item=>item.day===day),selected=all.filter(item=>filter.value==="all"||(filter.value==="found"?store.isFound(item.id):!store.isFound(item.id)));
+        if(!selected.length)continue;
+        const section=node("section","inventory-group"),heading=node("div","inventory-group-heading");
+        heading.append(node("h3","",`Türchen ${day} · ${all.filter(i=>store.isFound(i.id)).length}/${all.length}`));
+        const open=node("button","hunt-text-button","Rätsel ansehen");open.type="button";open.addEventListener("click",()=>window.dispatchEvent(new CustomEvent("advent:open",{detail:{day,invoker:open}})));heading.append(open);section.append(heading);
+        const list=node("div","inventory-cards");section.append(list);groups.append(section);
+        for(const meta of selected) {
+          const known=store.isFound(meta.id),card=node(known?"button":"div",`inventory-card${known?" is-known":" is-unknown"}`);card.dataset.inventoryItem=meta.id;
+          if(known) {
+            const payload=await readItem(meta.id);if(current!==version)return;
+            card.type="button";card.setAttribute("aria-label",`${payload?.content?.name||label(meta)} ansehen`);card.append(art(meta.type,payload));
+            card.addEventListener("click",()=>ui.openItem(meta.id,card));
+          } else {card.setAttribute("role","img");card.setAttribute("aria-label",`${label(meta)} noch nicht gefunden`);card.append(art(meta.type),node("strong","","?"));}
+          list.append(card);
+        }
+      }
+    }
+    filter.addEventListener("change",render);store.subscribe(()=>render());render();
+  }
+  window.KRLAdventPuzzles=Object.freeze({mount});inventory();
+})();

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "i06",
+    "day": 6,
+    "type": "ornament",
+    "anchor": ".wdl-contacts",
+    "position": "after"
+  },
+  {
+    "id": "i17",
+    "day": 20,
+    "type": "radio",
+    "anchor": ".carousel-section",
+    "position": "after"
+  }
+]

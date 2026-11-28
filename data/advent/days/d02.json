@@ -1,0 +1,12 @@
+{
+  "id": "d02",
+  "day": 2,
+  "unlockDate": "2026-12-02",
+  "title": "Die Rekordsieger",
+  "question": "Welches Team hat in der Geschichte der KRL die meisten Siege eingefahren?",
+  "type": "question",
+  "hints": [],
+  "formUrl": "https://forms.gle/11SuX9iu3SVtY5Zo6",
+  "itemIds": [],
+  "design": "records"
+}

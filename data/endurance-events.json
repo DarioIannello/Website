@@ -1,0 +1,52 @@
+{
+  "source": "https://lemansultimate.com/special-events-calendar-q3-4-2026/",
+  "generated_at": "2026-11-02T17:03:55.654423+00:00",
+  "events": [
+    {
+      "id": "2026-11-13-bahrain",
+      "title": "8 Hours Bahrain",
+      "duration_hours": 8,
+      "track": "Bahrain",
+      "classes": [
+        "Hypercar",
+        "LMGT3"
+      ],
+      "week_of": "2026-11-10",
+      "start_date": "2026-11-13",
+      "end_date": "2026-11-15",
+      "date_status": "expected_weekend",
+      "source": "https://lemansultimate.com/special-events-calendar-q3-4-2026/"
+    },
+    {
+      "id": "2026-12-04-silverstone",
+      "title": "6 Hours Silverstone",
+      "duration_hours": 6,
+      "track": "Silverstone",
+      "classes": [
+        "Hypercar",
+        "LMGT3"
+      ],
+      "week_of": "2026-12-01",
+      "start_date": "2026-12-04",
+      "end_date": "2026-12-06",
+      "date_status": "expected_weekend",
+      "source": "https://lemansultimate.com/special-events-calendar-q3-4-2026/"
+    },
+    {
+      "id": "2026-12-18-tba",
+      "title": "6 Hours TBA",
+      "duration_hours": 6,
+      "track": "Strecke folgt",
+      "classes": [
+        "Hypercar",
+        "WEC LMP2",
+        "LMGT3"
+      ],
+      "week_of": "2026-12-15",
+      "start_date": "2026-12-18",
+      "end_date": "2026-12-20",
+      "date_status": "expected_weekend",
+      "source": "https://lemansultimate.com/special-events-calendar-q3-4-2026/"
+    }
+  ]
+}

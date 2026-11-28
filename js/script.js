@@ -1,25 +1,28 @@
 // Slideshow 1
 const imagePaths = [
-  "F1Logos/16.png",
-  "F1Logos/17.png",
-  "F1Logos/18.png",
-  "F1Logos/19.png",
-  "F1Logos/20.png",
-  "F1Logos/21.png",
-  "F1Logos/22.png",
-  "F1Logos/23.png",
-  "F1Logos/24.png",
-  "F1Logos/25.png",
+  "/resources/pictures/F1Logos/16.png",
+  "/resources/pictures/F1Logos/17.png",
+  "/resources/pictures/F1Logos/18.png",
+  "/resources/pictures/F1Logos/19.png",
+  "/resources/pictures/F1Logos/20.png",
+  "/resources/pictures/F1Logos/21.png",
+  "/resources/pictures/F1Logos/22.png",
+  "/resources/pictures/F1Logos/23.png",
+  "/resources/pictures/F1Logos/24.png",
+  "/resources/pictures/F1Logos/25.png",
+  "/resources/pictures/F1Logos/26.png"
 ];
 const track = document.getElementById("slider-track");
 const allImages = imagePaths.concat(imagePaths); // Duplizieren für Endlosschleife
 
-allImages.forEach((src) => {
-  const img = document.createElement("img");
-  img.src = src;
-  img.alt = "Slideshow Bild";
-  track.appendChild(img);
-});
+if (track) {
+  allImages.forEach((src) => {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Slideshow Bild";
+    track.appendChild(img);
+  });
+}
 
 const textItems = [
   "1. Bahrain",
@@ -45,17 +48,19 @@ const textItems = [
 const track2 = document.getElementById("slider-track2");
 const allTextItems = textItems.concat(textItems); // doppeln für Endlosschleife
 
-allTextItems.forEach((text, index) => {
-  const div = document.createElement("div");
-  div.classList.add("text-slide");
-  div.textContent = text;
+if (track2) {
+  allTextItems.forEach((text, index) => {
+    const div = document.createElement("div");
+    div.classList.add("text-slide");
+    div.textContent = text;
 
-  if (index < 10) {
-    div.style.color = "var(--sundaysplit)";
-  }
+    if (index < 10) {
+      div.style.color = "var(--sundaysplit)";
+    }
 
-  track2.appendChild(div);
-});
+    track2.appendChild(div);
+  });
+}
 
 //Counter
 window.addEventListener("DOMContentLoaded", () => {
@@ -109,3 +114,4 @@ window.addEventListener("DOMContentLoaded", () => {
     observer.observe(counter);
   });
 });
+

@@ -1,0 +1,15 @@
+{
+  "id": "d03",
+  "day": 3,
+  "unlockDate": "2026-12-03",
+  "title": "Die ewigen Klassiker",
+  "question": "Welche beiden Strecken wurden in der KRL bisher über alle Saisons hinweg in jedem Split immer gefahren?",
+  "type": "hunt",
+  "hints": [],
+  "formUrl": "https://forms.gle/NLNxLv4noFuV6qVe9",
+  "itemIds": [
+    "i01",
+    "i02"
+  ],
+  "design": "circuits"
+}

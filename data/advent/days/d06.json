@@ -1,0 +1,22 @@
+{
+  "id": "d06",
+  "day": 6,
+  "unlockDate": "2026-12-06",
+  "title": "Die große Nikolaus-Schnitzeljagd",
+  "question": "Alle Ligaleiter der KRL Geschichte haben sich auf unserer Homepage versteckt. Finde sie und nenne uns alle.",
+  "type": "hunt",
+  "hints": [
+    "Suche auch auf den Unterseiten."
+  ],
+  "formUrl": "https://forms.gle/mx3u2X4k6K3EBFbG9",
+  "itemIds": [
+    "i03",
+    "i04",
+    "i05",
+    "i06",
+    "i07",
+    "i08",
+    "i09"
+  ],
+  "design": "ornaments"
+}

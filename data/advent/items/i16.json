@@ -1,0 +1,9 @@
+{
+  "id": "i16",
+  "day": 18,
+  "type": "usb",
+  "content": {
+    "text": "Jedes Zeichen wurde um 3 „Sekunden“ im Alphabet zurückgesetzt."
+  },
+  "illustration": "usb"
+}

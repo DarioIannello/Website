@@ -1,0 +1,9 @@
+[
+  {
+    "id": "i04",
+    "day": 6,
+    "type": "ornament",
+    "anchor": ".f1-driver-grid",
+    "position": "after"
+  }
+]

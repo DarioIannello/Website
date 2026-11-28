@@ -1,0 +1,15 @@
+{
+  "id": "d20",
+  "day": 20,
+  "unlockDate": "2026-12-20",
+  "title": "Der verschlüsselte Boxenfunk",
+  "question": "Ein verschlüsselter Boxenfunk-Snippet ist aufgetaucht. Hilf uns es zu entschlüsseln: CXHLJZXHES",
+  "type": "vigenere",
+  "hints": [],
+  "formUrl": "https://forms.gle/YFG3bY47sDhLXUPdA",
+  "itemIds": [
+    "i17"
+  ],
+  "design": "radio",
+  "requiresItemId": "i17"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "id": "i02",
+    "day": 3,
+    "type": "gift",
+    "anchor": ".carousel-section",
+    "position": "after"
+  },
+  {
+    "id": "i16",
+    "day": 18,
+    "type": "usb",
+    "anchor": ".f1-driver-grid",
+    "position": "after"
+  }
+]

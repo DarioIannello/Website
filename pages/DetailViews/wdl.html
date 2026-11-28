@@ -3,36 +3,49 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Katzes Racing League</title>
+    <title>Wettkampf der Ligen | Katzes Racing League</title>
+    <meta name="description" content="Der Wettkampf der Ligen: teilnehmende Ligen, Teams und der aktuelle Wettbewerb der KRL." />
+    <link rel="canonical" href="https://katzes-racing-league.de/wettkampf-der-ligen" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Wettkampf der Ligen | Katzes Racing League" />
+    <meta property="og:description" content="Der Wettkampf der Ligen: teilnehmende Ligen, Teams und der aktuelle Wettbewerb der KRL." />
+    <meta property="og:url" content="https://katzes-racing-league.de/wettkampf-der-ligen" />
+    <meta property="og:image" content="https://katzes-racing-league.de/resources/pictures/general/krllogos/KRL_Community4.png" />
     <link rel="stylesheet" href="/css/navbar.css" />
     <link rel="stylesheet" href="/css/Details/Cockpit.css" />
     <link rel="stylesheet" href="/css/slideshowCounter.css" />
     <link rel="stylesheet" href="/css/Details/ZeitstrahlLigen.css" />
     <link rel="stylesheet" href="/css/Details/StandingsLigenSeiten.css" />
     <link rel="stylesheet" href="/css/wdl.styles.css" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Concert+One&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
-    />
     <link
       rel="icon"
       type="image/png"
-      href="/resources/pictures/general/krllogos/WDL_LOGO_RUND.png"
+      href="/resources/optimized/WDL_LOGO_RUND-icon-32.png"
     />
+    <link rel="stylesheet" href="/css/modern.css" />
+    <link rel="preload" href="/resources/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/christmas.css" />
+    <link rel="stylesheet" href="/css/paddock.css"/>
+  <script src="/js/site-config.js"></script>
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wettkampf der Ligen | Katzes Racing League" />
+  <meta name="twitter:description" content="Der Wettkampf der Ligen: teilnehmende Ligen, Teams und der aktuelle Wettbewerb der KRL." />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:image:alt" content="Katzes Racing League – Simracing und Community" />
+    <!-- KRL hunt styles -->
+    <link rel="stylesheet" href="/css/advent-hunt.css" />
+    <!-- /KRL hunt styles -->
+    <!-- KRL scroll styles -->
+    <link rel="stylesheet" href="/css/scroll-provider.css" />
+    <!-- /KRL scroll styles -->
   </head>
-  <body>
+  <body data-advent-place="p15">
     <header>
-      <nav class="navbar">
+      <nav class="navbar" aria-label="Hauptnavigation">
         <!-- Logo der Liga -->
-        <a href="https://katzes-racing-league.de/">
+        <a href="/">
           <div class="logo">
-            <img
+            <img srcset="/resources/optimized/WDL_LOGO_RUND-160.webp 160w, /resources/optimized/WDL_LOGO_RUND-320.webp 320w" sizes="64px" decoding="async" width="656" height="656"
               src="/resources/pictures/general/krllogos/WDL_LOGO_RUND.png"
               alt="Liga Logo"
             />
@@ -40,49 +53,50 @@
         </a>
 
         <!-- Menü-Button für mobile Ansicht -->
-        <button class="menu-toggle">☰</button>
+        <button type="button" class="menu-toggle" aria-label="Menü öffnen" aria-controls="main-navigation" aria-expanded="false">☰</button>
 
         <!-- Hauptnavigationslinks -->
-        <ul class="nav-links">
+        <ul class="nav-links" id="main-navigation">
+          <li data-seasonal><a class="advent-nav-link" href="/weihnachtskalender">Adventskalender</a></li>
           <li class="dropdown">
-            <a class="Formel1">KRL F1 Liga</a>
+            <button type="button" class="Formel1">KRL F1 Liga</button>
             <ul class="dropdown-content f1ligen">
               <li class="text1">
-                <a href="https://katzes-racing-league.de/freitagsliga"
+                <a href="/freitagsliga"
                   >Freitagsliga</a
                 >
               </li>
-
               <li class="text3">
-                <a href="https://katzes-racing-league.de/sonntagsliga"
+                <a href="/sonntagsliga"
                   >Sonntagsliga</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/race-director-notes"
+                <a href="/f1/race-director-notes"
                   >RDN</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/f1/regelwerk"
+                <a href="/f1/regelwerk"
                   >Regelwerk</a
                 >
               </li>
             </ul>
           </li>
+          <li><a class="manager-nav" href="/f1-manager">F1 Manager</a></li>
           <li class="dropdown">
-            <a class="lmu-nav" href="https://katzes-racing-league.de/lmu"
+            <a class="lmu-nav" href="/lmu"
               >KRL LMU LIGA</a
-            >
+            ><button type="button" class="submenu-toggle" aria-label="Untermenü Le Mans Ultimate öffnen"><span aria-hidden="true">⌄</span></button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
                 <a
-                  href="https://katzes-racing-league.de/lmu/race-director-notes"
+                  href="/lmu/race-director-notes"
                   >RDN</a
                 >
               </li>
               <li class="text3">
-                <a href="https://katzes-racing-league.de/lmu/regelwerk"
+                <a href="/lmu/regelwerk"
                   >Regelwerk</a
                 >
               </li>
@@ -91,20 +105,21 @@
           <li>
             <a
               class="WDL-nav"
-              href="https://katzes-racing-league.de/wettkampf-der-ligen"
+              href="/wettkampf-der-ligen"
               >Wettkampf der Ligen</a
             >
           </li>
           <li>
-            <a class="ETeam" href="https://katzes-racing-league.de/endurance"
+            <a class="ETeam" href="/endurance"
               >Endurance</a
             >
           </li>
           <li class="dropdown">
-            <a class="Formel1">Sonstiges</a>
+            <button type="button" class="Formel1">Sonstiges</button>
             <ul class="dropdown-content sonstiges">
               <li class="text3">
-                <a href="https://katzes-racing-league.de/icons">Icons</a>
+                <a href="/icons">Icons</a>
+              </li><li hidden><a href="/krlhelp">Hilfe &amp; Guides</a>
               </li>
               <li class="text3">
                 <a href="https://xoose.de/krl/">Merch Shop</a>
@@ -118,69 +133,64 @@
         </ul>
       </nav>
 
-      <script>
-        const menuToggle = document.querySelector(".menu-toggle");
-        const navLinks = document.querySelector(".nav-links");
-
-        menuToggle.addEventListener("click", () => {
-          navLinks.classList.toggle("open");
-        });
-
-        // Optional: Klick außerhalb schließt das Menü
-        document.addEventListener("click", (e) => {
-          if (!e.target.closest("nav")) {
-            navLinks.classList.remove("open");
-          }
-        });
-        //Scroolbar
-        window.addEventListener("scroll", () => {
-          const scrollTop = window.scrollY;
-          const docHeight = document.body.scrollHeight - window.innerHeight;
-          const scrollPercent = (scrollTop / docHeight) * 100;
-          document.getElementById("progressBar").style.width =
-            scrollPercent + "%";
-        });
-      </script>
-
-      <div id="progressBar"></div>
+      <div id="progressBar" aria-hidden="true"></div>
     </header>
+    <div class="christmas-ribbon" data-seasonal>
+      <span class="christmas-ribbon-label">WINTER PADDOCK / <span data-advent-year>2026</span></span>
+      <a href="/weihnachtskalender">Zum Adventskalender</a>
+      <button type="button" class="christmas-motion" disabled>Bewegung pausieren</button>
+    </div>
+
 
     <main>
-      <div class="header">
-        <h1>WETTKAMPF DER LIGEN</h1>
+      <div class="header wdl-hero">
+        <div>
+          <h1>WETTKAMPF <span>DER LIGEN.</span></h1>
+        </div>
+        <img srcset="/resources/optimized/WDL_LOGO_RUND-160.webp 160w, /resources/optimized/WDL_LOGO_RUND-320.webp 320w" sizes="(max-width: 640px) 128px, 240px" decoding="async" width="656" height="656" src="/resources/pictures/general/krllogos/WDL_LOGO_RUND.png" alt="Wettkampf der Ligen Logo" loading="lazy" />
       </div>
       <div class="features">
         <div class="feature-item">
-          <i class="fas fa-flag-checkered"></i>
+          <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#flag-checkered"></use></svg>
           <p>11 Ligen à 2 Fahrer in 8 Rennen</p>
         </div>
         <div class="feature-item">
-          <i class="fab fa-twitch"></i>
+          <img loading="lazy" decoding="async" class="krl-social-icon" src="/resources/pictures/general/socials/twitch.png" alt="" aria-hidden="true" width="28" height="28" />
           <p>Montag 20:20 Uhr</p>
         </div>
         <div class="feature-item">
-          <i class="fas fa-exclamation"></i>
+          <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#exclamation"></use></svg>
           <p>Einsatzlimit pro Fahrer: 5 Rennen</p>
         </div>
         <div class="feature-item">
-          <i class="fas fa-users"></i>
+          <svg class="krl-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="/resources/illustrations/ui-icons.svg#users"></use></svg>
           <p>Offen für deutsche Ligen</p>
         </div>
       </div>
 
-      <h1>Teilnehmende Ligen</h1>
-      <section class="f1-driver-grid">
+      <section class="wdl-contacts" aria-labelledby="wdl-contacts-title">
+        <h2 id="wdl-contacts-title">ANSPRECHPARTNER</h2>
+        <div class="wdl-contact-grid">
+          <article class="wdl-contact"> <img src="/resources/pictures/profilbilder/dxzxpti0n.png" alt="dxzxpti0n"><div><span class="eyebrow">Organisation</span><h3>DXZXPTI0N</h3></div></article>
+          <article class="wdl-contact"><img srcset="/resources/optimized/EMESHA-160.webp 160w, /resources/optimized/EMESHA-320.webp 320w" sizes="(max-width: 640px) 128px, 240px" decoding="async" width="1800" height="1800" src="/resources/pictures/profilbilder/msh.png" alt="EMESHA" loading="lazy" /><div><span class="eyebrow">Organisation</span><h3>EMESHA</h3></div></article>
+        </div>
+        <a href="https://discord.gg/2r9wDfKdSB" class="text-link">Kontakt über Discord <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <h2 class="wdl-section-title">TEILNEHMENDE LIGEN</h2>
+      <section class="f1-driver-grid" aria-label="Fahrerfeld">
         <!-- Red Bull Racing -->
         <div class="team-card redbull">
           <a href="https://discord.gg/pdel">
-            <img
+            <img loading="lazy" decoding="async" width="650" height="650"
               src="/resources/pictures/wdl/ligen/pdel.png"
-              alt="Red Bull Racing"
+              alt="Logo Playing Ducks Energy Leagues"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>Playing Ducks Energy Leagues</h2>
+                <h3>Playing Ducks Energy Leagues</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="1400" height="600" src="/resources/pictures/general/f1teams/AUDI.png" alt="Audi Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -188,14 +198,15 @@
         <!-- Mercedes -->
         <div class="team-card mercedes">
           <a href="https://discord.gg/wurwygkBR3">
-            <img
+            <img loading="lazy" decoding="async" width="650" height="650"
               src="/resources/pictures/wdl/ligen/gsl.png"
-              alt="Mercedes"
+              alt="Logo German Sports League"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>German Sports League</h2>
+                <h3>German Sports League</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="600" height="600" src="/resources/pictures/general/f1teams/CADILLAC.png" alt="Cadillac Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -203,14 +214,15 @@
         <!-- Ferrari -->
         <div class="team-card ferrari">
           <a href="https://www.mulchianracingleague.de/">
-            <img
+            <img loading="lazy" decoding="async" width="650" height="650"
               src="/resources/pictures/wdl/ligen/mrl-mulchainracingleague.png"
-              alt="Ferrari"
+              alt="Logo Mulchian Racing League"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>Mulchian Racing League</h2>
+                <h3>Mulchian Racing League</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="600" height="600" src="/resources/pictures/general/f1teams/FERRARI.png" alt="Ferrari Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -218,14 +230,15 @@
         <!-- McLaren -->
         <div class="team-card mclaren">
           <a href="https://discord.gg/6Y6v2AssqC">
-            <img
+            <img loading="lazy" decoding="async" width="1000" height="1000"
               src="/resources/pictures/wdl/ligen/crl.png"
-              alt="McLaren"
+              alt="Logo Competitive Formula Racing League"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>Competitive Formula Racing League</h2>
+                <h3>Competitive Formula Racing League</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="600" height="600" src="/resources/pictures/general/f1teams/MERCEDES_NEW.png" alt="Mercedes Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -233,14 +246,15 @@
         <!-- Aston Martin -->
         <div class="team-card aston-martin">
           <a href="https://online-racing-club.de/">
-            <img
+            <img loading="lazy" decoding="async" width="650" height="650"
               src="/resources/pictures/wdl/ligen/orc.png"
-              alt="Aston Martin"
+              alt="Logo Online Racing Club"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>Online Racing Club</h2>
+                <h3>Online Racing Club</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="600" height="600" src="/resources/pictures/general/f1teams/HAAS.png" alt="Haas Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -248,14 +262,15 @@
         <!-- Alpine -->
         <div class="team-card alpine">
           <a href="https://discord.gg/XxpZqUEMBx">
-            <img
+            <img loading="lazy" decoding="async" width="650" height="650"
               src="/resources/pictures/wdl/ligen/irc.png"
-              alt="Alpine"
+              alt="Logo Ignition Racing Championship"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>Ignition Racing Championship</h2>
+                <h3>Ignition Racing Championship</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="600" height="600" src="/resources/pictures/general/f1teams/ALPINE.png" alt="Alpine Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -263,14 +278,15 @@
         <!-- Williams -->
         <div class="team-card williams">
           <a href="https://discord.gg/NjSuDSX6hS">
-            <img
+            <img loading="lazy" decoding="async" width="650" height="650"
               src="/resources/pictures/wdl/ligen/zrl.png"
-              alt="Williams"
+              alt="Logo Zmann-Racing-League"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>Zmann-Racing-League</h2>
+                <h3>Zmann-Racing-League</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="600" height="600" src="/resources/pictures/general/f1teams/VCRB.png" alt="Racing Bulls Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -278,14 +294,15 @@
         <!-- VCARB -->
         <div class="team-card vcrb">
           <a href="https://discord.gg/racingstars">
-            <img
+            <img loading="lazy" decoding="async" width="650" height="650"
               src="/resources/pictures/wdl/ligen/rsc.png"
-              alt="VCARB"
+              alt="Logo Racing Stars Championship"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>Racing Stars Championship</h2>
+                <h3>Racing Stars Championship</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="600" height="600" src="/resources/pictures/general/f1teams/MCLAREN_NEW.png" alt="McLaren Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -293,14 +310,15 @@
         <!-- Kick Sauber -->
         <div class="team-card kick-sauber">
           <a href="https://discord.gg/pMKjq65YpP">
-            <img
+            <img loading="lazy" decoding="async" width="650" height="650"
               src="/resources/pictures/wdl/ligen/grl.png"
-              alt="Kick Sauber"
+              alt="Logo German Realistic League"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>German Realistic League</h2>
+                <h3>German Realistic League</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="600" height="600" src="/resources/pictures/general/f1teams/WILLIAMS_NEW.png" alt="Williams Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -308,14 +326,15 @@
         <!-- Haas -->
         <div class="team-card haas">
           <a href="https://www.twitch.tv/wheeltowheelracingleague">
-            <img
+            <img loading="lazy" decoding="async" width="650" height="650"
               src="/resources/pictures/wdl/ligen/wrl.png"
-              alt="Haas"
+              alt="Logo Wheel To Wheel Racing League"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>Wheel To Wheel Racing League</h2>
+                <h3>Wheel To Wheel Racing League</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="800" height="200" src="/resources/pictures/general/f1teams/ASTON MARTIN TRANSPARENT.png" alt="Aston Martin Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
@@ -323,47 +342,20 @@
         <!-- Cadillac -->
         <div class="team-card cadillac">
           <a href="https://discord.gg/2r9wDfKdSB">
-            <img
+            <img srcset="/resources/optimized/KRL_Community4-160.webp 160w, /resources/optimized/KRL_Community4-320.webp 320w" sizes="(max-width: 640px) 128px, 240px" decoding="async" width="656" height="656"
               src="/resources/pictures/general/krllogos/KRL_Community4.png"
-              alt="cadillac"
+              alt="Katzes Racing League"
               class="team-logo"
             />
             <div class="drivers">
               <div>
-                <h2>Katzes Racing League</h2>
+                <h3>Katzes Racing League</h3>
+                <div class="wdl-team-assignment"><img decoding="async" width="1400" height="600" src="/resources/pictures/general/f1teams/RED BULL_NEW.png" alt="Red Bull Logo" loading="lazy" /></div>
               </div>
             </div>
           </a>
         </div>
       </section>
-      <section class="team-mapping-section">
-        <div class="team-mapping-list" id="teamMappingContainer"></div>
-      </section>
-
-      <script>
-        const mappings = {
-          "Playing Ducks Energy Leagues": "Audi",
-          "German Sports League": "Cadillac",
-          "Mulchian Racing League": "Ferrari",
-          "Competitive Formula Racing League": "Mercedes",
-          "Online Racing Club": "Haas",
-          "Ignition Racing Championship": "Alpine",
-          "Zmann-Racing-League": "Racing Bulls",
-          "Racing Stars Championship": "McLaren",
-          "German Realistic League": "Williams",
-          "Wheel To Wheel Racing League": "Aston Martin",
-          "Katzes Racing League": "Red Bull",
-        };
-
-        const container = document.getElementById("teamMappingContainer");
-
-        Object.entries(mappings).forEach(([league, team]) => {
-          const item = document.createElement("div");
-          item.className = "mapping-item";
-          item.innerHTML = `<span class="league-name">${league}</span><span class="team-name">${team}</span>`;
-          container.appendChild(item);
-        });
-      </script>
 
       <div class="slider-container">
         <div class="slider-track" id="slider-track"></div>
@@ -371,15 +363,15 @@
 
       <script>
         const imagePaths = [
-          "F1Logos/17.png",
-          "F1Logos/18.png",
-          "F1Logos/19.png",
-          "F1Logos/20.png",
-          "F1Logos/21.png",
-          "F1Logos/22.png",
-          "F1Logos/23.png",
-          "F1Logos/24.png",
-          "F1Logos/25.png",
+          "/pages/DetailViews/F1Logos/17.png",
+          "/pages/DetailViews/F1Logos/18.png",
+          "/pages/DetailViews/F1Logos/19.png",
+          "/pages/DetailViews/F1Logos/20.png",
+          "/pages/DetailViews/F1Logos/21.png",
+          "/pages/DetailViews/F1Logos/22.png",
+          "/pages/DetailViews/F1Logos/23.png",
+          "/pages/DetailViews/F1Logos/24.png",
+          "/pages/DetailViews/F1Logos/25.png",
         ];
         const track = document.getElementById("slider-track");
         const allImages = imagePaths.concat(imagePaths); // Duplizieren für Endlosschleife
@@ -393,20 +385,22 @@
       </script>
       <section class="carousel-section">
         <div class="middle-carousel">
+
+<!--
           <h2 class="headerGP-Ergebnisse">Übersicht</h2>
           <div class="carousel" id="gp-carousel">
             <button class="carousel-btn prev">&#10094;</button>
             <div class="carousel-track-container">
               <div class="carousel-track">
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/wdl/standings/R1.png"
                   alt="GP 1"
                 />
-                <img
+                <img loading="lazy" decoding="async" width="2560" height="1440"
                   src="/resources/pictures/wdl/standings/R2.png"
                   alt="GP 2"
                 />
-                <!-- <img
+                 <img
                   src="/resources/pictures/wdl/standings/R3.png"
                   alt="GP 3"
                 />
@@ -437,44 +431,13 @@
                 <img
                   src="/resources/pictures/wdl/standings/R10.png"
                   alt="GP 10"
-                /> -->
+                /> 
               </div>
             </div>
             <button class="carousel-btn next">&#10095;</button>
           </div>
         </div>
-      </section>
-      <script>
-        document.querySelectorAll(".carousel").forEach((carousel) => {
-          const track = carousel.querySelector(".carousel-track");
-          const images = track.querySelectorAll("img");
-          let index = images.length - 1; // Start with the last image
-
-          const prevBtn = carousel.querySelector(".carousel-btn.prev");
-          const nextBtn = carousel.querySelector(".carousel-btn.next");
-
-          function updateCarousel() {
-            // Berechnung nach Bildbreite dynamisch
-            const imgWidth = images[0].clientWidth;
-            track.style.transform = `translateX(-${index * imgWidth}px)`;
-          }
-
-          // Show the last image by default
-          window.addEventListener("load", updateCarousel);
-          // In case the images are not loaded yet, also update after a short delay
-          setTimeout(updateCarousel, 200);
-
-          prevBtn.addEventListener("click", () => {
-            index = (index - 1 + images.length) % images.length;
-            updateCarousel();
-          });
-
-          nextBtn.addEventListener("click", () => {
-            index = (index + 1) % images.length;
-            updateCarousel();
-          });
-        });
-      </script>
+      </section>-->
 
       <div class="button">
         <a
@@ -485,9 +448,7 @@
         >
       </div>
 
-      <div class="slider-container2">
-        <div class="slider-track2" id="slider-track2"></div>
-      </div>
+   
 
       <script>
         const textItems = [
@@ -518,7 +479,7 @@
         const today = new Date();
         today.setHours(0, 0, 0, 0);
 
-        allTextItems.forEach((text, index) => {
+        if (track2) allTextItems.forEach((text, index) => {
           const div = document.createElement("div");
           div.classList.add("text-slide");
           div.textContent = text;
@@ -532,8 +493,8 @@
         });
       </script>
 
-      <div class="punkte-container">
-        <h2>Punktesystem</h2>
+      <div class="punkte-container points-showcase">
+        <h2>PUNKTESYSTEM</h2>
         <div class="punkte-grid">
           <!-- Wird per JS automatisch befüllt -->
         </div>
@@ -577,15 +538,13 @@
         });
       </script>
 
-      <h1 class="headlineHistorie">Historie</h1>
-
-      <div class="timeline-container">
-        <div class="timeline-line"></div>
-        <div class="year-marker" id="yearMarker"></div>
-      </div>
+      <section class="krl-history" aria-labelledby="history-title">
+        <div class="history-heading"><h2 id="history-title">HISTORIE</h2><span>HALL OF CHAMPIONS</span></div>
+        <div class="history-timeline" id="yearMarker" role="tablist" aria-label="Weltmeister nach Saison"></div>
+        <div class="history-detail" id="historyDetail" role="tabpanel" aria-live="polite"></div>
+      </section>
 
       <script>
-        // DATA AS ARRAY FOR BETTER SORTING
         const champions = [
           {
             year: "2017",
@@ -630,55 +589,7 @@
             liga: "PLAYING DUCKS ENERGY LEGAUE",
           },
         ];
-
-        // SORT BY NUMERIC PART OF YEAR TO KEEP ORDER
-        champions.sort((a, b) => {
-          const getYear = (y) => parseInt(y);
-          return (
-            getYear(a.year) - getYear(b.year) || a.year.localeCompare(b.year)
-          );
-        });
-
-        const yearMarker = document.getElementById("yearMarker");
-        let activeDot = null;
-        let currentInfoBox = null;
-
-        champions.forEach(({ year, fahrer, liga }) => {
-          const block = document.createElement("div");
-          block.classList.add("year-block");
-
-          const dot = document.createElement("div");
-          dot.classList.add("dot");
-
-          const btn = document.createElement("button");
-          btn.textContent = year.toUpperCase(); // MAKE YEAR CAPS
-          btn.classList.add("year-button");
-
-          function handleClick() {
-            if (activeDot) activeDot.classList.remove("active-dot");
-            dot.classList.add("active-dot");
-            activeDot = dot;
-
-            if (currentInfoBox) currentInfoBox.remove();
-
-            const infoBox = document.createElement("div");
-            infoBox.classList.add("info-box");
-            infoBox.innerHTML = `
-      <p><strong>FAHRER-WELTMEISTER:</strong> ${fahrer.toUpperCase()}</p>
-      <p><strong>TEAM-WELTMEISTER:</strong> ${liga.toUpperCase()}</p>
-    `;
-
-            block.appendChild(infoBox);
-            currentInfoBox = infoBox;
-          }
-
-          btn.onclick = handleClick;
-          dot.onclick = handleClick;
-
-          block.appendChild(dot);
-          block.appendChild(btn);
-          yearMarker.appendChild(block);
-        });
+        window.krlHistoryData = champions.map(({ year, fahrer, liga }) => ({ year, fahrer, team: liga }));
       </script>
     </main>
 
@@ -686,44 +597,59 @@
       <div class="container">
         <span
           >© 2024-2026 Katzes Racing League. All rights reserved. -
-          <a href="https://katzes-racing-league.de/changelog"
-            >Version: 03.01.00</a
+          <a href="/changelog"
+            >Version: 04.00.00</a
           >
           - </span
-        ><a href="https://katzes-racing-league.de/impressum">Impressum</a>
+        ><a href="/impressum">Impressum</a>
       </div>
       <div>
         <a href="https://discord.gg/2r9wDfKdSB">
-          <img
-            src="../../../resources/pictures/general/socials/discord.png"
-            alt="discord"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/discord.png"
+            alt="Discord"
           />
         </a>
         <a href="https://twitch.tv/katzesracingleague">
-          <img
-            src="../../../resources/pictures/general/socials/twitch.png"
-            alt="twitch"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/twitch.png"
+            alt="Twitch"
           />
         </a>
         <a href="https://youtube.com/@KatzesRacingLeague">
-          <img
-            src="../../../resources/pictures/general/socials/youtube.png"
-            alt="youtube"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/youtube.png"
+            alt="YouTube"
           />
         </a>
         <a href="https://instagram.com/katzesracingleague">
-          <img
-            src="../../../resources/pictures/general/socials/instagram.png"
-            alt="instagram"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/instagram.png"
+            alt="Instagram"
           />
         </a>
         <a href="https://tiktok.com/@katzesracingleaguef1liga">
-          <img
-            src="../../../resources/pictures/general/socials/tiktok.png"
-            alt="tiktok"
+          <img loading="lazy" decoding="async" width="426" height="426"
+            src="/resources/pictures/general/socials/tiktok.png"
+            alt="TikTok"
           />
         </a>
       </div>
     </footer>
+    <script src="/js/modern.js" defer></script>
+    <script src="/js/christmas.js" defer></script>
+    <!-- KRL hunt scripts -->
+    <script src="/js/advent-core.js" defer></script>
+    <script src="/data/advent-questions.js" defer></script>
+    <script src="/js/advent-store.js" defer></script>
+    <script src="/js/advent-ui.js" defer></script>
+    <script src="/js/advent-hunt.js" defer></script>
+    <!-- /KRL hunt scripts -->
+    <!-- KRL scroll provider -->
+    <div id="krl-scroll-root" hidden></div>
+    <script src="/js/scroll-provider.js" defer></script>
+    <!-- /KRL scroll provider -->
   </body>
 </html>
+
+

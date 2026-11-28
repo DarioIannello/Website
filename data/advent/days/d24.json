@@ -1,0 +1,14 @@
+{
+  "id": "d24",
+  "day": 24,
+  "unlockDate": "2026-12-24",
+  "title": "Das große Weihnachtsfinale",
+  "question": "Zwei Wichtel kommen im großen Rennen direkt hintereinander ins Ziel, keiner dazwischen. Als sie ihre Geschenke zusammenlegen, haben sie gemeinsam so viele wie der, der ganz vorne steht. Auf welchen Plätzen sind die beiden angekommen?",
+  "type": "finale",
+  "hints": [],
+  "formUrl": "https://forms.gle/tUTvQv7PDWztepveA",
+  "itemIds": [
+    "i19"
+  ],
+  "design": "finale"
+}

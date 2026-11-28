@@ -1,0 +1,16 @@
+[
+  {
+    "id": "i07",
+    "day": 6,
+    "type": "ornament",
+    "anchor": "main > h1",
+    "position": "after"
+  },
+  {
+    "id": "i14",
+    "day": 13,
+    "type": "letter",
+    "anchor": "#strafenkatalog2",
+    "position": "before"
+  }
+]

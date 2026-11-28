@@ -1,0 +1,11 @@
+{
+  "id": "i04",
+  "day": 6,
+  "type": "ornament",
+  "content": {
+    "name": "rubeN"
+  },
+  "illustration": "ornament",
+  "color": "#d0af65",
+  "pattern": "stripe"
+}

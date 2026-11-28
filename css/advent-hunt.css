@@ -1,0 +1,134 @@
+/* Scoped additions: existing sporting pages keep their layout and identity. */
+.hunt-slot { width: min(100%,128px); margin: 1rem auto; clear: both; }
+.hunt-slot[data-hunt-item$='4'],.hunt-slot[data-hunt-item$='8'] { margin-inline: 1rem auto; }
+.hunt-slot[data-hunt-item$='3'],.hunt-slot[data-hunt-item$='7'],.hunt-slot[data-hunt-item='i08'] { margin-inline: auto 1rem; }
+.hunt-find { position: relative; display: block; width: 112px; min-height: 88px; max-width: 100%; padding: .4rem; border: 1px solid transparent; border-radius: 14px; background: transparent; color: var(--paper,#f0eee6); cursor: pointer; }
+.hunt-find:hover { border-color: var(--stroke); background: #c8b27e0c; }
+.hunt-find:focus-visible { outline: 3px solid var(--focus-ring,#efd18f); outline-offset: 3px; }
+.hunt-art { display: block; width: 100%; height: auto; aspect-ratio: 4/3; max-width: 180px; pointer-events: none; flex-shrink: 0; }
+.hunt-find .hunt-art { width: 96px; max-width: 100%; }
+.hunt-find.is-found::after { content: 'Gesammelt'; display: block; color: var(--accent,#e0c58d); font-size: .65rem; line-height: 1.4; }
+.hunt-find:disabled { cursor: wait; }
+.hunt-small { color: var(--muted,#bcc8c9); font-size: .83rem; line-height: 1.65; overflow-wrap: anywhere; }
+.hunt-button,.hunt-text-button { min-height: 44px; border: 1px solid var(--stroke,#63766a); border-radius: 6px; background: var(--surface-raised,#2a3940); color: var(--paper,#f0eee6); padding: .6rem .85rem; font: inherit; font-size: .8rem; cursor: pointer; }
+.hunt-text-button { color: var(--accent,#e0c58d); background: transparent; }
+.hunt-text-link { display: inline-block; margin-block: .7rem; color: var(--accent,#e0c58d); text-underline-offset: 4px; font-size: .86rem; }
+.hunt-detail-dialog { width: min(590px,calc(100% - 2rem)); max-height: calc(100dvh - 2rem); overflow: auto; border: 1px solid var(--stroke); border-radius: 16px; padding: clamp(1.3rem,4vw,2.2rem); color: var(--paper,#f0eee6); background: var(--surface,#202c33); box-shadow: 0 25px 90px #0007; }
+.hunt-detail-dialog::backdrop { background: #09171ee0; }
+.hunt-detail-dialog > h2 { font-size: clamp(1.6rem,5vw,2.2rem); line-height: 1.2; margin: 0 2rem 1.4rem 0; }
+.hunt-close { position: sticky; top: 0; float: right; width: 44px; height: 44px; border: 1px solid var(--stroke); border-radius: 50%; background: var(--surface-raised); color: var(--paper,#f0eee6); cursor: pointer; font-size: 1.7rem; z-index: 3; }
+.hunt-detail-body > .hunt-art { margin: 0 auto 1rem; }
+.hunt-detail-dialog[open] .hunt-detail-body > .hunt-art { animation: hunt-open .45s ease both; }
+@keyframes hunt-open { from { opacity: .2; transform: translateY(8px) scale(.94); } to { opacity: 1; transform: none; } }
+.hunt-detail-dialog[data-kind='finale'] { border-color: #e1c887; background: #303d31; }
+.hunt-clue-text { white-space: pre-line; font-size: 1rem; line-height: 1.8; }
+.hunt-item-name { font-size: clamp(1.8rem,7vw,2.7rem); font-weight: 800; color: var(--accent); text-align: center; }
+.hunt-outline { margin: 1rem 0; padding: 1rem; border: 1px solid var(--stroke); border-radius: 8px; background: #192f36; }
+.hunt-outline .hunt-art { width: 100%; max-width: 400px; margin: 0 auto; }
+.hunt-outline figcaption { color: #cbd7ca; font-size: .75rem; text-align: center; margin-top: .7rem; }
+.hunt-letter-column { display: grid; gap: .7rem; width: min(120px,100%); padding: 1.2rem; margin: 1rem auto; border: 1px solid #a99e82; border-radius: 3px; background: #e7dec4; color: #233b42; font: 700 2rem/1.4 monospace; text-align: center; }
+.hunt-cipher { display: block; max-width: 100%; overflow-wrap: anywhere; padding: 1.2rem .7rem; color: #e0d098; background: #10232b; border: 1px solid #667e73; border-radius: 6px; font: 700 clamp(1.2rem,4vw,2rem)/1.5 monospace; letter-spacing: .12em; text-align: center; }
+.hunt-stamp { width: fit-content; margin: 1rem auto; padding: .4rem .9rem; border: 2px solid #c7b783; color: #e4d2a2; letter-spacing: .1em; font-weight: 700; transform: rotate(-3deg); }
+.hunt-toast { position: fixed; z-index: 2200; bottom: 16px; right: 16px; width: min(340px,calc(100vw - 32px)); padding: .85rem 1rem; display: flex; align-items: center; gap: .65rem; border: 1px solid #c8b27b; border-radius: 12px; color: #f4edd9; background: #243d39; box-shadow: 0 12px 35px #07151c66; font-size: .83rem; line-height: 1.5; pointer-events: none; animation: hunt-found .3s ease both; }
+.hunt-toast .hunt-art { width: 54px; }
+@keyframes hunt-found { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Door sheets use the existing KRL palette with a different sporting motif. */
+.hunt-sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0 !important; }
+.hunt-detail-body { clear: both; padding-top: .5rem; }
+.hunt-detail-dialog > .hunt-sr-only { margin: -1px !important; }
+.puzzle-monitor[hidden] { display: none; }
+.puzzle-monitor[data-key-day='18'] > .hunt-clue-text,.hunt-detail-dialog[data-kind='usb'] .hunt-clue-text { font-family: monospace; font-size: 1rem; padding: 1rem; color: #e0d098; background: #10232b; border-left: 3px dashed #819a89; border-radius: 4px; }
+.advent-grid { display: block; }
+.advent-week { --week-tone: #dba37f; margin-bottom: 2rem; }
+.advent-week--ice { --week-tone: #b6d4e6; }
+.advent-week--tree { --week-tone: #c8c596; }
+.advent-week--santa { --week-tone: #e1b87f; }
+.advent-week-title { margin: 0 0 1rem; padding-block: .6rem; border-bottom: 1px solid var(--week-tone); color: var(--week-tone); font-size: clamp(.95rem,2.5vw,1.3rem); line-height: 1.5; }
+.advent-week-grid { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(.7rem,1.7vw,1.4rem); padding: .4rem .3rem 1.6rem; }
+html.christmas-on .advent-week--fire .advent-door { --door: #713e36; }
+html.christmas-on .advent-week--ice .advent-door { --door: #294d63; }
+html.christmas-on .advent-week--tree .advent-door { --door: #254b3c; }
+html.christmas-on .advent-week--santa .advent-door { --door: #743844; }
+.advent-status { min-height: 0; margin-block: .5rem 1rem; }
+.advent-status:empty { display: none; }
+#advent-progress { margin-left: auto; }
+.hunt-detail-body .hunt-outline { margin-top: .3rem; }
+.hunt-detail-body .hunt-outline .hunt-art { max-width: 440px; }
+@media(max-width:1000px) { .advent-week-grid { grid-template-columns: repeat(4,minmax(0,1fr)); } }
+@media(max-width:650px) { .advent-week-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .8rem; } }
+@media(max-width:370px) { .advent-week-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+#advent-dialog { width: min(860px,calc(100% - 2rem)); background: var(--surface,#202c33); color: var(--paper,#f0eee6); }
+#advent-dialog .advent-dialog-brand { display: none; }
+#advent-dialog > .advent-close { position: sticky; top: 0; right: 0; float: right; z-index: 5; }
+#advent-dialog-title { margin-right: 2.5rem; }
+.advent-question-text { white-space: pre-line; font-size: clamp(1.05rem,2.4vw,1.3rem); font-weight: 500; line-height: 1.75; margin-block: 1.4rem; }
+.puzzle-cover { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 145px; padding: 1rem 1.3rem; background: var(--surface-raised,#2a3940); border: 1px solid var(--stroke,#566e68); border-radius: 10px; }
+.puzzle-cover > .hunt-art { width: 160px; max-width: 46%; height: 120px; }
+.puzzle-cover > .hunt-art:last-child:not(:first-child) { width: 80px; height: 80px; }
+.puzzle-cover-label { font-size: .65rem; letter-spacing: .13em; color: var(--accent,#e0c58d); font-weight: 700; text-align: right; }
+.puzzle-cover--archive,.puzzle-cover--historic-cup { border-left: 4px solid #c1a875; }
+.puzzle-cover--night,.puzzle-cover--usb,.puzzle-cover--radio { background: #182e38; border-color: #728f86; }
+.puzzle-cover--strategy,.puzzle-cover--letter { background: #35413e; border-style: dashed; }
+.puzzle-cover--finale { border-color: #e1c887; background: #4e4832; }
+.puzzle-cover--finale { background-image: radial-gradient(circle at 12% 12%,#f8dfa9 0 2px,transparent 3px),radial-gradient(circle at 36% 18%,#eee3cc 0 1px,transparent 2px),radial-gradient(circle at 65% 10%,#f8dfa9 0 2px,transparent 3px),radial-gradient(circle at 87% 24%,#eee3cc 0 1px,transparent 2px); }
+.puzzle-cover--finale > .hunt-art { animation: hunt-found .7s ease both; }
+.puzzle-hint,.cipher-help { margin-block: 1rem; padding: .75rem 1rem; border: 1px solid var(--stroke,#566e68); border-radius: 8px; background: #0b20251a; }
+.puzzle-hint summary,.cipher-help summary { padding: .2rem 0; cursor: pointer; color: var(--accent,#e0c58d); font-size: .85rem; font-weight: 700; }
+.puzzle-answer { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--stroke); }
+.puzzle-answer .advent-answer-link { margin: 0 0 .5rem; font: inherit; font-weight: 700; cursor: pointer; }
+.puzzle-answer .advent-answer-link:disabled { opacity: .65; cursor: not-allowed; }
+.hunt-progress { display: grid; gap: .55rem; margin-block: 1rem; }
+.hunt-progress progress { width: 100%; height: 10px; accent-color: var(--accent,#e0c58d); }
+.hunt-progress > span { color: var(--paper,#f0eee6); font-size: .85rem; font-weight: 600; }
+.puzzle-mini-items { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,78px),1fr)); gap: .6rem; }
+.puzzle-mini-item { min-width: 0; padding: .6rem .4rem; border: 1px solid var(--stroke); border-radius: 8px; color: var(--paper,#f0eee6); background: var(--surface-raised); display: flex; flex-direction: column; align-items: center; gap: .3rem; font: inherit; font-size: .7rem; overflow-wrap: anywhere; text-align: center; }
+button.puzzle-mini-item { cursor: pointer; }
+.puzzle-mini-item .hunt-art { width: 90px; max-width: 100%; }
+.is-unknown .hunt-art { filter: grayscale(1) brightness(.55); }
+.puzzle-mini-item.is-unknown > span { font-size: 1.1rem; }
+.puzzle-collection { margin-block: 1.5rem; }
+.puzzle-monitor { margin-block: 1.5rem; padding: 1rem; border: 1px solid var(--stroke); border-radius: 10px; min-width: 0; }
+.puzzle-monitor h3 { font-size: 1.2rem; margin: .2rem 0 .75rem; line-height: 1.4; }
+/* All 27 rows/columns fit their actual container. The dialog retains its
+   normal page scroll; the alphabet grid needs no nested scrollbar. */
+.vigenere-scroll { container-type: inline-size; width: 100%; max-width: 100%; margin-top: 1rem; }
+.vigenere-table { border-collapse: collapse; table-layout: fixed; width: 100%; color: var(--paper,#f0eee6); font: .65rem/1.3 monospace; font-size: clamp(.5rem,4cqi,.8rem); }
+.vigenere-table th,.vigenere-table td { min-width: 0; height: calc(100cqi / 27); padding: 0; border: 1px solid #5a716b; text-align: center; }
+.vigenere-table th { background: #29463e; color: #ecdeb8; }
+.vigenere-table caption { text-align: left; margin-bottom: .5rem; font: .8rem/1.5 sans-serif; }
+
+.hunt-inventory { margin: 2.5rem 0; padding: clamp(1rem,3vw,2rem); border: 1px solid var(--stroke); border-radius: 12px; background: var(--surface); }
+.inventory-heading { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+.inventory-heading h2 { font-size: clamp(1.65rem,4vw,2.5rem); margin: .3rem 0; line-height: 1.15; }
+.inventory-filter { display: grid; gap: .4rem; color: var(--muted); font-size: .75rem; }
+.inventory-filter select { width: 100%; max-width: 100%; min-height: 44px; padding: .6rem; background: var(--surface-raised); color: var(--paper); border: 1px solid var(--stroke); border-radius: 6px; }
+.inventory-group { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--stroke); }
+.inventory-group-heading { display: flex; justify-content: space-between; align-items: center; gap: .6rem; margin-bottom: .6rem; }
+.inventory-group-heading h3 { margin: 0; font-size: 1rem; line-height: 1.5; }
+.inventory-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,140px),1fr)); gap: .65rem; }
+.inventory-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; min-width: 0; min-height: 155px; padding: .9rem; border: 1px solid var(--stroke); border-radius: 8px; background: var(--surface-raised); color: var(--paper); text-align: center; font: inherit; }
+.inventory-card .hunt-art { width: 110px; max-width: 100%; height: 82px; }
+button.inventory-card { cursor: pointer; }
+.inventory-card strong { font-size: .9rem; overflow-wrap: anywhere; }
+.inventory-card.is-unknown strong { font-size: 1.2rem; }
+@media (max-width: 500px) {
+  #advent-dialog { padding: 1.2rem; }
+  #advent-dialog h2 { font-size: 1.65rem; }
+  .puzzle-cover { padding: .75rem; gap: .5rem; min-height: 120px; }
+  .puzzle-cover > .hunt-art { height: 100px; }
+  .puzzle-cover-label { font-size: .55rem; letter-spacing: .04em; }
+  .puzzle-monitor { padding: .7rem; }
+  #advent-dialog:has(.cipher-help) { padding-inline: .65rem; }
+  .puzzle-monitor[data-key-day='20'] { padding-inline: .35rem; }
+  .cipher-help { padding-inline: .2rem; }
+  .inventory-filter { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .hunt-toast,.puzzle-cover--finale > .hunt-art,.hunt-detail-dialog[open] .hunt-detail-body > .hunt-art { animation: none; } }
+
+.puzzle-cover-label { min-width: 0; overflow-wrap: anywhere; }
+.hunt-progress progress { appearance: none; border: 0; border-radius: 99px; overflow: hidden; background: var(--stroke,#597269); }
+.hunt-progress progress::-webkit-progress-bar { background: var(--stroke,#597269); }
+.hunt-progress progress::-webkit-progress-value { background: var(--accent,#e0c58d); }
+.hunt-progress progress::-moz-progress-bar { background: var(--accent,#e0c58d); }
+@media (max-width: 500px) { .puzzle-cover:has(> .hunt-art:nth-of-type(2)) .puzzle-cover-label { display: none; } }

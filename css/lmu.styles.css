@@ -77,14 +77,14 @@
   border-right: 4px solid var(--lmu);
 }
 
-.team-card h2 {
+.team-card :is(h2,h3,h4) {
   font-size: 30px;
   color: var(--lmu);
   margin: 0;
   text-transform: uppercase;
 }
 
-.drivers h2 {
+.drivers :is(h2,h3,h4) {
   font-size: 28px;
   color: white;
   margin: 0;
