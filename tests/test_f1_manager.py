@@ -36,7 +36,7 @@ class F1ManagerTests(unittest.TestCase):
         self.assertIn('element("article", "manager-race-card', data)
         self.assertNotIn("/f1-manager/tracks/", data)
         self.assertIn('flagPhoto.src = race.flagImage', data)
-        self.assertEqual(data.count('{ team:'), 11)
+        self.assertEqual(len(re.findall(r'^\s+team: "', data, re.MULTILINE)), 11)
         self.assertEqual(data.count('isoDate: "'), 7)
         self.assertEqual(data.count('location: "'), 14)
         self.assertEqual(data.count('special: "Sprint"'), 4)
