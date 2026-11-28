@@ -37,6 +37,7 @@ def run_checks(browser, base, artifacts):
     artifacts.mkdir(parents=True, exist_ok=True)
     errors, http_failures, cases = [], [], []
     placements = placement_routes()
+    assert not {"/krlhelp", "/samstagsliga"}.intersection(placements), "Hidden pages must not contain collectible items"
     catalog_text = (ROOT / "data/advent-questions.js").read_text()
     assert "question\":" not in catalog_text and '"route"' not in catalog_text
 

@@ -3,7 +3,7 @@
     "id": "i08",
     "day": 6,
     "type": "ornament",
-    "anchor": ".help-section",
+    "anchor": ".e-hero",
     "position": "after"
   }
 ]
