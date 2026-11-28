@@ -22,11 +22,6 @@
     try { const a=JSON.parse(raw), valid=new Set(items.map(i=>i.id)); return new Set(Array.isArray(a) ? a.filter(id=>typeof id==="string"&&valid.has(id)) : []); }
     catch { return new Set(); }
   }
-  function readOrder(raw, ids) {
-    try { const a=JSON.parse(raw); if (Array.isArray(a)&&a.length===ids.length&&new Set(a).size===ids.length&&a.every(id=>ids.includes(id))) return a; }
-    catch { /* Optional UI state. */ }
-    return ids.length === 3 ? [ids[2],ids[0],ids[1]] : [...ids].reverse();
-  }
   function answerFormUrl(value) {
     if (typeof value !== "string" || !value.trim()) return "";
     try {
@@ -41,5 +36,5 @@
     const question=typeof e?.question==="string"?e.question.trim():"";
     return {question,ready:Boolean(question)};
   }
-  return Object.freeze({calendarState,huntActive,readOpened,readFound,readOrder,answerFormUrl,questionFor});
+  return Object.freeze({calendarState,huntActive,readOpened,readFound,answerFormUrl,questionFor});
 });

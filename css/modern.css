@@ -555,7 +555,7 @@ main.background details summary { cursor: pointer; font-size: 1.2rem; font-weigh
   .nav-links.open { max-height: min(75vh, 640px); opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
   .nav-links > li { width: 100%; padding: 0; margin: 0; border-bottom: 1px solid rgba(255,255,255,.07); }
   .nav-links > li:last-child { border-bottom: none; }
-  .nav-links > li > a { width: 100%; display: flex; justify-content: flex-start; padding: .75rem .9rem; color: #e6eef4; font-size: .9rem; }
+  .nav-links > li > :is(a,button:not(.submenu-toggle)) { width: 100%; display: flex; justify-content: flex-start; text-align: left; padding: .75rem .9rem; color: #e6eef4; font-size: .9rem; }
   .nav-links .dropdown > button::after { margin-left: auto; }
   .dropdown-content {
     position: static;
@@ -716,8 +716,10 @@ main.background details summary { cursor: pointer; font-size: 1.2rem; font-weigh
 
 /* A second game-logo marquee, independent from the F1 season-logo strip. */
 .homepage .home-endurance { margin-bottom: 1.25rem; }
-.homepage .slider-container { margin: 2rem auto; }
-.homepage .slider-track { align-items: center; min-height: 88px; }
+/* Borders belong to the stationary viewport, outside the animated/clipped
+   track. Both homepage strips share the same frame and spacing. */
+.homepage .slider-container { margin: 2rem auto; border-block: 1px solid rgba(103,229,223,.35); }
+.homepage .slider-track { align-items: center; min-height: 88px; border: 0 !important; }
 .homepage .slider-track img {
   display: block;
   width: clamp(90px, 12vw, 144px);

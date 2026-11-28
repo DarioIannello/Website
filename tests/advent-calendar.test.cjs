@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const {createHash} = require('node:crypto');
-const {calendarState,huntActive,readOpened,readFound,readOrder,questionFor,answerFormUrl} = require('../js/advent-core.js');
+const {calendarState,huntActive,readOpened,readFound,questionFor,answerFormUrl} = require('../js/advent-core.js');
 for(const [iso,expected] of [
  ['2026-11-30T22:59:59Z',0],['2026-11-30T23:00:00Z',1],['2026-12-01T23:00:00Z',2],
  ['2026-12-10T12:00:00Z',10],['2026-12-24T12:00:00Z',24],['2027-01-01T12:00:00Z',24],
@@ -44,21 +44,17 @@ test('inventory rejects unknown IDs and duplicates',()=>{
  assert.deepEqual([...readFound('["i01","i01","outside",1]',[{id:'i01'}])],['i01']);
  assert.equal(readFound('{',[{id:'i01'}]).size,0);
 });
-test('strategy starts unsorted and tolerates corrupt order storage',()=>{
- assert.deepEqual(readOrder(null,['a','b','c']),['c','a','b']);
- assert.deepEqual(readOrder('["a","a","c"]',['a','b','c']),['c','a','b']);
- assert.deepEqual(readOrder('["b","c","a"]',['a','b','c']),['b','c','a']);
-});
 test('only Google Forms HTTPS targets are accepted',()=>{
  assert.equal(answerFormUrl('https://forms.gle/TestOnly'),'https://forms.gle/TestOnly');
  assert.equal(answerFormUrl('https://docs.google.com/forms/d/e/TestOnly/viewform'),'https://docs.google.com/forms/d/e/TestOnly/viewform');
  for(const url of ['','http://forms.gle/a','https://forms.gle.attacker.test/a','javascript:alert(1)','https://user:pw@forms.gle/a','https://example.com/forms/a','https://docs.google.com/document/d/a'])assert.equal(answerFormUrl(url),'');
 });
-test('public index has 24 dates and 17 items, without questions or locations',()=>{
+test('public index has 24 dates and 14 items, without questions or locations',()=>{
  const ctx={};vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../data/advent-questions.js'),'utf8'),ctx);
  const catalog=ctx.ADVENT_CATALOG;
- assert.equal(catalog.doors.length,24);assert.equal(catalog.items.length,17);
- assert.equal(new Set(catalog.items.map(i=>i.id)).size,17);
+ assert.equal(catalog.doors.length,24);assert.equal(catalog.items.length,14);
+ assert.equal(new Set(catalog.items.map(i=>i.id)).size,14);
+ assert.deepEqual([...readFound(JSON.stringify(Array.from({length:19},(_,i)=>'i'+String(i+1).padStart(2,'0'))),catalog.items)],Array.from(catalog.items,i=>i.id));
  for(const [index,door] of catalog.doors.entries()){
   assert.equal(door.day,index+1);assert.equal(door.unlockDate,'2026-12-'+String(index+1).padStart(2,'0'));
   for(const key of ['question','title','formUrl','answer','solution','route','anchor'])assert.equal(key in door,false);
@@ -80,14 +76,19 @@ test('all 24 final questions and exact Google Forms links match the approved req
  }
  assert.equal(entries[2].itemIds.length,2);
  assert.equal(entries[5].itemIds.length,7);
- assert.equal(entries[9].itemIds.length,1);
- assert.equal(entries.reduce((sum,d)=>sum+d.itemIds.length,0),17);
- for(const entry of entries)assert.equal(entry.requiresItemId,[10,18,20].includes(entry.day)?entry.itemIds[0]:undefined);
+ for(const day of [7,10,15]){
+  assert.deepEqual(entries[day-1].itemIds,[]);
+  assert.equal(entries[day-1].type,'question');
+  assert.deepEqual(entries[day-1].hints,[]);
+ }
+ assert.equal(entries.reduce((sum,d)=>sum+d.itemIds.length,0),14);
+ for(const entry of entries)assert.equal(entry.requiresItemId,[18,20].includes(entry.day)?entry.itemIds[0]:undefined);
 });
 test('item payloads do not contain location or solution fields',()=>{
  const folder=path.join(__dirname,'../data/advent/items');
  const files=fs.readdirSync(folder).filter(f=>f.endsWith('.json'));
- assert.equal(files.length,17);assert.ok(!files.includes('i12.json')&&!files.includes('i13.json'));
+ assert.equal(files.length,14);
+ for(const id of ['i10','i11','i12','i13','i15'])assert.ok(!files.includes(id+'.json'));
  for(const file of files){
   const entry=JSON.parse(fs.readFileSync(path.join(folder,file)));
   assert.equal(entry.id,file.replace('.json',''));

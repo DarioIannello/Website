@@ -4,12 +4,9 @@
   "unlockDate": "2026-12-10",
   "title": "Der geheime Strategieplan",
   "question": "Der Strategie-Plan für den nächsten Stint wurde verschlüsselt, damit die Konkurrenz nichts lesen kann. Hilf uns es zu entschlüsseln: PWDIIOTNW",
-  "type": "strategy",
+  "type": "question",
   "hints": [],
   "formUrl": "https://forms.gle/uA5q1BTXqt8aNrv19",
-  "itemIds": [
-    "i11"
-  ],
-  "design": "strategy",
-  "requiresItemId": "i11"
+  "itemIds": [],
+  "design": "strategy"
 }

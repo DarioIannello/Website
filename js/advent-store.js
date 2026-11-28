@@ -4,12 +4,16 @@
   const core=window.KRLAdvent, catalog=window.ADVENT_CATALOG, config=window.KRL_CONFIG;
   if (!core || !catalog || !config) return;
   const year=config.adventYear, zone=config.adventTimeZone;
-  const inventoryKey=`krl:advent:${year}:inventory`, orderKey=`krl:advent:${year}:strategy`;
+  const inventoryKey=`krl:advent:${year}:inventory`;
   const events=new EventTarget(), items=new Map(catalog.items.map(i=>[i.id,i]));
   const cache=new Map();
   const read=key=>{try{return localStorage.getItem(key);}catch{return null;}};
   const write=(key,value)=>{try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
-  let found=core.readFound(read(inventoryKey),catalog.items), timer, previous="";
+  const savedInventory=read(inventoryKey);
+  let found=core.readFound(savedInventory,catalog.items), timer, previous="";
+  // Retain valid finds while removing retired collectibles from saved progress.
+  if(savedInventory!==null&&savedInventory!==JSON.stringify([...found]))write(inventoryKey,[...found]);
+  try{localStorage.removeItem(`krl:advent:${year}:strategy`);}catch{/* Retired workbench state is optional. */}
   const state=()=>core.calendarState(new Date(),year,zone,config.adventUnlockAll);
   const available=()=>catalog.items.filter(i=>i.day<=state().unlocked);
   const active=()=>config.christmasEnabled&&core.huntActive(state(),year,config.adventUnlockAll);
@@ -45,26 +49,6 @@
     emit("found");
     return {entry,fresh,persisted};
   }
-  function order() {
-    // These are workbench columns, not collectible inventory items.
-    const ids=["col1","col2","col3"], legacy=["i11","i12","i13"];
-    let raw=read(orderKey);
-    try {
-      const saved=JSON.parse(raw);
-      if(Array.isArray(saved)&&saved.length===3&&new Set(saved).size===3&&saved.every(id=>legacy.includes(id)))
-        raw=JSON.stringify(saved.map(id=>ids[legacy.indexOf(id)]));
-    } catch { /* Existing invalid order uses the unsorted default. */ }
-    return core.readOrder(raw,ids);
-  }
-  let memoryOrder=order();
-  function move(id,position) {
-    const key=catalog.doors.find(d=>d.day===10).itemIds[0];
-    if(!isFound(key)||!Number.isInteger(position)||position<0||position>=memoryOrder.length)return;
-    const from=memoryOrder.indexOf(id);
-    if(from<0)return;
-    [memoryOrder[from],memoryOrder[position]]=[memoryOrder[position],memoryOrder[from]];
-    write(orderKey,memoryOrder);emit("order");
-  }
   function refresh() {
     const s=state(), signature=s.stamp+":"+active();
     if(previous!==signature){previous=signature;emit("clock");}
@@ -77,11 +61,10 @@
   window.addEventListener("pagehide",()=>clearTimeout(timer));
   window.addEventListener("storage",event=>{
     if(event.key===inventoryKey||event.key===null){found=core.readFound(read(inventoryKey),catalog.items);emit("storage");}
-    if(event.key===orderKey||event.key===null){memoryOrder=order();emit("order");}
   });
   window.KRLHunt=Object.freeze({
     catalog,year,state,available,active,isFound,loadDay,loadItem,discover,
-    order:()=>[...memoryOrder],move,refresh,
+    refresh,
     subscribe(fn){events.addEventListener("change",fn);return()=>events.removeEventListener("change",fn);},
   });
   refresh();

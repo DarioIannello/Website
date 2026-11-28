@@ -65,10 +65,8 @@ globalThis.ADVENT_CATALOG = {
       "id": "d07",
       "day": 7,
       "unlockDate": "2026-12-07",
-      "type": "hunt",
-      "itemIds": [
-        "i10"
-      ],
+      "type": "question",
+      "itemIds": [],
       "design": "pedal"
     },
     {
@@ -91,10 +89,8 @@ globalThis.ADVENT_CATALOG = {
       "id": "d10",
       "day": 10,
       "unlockDate": "2026-12-10",
-      "type": "strategy",
-      "itemIds": [
-        "i11"
-      ],
+      "type": "question",
+      "itemIds": [],
       "design": "strategy"
     },
     {
@@ -135,10 +131,8 @@ globalThis.ADVENT_CATALOG = {
       "id": "d15",
       "day": 15,
       "unlockDate": "2026-12-15",
-      "type": "hunt",
-      "itemIds": [
-        "i15"
-      ],
+      "type": "question",
+      "itemIds": [],
       "design": "microphone"
     },
     {
@@ -269,24 +263,9 @@ globalThis.ADVENT_CATALOG = {
       "type": "ornament"
     },
     {
-      "id": "i10",
-      "day": 7,
-      "type": "pedal"
-    },
-    {
-      "id": "i11",
-      "day": 10,
-      "type": "paper"
-    },
-    {
       "id": "i14",
       "day": 13,
       "type": "letter"
-    },
-    {
-      "id": "i15",
-      "day": 15,
-      "type": "microphone"
     },
     {
       "id": "i16",

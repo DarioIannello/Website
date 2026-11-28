@@ -132,12 +132,16 @@ def run(browser, base, artifacts):
     assert page.evaluate("document.documentElement.classList.contains('krl-scroll-locked')")
     page.locator(".cipher-help summary").click()
     table = page.locator(".vigenere-scroll");table.scroll_into_view_if_needed()
+    assert table.evaluate("el=>el.scrollWidth<=el.clientWidth+1 && el.scrollHeight<=el.clientHeight+1")
+    assert page.locator(".vigenere-table td").count()==26*26
     root_y = page.evaluate("scrollY");box = table.bounding_box()
-    page.mouse.move(box["x"]+box["width"]/2,box["y"]+100);page.mouse.wheel(0,380);page.wait_for_timeout(200)
-    assert table.evaluate("el=>el.scrollTop") > 0
+    dialog_y = page.locator("#advent-dialog").evaluate("el=>el.scrollTop")
+    page.mouse.move(box["x"]+box["width"]/2,box["y"]+100);page.mouse.wheel(0,-180);page.wait_for_timeout(200)
+    assert page.locator("#advent-dialog").evaluate("el=>el.scrollTop") < dialog_y
+    assert table.evaluate("el=>el.scrollTop")==0
     assert abs(page.evaluate("scrollY")-root_y)<2
     page.keyboard.press("Escape");page.wait_for_function("!KRLScroll.lenis.isStopped")
-    passed("dialog lock, native nested-table scrolling and Escape resume")
+    passed("dialog lock, complete alphabet grid, native dialog scrolling and Escape resume")
     page.locator('[data-inventory-item="i17"]').click();page.locator("#hunt-detail-dialog").wait_for(state="visible")
     page.get_by_role("link",name="Zum Inventar",exact=True).click()
     page.wait_for_function("document.activeElement.id==='weihnachtsinventar'")

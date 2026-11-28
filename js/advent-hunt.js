@@ -51,6 +51,6 @@
       }
     } catch { /* Optional game never blocks navigation, rules or results. */ }
   }
-  store.subscribe(event=>{if(event.detail.reason!=="order")render();});
+  store.subscribe(()=>render());
   render();
 })();

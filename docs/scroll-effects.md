@@ -114,7 +114,7 @@ python3 tests/browser_audit.py --base-url http://127.0.0.1:3001
 Die Node-Tests prüfen unter anderem den SSR-fähigen Provider, das Bundle-Budget
 und genau eine Einbindung pro HTML-Dokument. Die Scroll-Browserprüfung prüft
 Trägheit, Reveals, Stagger, Parallax, Anker und Fokus, Tastatur, Browser-Zurück,
-Cleanup, native Touchgesten, Menü, Dialoge, verschachtelte Tabelle, PDF-Iframes,
+Cleanup, native Touchgesten, Menü, Dialoge, vollständige Tabelle, PDF-Iframes,
 reduzierte Bewegung und Datensparmodus. Der bestehende Website-Audit prüft
 alle Routen in sieben Breiten und zwei saisonalen Darstellungen sowie die
 Adventsfunktionen. Formularaufrufe werden abgefangen; es werden keine

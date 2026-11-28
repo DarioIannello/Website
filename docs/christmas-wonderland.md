@@ -1,6 +1,7 @@
 # KRL Christmas Wonderland 2026
 
-Die statische KRL-Website verwendet HTML, CSS und JavaScript ohne Produkt-Build.
+Die statische KRL-Website verwendet HTML, CSS und JavaScript mit einem
+[Build für den gemeinsamen Lenis-Provider](scroll-effects.md).
 Fahrerfelder, Ergebnisgrafiken, Meisterschaftshistorien, PDF-Dokumente und der
 Endurance-Datensatz bleiben unabhängig von der saisonalen Darstellung.
 
@@ -21,7 +22,7 @@ Hinweise bleiben lesbar. Nach einer Änderung ggf. den Asset-Cache des Hosts
 aktualisieren.
 
 `ADVENT_UNLOCK_ALL = true` gibt alle 24 Türchen sofort frei. Bei aktivem
-Weihnachtsmodus sind dann auch alle 17 Fundobjekte außerhalb des Advents
+Weihnachtsmodus sind dann auch alle 14 Fundobjekte außerhalb des Advents
 auffindbar. Für den normalen Adventsbetrieb `false` verwenden und nach Änderungen
 die Seite neu laden. Der Demo-Modus wird im Kalender kenntlich gemacht.
 
@@ -34,7 +35,7 @@ Bewegungssteuerung pausiert vorhandene Effekte.
 ## Adventskalender 2026
 
 Die [Dokumentation der Advent-Schnitzeljagd](advent-hunt.md) beschreibt die
-**24 echten Fragen, 17 Fundstücke und das persönliche Inventar** einschließlich
+**24 echten Fragen, 14 Fundstücke und das persönliche Inventar** einschließlich
 Pflege, Tests und technischer Grenzen.
 
 Die zentrale Redaktionsdatei liegt privat außerhalb des veröffentlichten
@@ -50,7 +51,7 @@ Dokumentation. `data/advent-questions.js` enthält nur den neutralen Startindex.
 Bei `ADVENT_UNLOCK_ALL = false` wird jeweils ab 00:00 Uhr des zugehörigen Berliner Dezembertags
 2026. Gesammelte Hinweise und freigegebene Fragen bleiben auch nach Weihnachten
 einsehbar. Neue Funde sind nur bis einschließlich 24.12.2026 möglich. Lokaler
-Speicher hält IDs und die selbst gewählte Strategie-Reihenfolge, keine Antworten.
+Speicher hält IDs geöffneter Türchen und gültiger Fundstücke, keine Antworten.
 
 Die statische Architektur bietet keinen verbindlichen Geheimnisschutz.
 Zukünftige Inhaltsdateien des vollständigen Exports sind über direkte URLs und

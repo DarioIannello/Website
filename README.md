@@ -34,7 +34,7 @@ npm test
 ```
 
 Christmas Edition und Adventsjahr: [`js/site-config.js`](js/site-config.js).
-Der Adventskalender enthält 24 Fragen und eine Schnitzeljagd mit 17 Fundstücken.
+Der Adventskalender enthält 24 Fragen und eine Schnitzeljagd mit 14 Fundstücken.
 [`data/advent-questions.js`](data/advent-questions.js) enthält nur den öffentlichen
 Index; Fragen und Hinweise werden nach der Datumsprüfung einzeln geladen.
 Die zentrale Redaktionsdatei für Inhalte, Fundorte und **24 eigene Formularlinks**

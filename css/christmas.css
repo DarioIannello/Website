@@ -117,7 +117,5 @@ html.christmas-on .winter-promo .winter-promo-title { font-weight: 800; text-wra
 
 html.christmas-on .homepage .slider-container {
   background: var(--christmas-strip-surface);
-}
-html.christmas-on .homepage .slider-track {
-  border-color: var(--christmas-gold) !important;
+  border-color: var(--christmas-gold);
 }
