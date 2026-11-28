@@ -11,6 +11,7 @@
   });
   if (typeof document !== "undefined") {
     document.documentElement.classList.add("js");
-    if (CHRISTMAS_ENABLED) document.documentElement.classList.add("christmas-on");
+    if (CHRISTMAS_ENABLED)
+      document.documentElement.classList.add("christmas-on");
   }
 })();
