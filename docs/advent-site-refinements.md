@@ -20,8 +20,9 @@ aktualisierten Rennergebnisse und der globalen Lenis-Integration.
   containerabhängige Schrift und Zellen sowie kleinere mobile Innenabstände
   ersetzen den verschachtelten Scrollbereich. Der Dialog scrollt weiterhin
   als Ganzes. Pinch-Zoom bleibt möglich.
-- Die angeforderte Kugel steht auf der gegenüberliegenden horizontalen Seite
-  ihres bisherigen Fundorts. IDs und bereits gespeicherte Funde bleiben gültig.
+- Die angeforderte Kugel wurde auf eine über die Hauptnavigation sichtbare
+  Seite verlegt und bleibt rechts ausgerichtet. Hilfe und Samstagsliga
+  enthalten keine Fundobjekte. ID und bereits gespeicherte Funde bleiben gültig.
 
 Die vollständige private Redaktionsdatei wurde vor dem Export aktualisiert.
 Alle 24 Fragen und alle 24 Google-Forms-Links werden weiterhin gegen dieselben
